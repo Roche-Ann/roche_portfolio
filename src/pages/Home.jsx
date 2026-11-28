@@ -79,59 +79,57 @@ export default function Home({
       />
 
       {/* 2. ABOUT SUMMARY SECTION */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-white dark:bg-[#1E1A29] rounded-3xl border border-[#D5BFAE] dark:border-[#3D3550] p-6 sm:p-10 shadow-sm space-y-8">
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-[#D5BFAE]/30 dark:border-[#3D3550] pb-6">
-            <div className="space-y-1">
-              <h2 className="text-2xl sm:text-3xl font-black text-[#2E3433] dark:text-white">
-                About Roche-Ann P. Mapait
-              </h2>
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div className="space-y-1">
+            <h2 className="text-2xl sm:text-3xl font-black text-[#2E3433] dark:text-white">
+              About Roche-Ann P. Mapait
+            </h2>
+          </div>
+          <button
+            onClick={() => onNavigatePage('about')}
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white dark:bg-[#1E1A29] text-xs font-bold text-[#2E3433] dark:text-white border border-[#D5BFAE] dark:border-[#3D3550] hover:border-[#A96A75] transition-colors cursor-pointer group shrink-0"
+          >
+            <span>View Full Story</span>
+            <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+          </button>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="space-y-2 p-5 rounded-2xl bg-white dark:bg-[#1E1A29] border border-[#D5BFAE]/60 dark:border-[#3D3550] shadow-sm">
+            <div className="w-10 h-10 rounded-xl bg-[#5F6650] dark:bg-[#3D3550] text-white flex items-center justify-center">
+              <GraduationCap className="w-5 h-5" />
             </div>
-            <button
-              onClick={() => onNavigatePage('about')}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#F7F0EB] dark:bg-[#121018] text-xs font-bold text-[#2E3433] dark:text-white border border-[#D5BFAE] dark:border-[#3D3550] hover:border-[#A96A75] transition-colors cursor-pointer group shrink-0"
-            >
-              <span>View Full Story &amp; Hobbies</span>
-              <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
-            </button>
+            <h3 className="font-bold text-sm text-[#2E3433] dark:text-white">
+              Academic Degree (2022 – 2026)
+            </h3>
+            <p className="text-xs text-[#5F6650] dark:text-[#D4AFB9] leading-relaxed">
+              Bachelor of Science in Information Technology (2022 – 2026), Bestlink College of the Philippines. Core in software engineering and database normalization.
+            </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="space-y-2 p-4 rounded-2xl bg-[#F7F0EB]/60 dark:bg-[#121018] border border-[#D5BFAE]/40 dark:border-[#3D3550]">
-              <div className="w-10 h-10 rounded-xl bg-[#5F6650] dark:bg-[#3D3550] text-white flex items-center justify-center">
-                <GraduationCap className="w-5 h-5" />
-              </div>
-              <h3 className="font-bold text-sm text-[#2E3433] dark:text-white">
-                Academic Degree (2022 – 2026)
-              </h3>
-              <p className="text-xs text-[#5F6650] dark:text-[#D4AFB9] leading-relaxed">
-                Bachelor of Science in Information Technology (2022 – 2026), Bestlink College of the Philippines. Core in software engineering and database normalization.
-              </p>
+          <div className="space-y-2 p-5 rounded-2xl bg-white dark:bg-[#1E1A29] border border-[#D5BFAE]/60 dark:border-[#3D3550] shadow-sm">
+            <div className="w-10 h-10 rounded-xl bg-[#A96A75] dark:bg-[#FF8C42] text-white flex items-center justify-center">
+              <Briefcase className="w-5 h-5" />
             </div>
+            <h3 className="font-bold text-sm text-[#2E3433] dark:text-white">
+              System Developer &amp; Project Manager (2025 – 2026)
+            </h3>
+            <p className="text-xs text-[#5F6650] dark:text-[#D4AFB9] leading-relaxed">
+              Led 4 developers on UMAN (QC Public Market System). Designed relational MySQL schema, backend PHP logic, and deployed to live server.
+            </p>
+          </div>
 
-            <div className="space-y-2 p-4 rounded-2xl bg-[#F7F0EB]/60 dark:bg-[#121018] border border-[#D5BFAE]/40 dark:border-[#3D3550]">
-              <div className="w-10 h-10 rounded-xl bg-[#A96A75] dark:bg-[#FF8C42] text-white flex items-center justify-center">
-                <Briefcase className="w-5 h-5" />
-              </div>
-              <h3 className="font-bold text-sm text-[#2E3433] dark:text-white">
-                System Developer &amp; Project Manager (2025 – 2026)
-              </h3>
-              <p className="text-xs text-[#5F6650] dark:text-[#D4AFB9] leading-relaxed">
-                Led 4 developers on UMAN (QC Public Market System). Designed relational MySQL schema, backend PHP logic, and deployed to live server.
-              </p>
+          <div className="space-y-2 p-5 rounded-2xl bg-white dark:bg-[#1E1A29] border border-[#D5BFAE]/60 dark:border-[#3D3550] shadow-sm">
+            <div className="w-10 h-10 rounded-xl bg-[#6E8B7A] dark:bg-[#4E6E5D] text-white flex items-center justify-center">
+              <Award className="w-5 h-5" />
             </div>
-
-            <div className="space-y-2 p-4 rounded-2xl bg-[#F7F0EB]/60 dark:bg-[#121018] border border-[#D5BFAE]/40 dark:border-[#3D3550]">
-              <div className="w-10 h-10 rounded-xl bg-[#6E8B7A] dark:bg-[#4E6E5D] text-white flex items-center justify-center">
-                <Award className="w-5 h-5" />
-              </div>
-              <h3 className="font-bold text-sm text-[#2E3433] dark:text-white">
-                Certifications &amp; Technical Skills
-              </h3>
-              <p className="text-xs text-[#5F6650] dark:text-[#D4AFB9] leading-relaxed">
-                WordPress Web Development (Certified 2024), full-stack web systems, MySQL databases, and responsive UI/UX architecture.
-              </p>
-            </div>
+            <h3 className="font-bold text-sm text-[#2E3433] dark:text-white">
+              Certifications &amp; Technical Skills
+            </h3>
+            <p className="text-xs text-[#5F6650] dark:text-[#D4AFB9] leading-relaxed">
+              WordPress Web Development (Certified 2024), full-stack web systems, MySQL databases, and responsive UI/UX architecture.
+            </p>
           </div>
         </div>
       </section>
