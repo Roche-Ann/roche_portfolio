@@ -18,7 +18,6 @@ export default function Hero({ onOpenResume, onNavigateContact }) {
 
   // Profile Expression State: starts on serious face as requested
   const [expression, setExpression] = useState('serious');
-  const [hasScrolled, setHasScrolled] = useState(false);
 
   // Typing Animation
   useEffect(() => {
