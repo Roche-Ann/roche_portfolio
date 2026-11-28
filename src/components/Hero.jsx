@@ -1,20 +1,16 @@
 import React, { useState, useEffect } from 'react';
-import smileImg from '../assets/roche-smile.png';
-import seriousImg from '../assets/roche-serious.png';
-import smirkImg from '../assets/roche-smirk.png';
-import prettyImg from '../assets/roche-pretty.png';
-import modelImg from '../assets/roche-model.png';
+import smileImg from '../assets/roche-smile.PNG';
+import seriousImg from '../assets/roche-serious.PNG';
+import smirkImg from '../assets/roche-smirk.PNG';
 import SocialLinks from './Common/SocialLinks';
 
 const expressionMap = {
-  smile: smileImg,
   serious: seriousImg,
+  smile: smileImg,
   smirk: smirkImg,
-  pretty: prettyImg,
-  model: modelImg,
 };
 
-const CLICK_CYCLE = ['serious', 'smile', 'smirk', 'pretty', 'model'];
+const CLICK_CYCLE = ['serious', 'smile', 'smirk'];
 
 export default function Hero({ onOpenResume, onNavigateContact }) {
   const [typedName, setTypedName] = useState('');
@@ -137,7 +133,7 @@ export default function Hero({ onOpenResume, onNavigateContact }) {
               onClick={handlePictureClick}
               className="relative cursor-pointer select-none max-w-xs sm:max-w-sm md:max-w-md w-full flex items-center justify-center transition-transform hover:scale-[1.01] active:scale-[0.99]"
               style={{ touchAction: 'manipulation' }}
-              title="Click picture to change expression"
+              aria-label="Profile Picture (Click to change expression)"
             >
               <img
                 src={currentImgSrc}

@@ -33,8 +33,8 @@
 
   <!-- SEO Primary Meta Tags -->
   <meta name="title" content="Roche-Ann Mapait | Full-Stack Web Developer">
-  <meta name="description" content="Official portfolio of Roche-Ann Mapait, Full-Stack Web Developer and BS Information Technology graduate from Bestlink College of the Philippines. Project Manager & Lead Developer of UMAN Public Market Management System, skilled in PHP, MySQL, React, and WordPress.">
-  <meta name="keywords" content="Roche-Ann Mapait, Roche-Ann P. Mapait, Roche Ann Mapait, Full-Stack Web Developer, Web Developer Philippines, Bestlink College of the Philippines, BS IT, UMAN Capstone Project, PHP Developer, MySQL Developer, React Developer, WordPress Developer, Quezon City Web Developer">
+  <meta name="description" content="BS Information Technology graduate from Bestlink College of the Philippines. Project Manager & Lead Developer of Utilities Management System, skilled in PHP, MySQL, React, and WordPress.">
+  <meta name="keywords" content="rocheannmapait, Roche-Ann P. Mapait, Roche Ann Mapait, Full-Stack Web Developer, Web Developer Philippines, Bestlink College of the Philippines, BS IT, UMAN Capstone Project, PHP Developer, MySQL Developer, React Developer, WordPress Developer, Quezon City Web Developer">
   <meta name="author" content="Roche-Ann Mapait">
   <meta name="robots" content="index, follow, max-image-preview:large">
 
@@ -61,7 +61,7 @@
     "name": "Roche-Ann Mapait",
     "alternateName": ["Roche-Ann P. Mapait", "Roche Ann Mapait"],
     "jobTitle": "Full-Stack Web Developer",
-    "description": "Full-Stack Web Developer and Bachelor of Science in Information Technology graduate from Bestlink College of the Philippines. Project Manager and System Developer of the UMAN municipal management system.",
+    "description": "Full-Stack Web Developer and Bachelor of Science in Information Technology graduate from Bestlink College of the Philippines. Project Manager and System Developer of the Utilities Management System.",
     "image": "./assets/favicon.png",
     "alumniOf": {
       "@type": "CollegeOrUniversity",
