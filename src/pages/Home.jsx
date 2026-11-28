@@ -70,7 +70,7 @@ export default function Home({
   onNavigatePage,
 }) {
   return (
-    <div className="view-fade space-y-16 sm:space-y-24 bg-[#F7F0EB] dark:bg-[#121018] transition-colors">
+    <div className="view-fade space-y-16 sm:space-y-24 bg-transparent transition-colors">
 
       {/* 1. HERO SECTION (Waving GIF, typing animation, Resume & Contact buttons, badges) */}
       <Hero

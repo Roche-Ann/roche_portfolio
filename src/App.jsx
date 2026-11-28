@@ -111,12 +111,12 @@ export default function App() {
   const [theme, setTheme] = useState(() => {
     try {
       const saved = localStorage.getItem('portfolio-theme');
-      if (saved === 'white') return 'white';
-      if (saved === 'light' || saved === 'earthy') return 'earthy';
       if (saved === 'dark') return 'dark';
-      return document.documentElement.classList.contains('dark') ? 'dark' : 'earthy';
+      if (saved === 'earthy') return 'earthy';
+      if (saved === 'white') return 'white';
+      return 'white';
     } catch {
-      return 'dark';
+      return 'white';
     }
   });
 
@@ -229,7 +229,13 @@ export default function App() {
       {/* Network & Offline Status Banner */}
       <NetworkStatus />
 
-      <div className="min-h-screen flex flex-col bg-[#F7F0EB] dark:bg-[#121018] text-[#2E3433] dark:text-[#FDF9F3] transition-colors">
+      <div className={`min-h-screen flex flex-col transition-colors ${
+        theme === 'white'
+          ? 'bg-[#FFFFFF] text-[#5A6B6B]'
+          : theme === 'dark'
+          ? 'bg-[#121018] text-[#FDF9F3]'
+          : 'bg-[#F7F0EB] text-[#2E3433]'
+      }`}>
         {/* Navigation Bar */}
         <Navbar
           activePage={activePage === 'not-found' ? '' : activePage}

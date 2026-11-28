@@ -5,7 +5,7 @@ import SocialLinks from '../components/Common/SocialLinks';
 
 export default function Contact() {
   return (
-    <div className="view-fade py-12 md:py-20 bg-[#F7F0EB] dark:bg-[#121018] min-h-[calc(100vh-140px)] transition-colors">
+    <div className="view-fade py-12 md:py-20 bg-transparent min-h-[calc(100vh-140px)] transition-colors">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
 
         {/* Section Header */}

@@ -70,7 +70,7 @@ export default function Hero({ onOpenResume, onNavigateContact }) {
   const currentImgSrc = expressionMap[expression] || seriousImg;
 
   return (
-    <section className="relative pt-12 pb-20 md:pt-16 md:pb-28 overflow-hidden bg-[#F7F0EB] dark:bg-[#121018] transition-colors">
+    <section className="relative pt-12 pb-20 md:pt-16 md:pb-28 overflow-hidden bg-transparent transition-colors">
       {/* Ambient Earthy Blobs */}
       <div className="ambient-blobs absolute -top-32 -left-32 w-96 h-96 bg-[#D5BFAE]/30 dark:bg-[#3D3550]/20 rounded-full blur-3xl pointer-events-none"></div>
       <div className="ambient-blobs absolute top-1/2 -right-32 w-96 h-96 bg-[#A96A75]/15 dark:bg-[#FF8C42]/10 rounded-full blur-3xl pointer-events-none"></div>

@@ -120,22 +120,23 @@
   <link href="https://fonts.googleapis.com/css2?family=Merienda:wght@300..900&family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Delius&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Science+Gothic:wght@300;400;700;900&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
-  <!-- Immediate Theme Initializer -->
+  <!-- Immediate Theme Initializer (Default: Plain White) -->
   <script>
     (function () {
       try {
         var saved = localStorage.getItem("portfolio-theme");
         var html = document.documentElement;
         html.classList.remove("dark", "theme-earthy", "theme-sunset", "theme-white");
-        if (saved === "white") {
-          html.classList.add("theme-white");
-        } else if (saved === "light" || saved === "earthy") {
+        if (saved === "dark") {
+          html.classList.add("dark", "theme-sunset");
+        } else if (saved === "earthy") {
           html.classList.add("theme-earthy");
         } else {
-          html.classList.add("dark", "theme-sunset");
+          // Default: Plain White
+          html.classList.add("theme-white");
         }
       } catch (e) {
-        document.documentElement.classList.add("dark", "theme-sunset");
+        document.documentElement.classList.add("theme-white");
       }
     })();
   </script>
@@ -159,7 +160,7 @@
     };
   </script>
 </head>
-<body class="bg-[#F7F0EB] dark:bg-[#121018] text-[#2E3433] dark:text-[#FDF9F3] transition-colors">
+<body class="bg-white text-[#5A6B6B] transition-colors">
   <div id="root"></div>
   <script type="module" src="./src/main.jsx"></script>
 </body>

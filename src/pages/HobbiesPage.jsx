@@ -44,7 +44,7 @@ export default function HobbiesPage() {
   ];
 
   return (
-    <div className="view-fade py-12 md:py-20 bg-[#F7F0EB] dark:bg-[#121018] min-h-[calc(100vh-140px)] transition-colors">
+    <div className="view-fade py-12 md:py-20 bg-transparent min-h-[calc(100vh-140px)] transition-colors">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         <div className="text-center max-w-2xl mx-auto space-y-3">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#A96A75]/15 dark:bg-[#FF8C42]/20 text-[#A96A75] dark:text-[#FF8C42] text-xs font-bold uppercase tracking-wider">
