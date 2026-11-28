@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 420" width="100%" height="100%">
+  <defs>
+    <linearGradient id="umanHeader" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2E3433" />
+      <stop offset="100%" stop-color="#222726" />
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#A96A75" />
+      <stop offset="100%" stop-color="#8E545E" />
+    </linearGradient>
+  </defs>
+
+  <!-- Browser Window Chrome -->
+  <rect width="680" height="420" rx="14" fill="#2E3433" />
+  <rect width="680" height="46" rx="14" fill="#242928" />
+  <circle cx="26" cy="23" r="6" fill="#A96A75" />
+  <circle cx="48" cy="23" r="6" fill="#D5BFAE" />
+  <circle cx="70" cy="23" r="6" fill="#6E8B7A" />
+  <rect x="130" y="11" width="420" height="24" rx="7" fill="#1C201F" stroke="#3A4240" stroke-width="1" />
+  <text x="340" y="27" fill="#D5BFAE" font-family="'JetBrains Mono', monospace" font-size="11" text-anchor="middle">https://uman.infragovservices.com/home.php</text>
+
+  <!-- Main System Nav / Header -->
+  <rect x="0" y="46" width="680" height="52" fill="#5F6650" />
+  <rect x="22" y="60" width="28" height="24" rx="5" fill="#A96A75" />
+  <text x="36" y="77" fill="#FFF" font-family="sans-serif" font-weight="900" font-size="13" text-anchor="middle">U</text>
+  <text x="58" y="73" fill="#FFFFFF" font-family="'Plus Jakarta Sans', sans-serif" font-size="14" font-weight="800">UMAN</text>
+  <text x="108" y="73" fill="#D5BFAE" font-family="'Plus Jakarta Sans', sans-serif" font-size="11">| Research Capstone Project</text>
+
+  <rect x="520" y="59" width="138" height="26" rx="13" fill="#A96A75" />
+  <text x="589" y="76" fill="#FFFFFF" font-family="sans-serif" font-size="10" font-weight="bold" text-anchor="middle">● Live Production</text>
+
+  <!-- Left Sidebar -->
+  <rect x="0" y="98" width="160" height="322" fill="#242928" />
+  <rect x="15" y="115" width="130" height="30" rx="6" fill="#A96A75" />
+  <text x="30" y="134" fill="#FFFFFF" font-family="sans-serif" font-size="11" font-weight="bold">📊 Dashboard</text>
+  <text x="30" y="172" fill="#D5BFAE" font-family="sans-serif" font-size="11">🏛️ Infrastructure</text>
+  <text x="30" y="208" fill="#D5BFAE" font-family="sans-serif" font-size="11">📋 Service Requests</text>
+  <text x="30" y="244" fill="#D5BFAE" font-family="sans-serif" font-size="11">👥 Citizen Registry</text>
+  <text x="30" y="280" fill="#D5BFAE" font-family="sans-serif" font-size="11">📑 Reports &amp; Audit</text>
+  <text x="30" y="316" fill="#D5BFAE" font-family="sans-serif" font-size="11">⚙️ System Settings</text>
+
+  <rect x="15" y="360" width="130" height="42" rx="6" fill="#1C201F" stroke="#3A4240" />
+  <text x="25" y="377" fill="#6E8B7A" font-family="sans-serif" font-size="9" font-weight="bold">ROLE: System Developer</text>
+  <text x="25" y="392" fill="#D5BFAE" font-family="sans-serif" font-size="9">BS IT Capstone 2026</text>
+
+  <!-- Top Metric Cards -->
+  <rect x="180" y="115" width="150" height="74" rx="10" fill="#3A4240" stroke="#5F6650" />
+  <text x="195" y="137" fill="#D5BFAE" font-family="sans-serif" font-size="11">Citizen Service Records</text>
+  <text x="195" y="167" fill="#FFFFFF" font-family="sans-serif" font-size="22" font-weight="bold">3,842</text>
+  <text x="280" y="167" fill="#6E8B7A" font-family="sans-serif" font-size="11" font-weight="bold">+24%</text>
+
+  <rect x="345" y="115" width="150" height="74" rx="10" fill="#3A4240" stroke="#5F6650" />
+  <text x="360" y="137" fill="#D5BFAE" font-family="sans-serif" font-size="11">System Modules</text>
+  <text x="360" y="167" fill="#FFFFFF" font-family="sans-serif" font-size="22" font-weight="bold">12 Active</text>
+  <text x="445" y="167" fill="#A96A75" font-family="sans-serif" font-size="11" font-weight="bold">100%</text>
+
+  <rect x="510" y="115" width="150" height="74" rx="10" fill="#5F6650" stroke="#6E8B7A" />
+  <text x="525" y="137" fill="#F7F0EB" font-family="sans-serif" font-size="11">Database Engine</text>
+  <text x="525" y="167" fill="#FFFFFF" font-family="sans-serif" font-size="18" font-weight="bold">MySQL API</text>
+  <text x="615" y="167" fill="#D5BFAE" font-family="sans-serif" font-size="10">Normalized</text>
+
+  <!-- Main System Module Box -->
+  <rect x="180" y="204" width="480" height="198" rx="10" fill="#3A4240" stroke="#5F6650" />
+  <text x="200" y="230" fill="#FFFFFF" font-family="sans-serif" font-size="13" font-weight="bold">Public Infrastructure Service Pipeline (infragovservices.com)</text>
+  <rect x="540" y="217" width="105" height="22" rx="4" fill="#A96A75" />
+  <text x="592" y="232" fill="#FFF" font-family="sans-serif" font-size="10" font-weight="bold" text-anchor="middle">+ New Module</text>
+
+  <!-- Table Header -->
+  <rect x="195" y="247" width="450" height="24" fill="#242928" rx="4" />
+  <text x="205" y="263" fill="#D5BFAE" font-family="sans-serif" font-size="10" font-weight="bold">TRANS ID</text>
+  <text x="280" y="263" fill="#D5BFAE" font-family="sans-serif" font-size="10" font-weight="bold">MODULE / SECTOR</text>
+  <text x="430" y="263" fill="#D5BFAE" font-family="sans-serif" font-size="10" font-weight="bold">BACKEND API</text>
+  <text x="530" y="263" fill="#D5BFAE" font-family="sans-serif" font-size="10" font-weight="bold">STATUS</text>
+  <text x="600" y="263" fill="#D5BFAE" font-family="sans-serif" font-size="10" font-weight="bold">ACTION</text>
+
+  <!-- Row 1 -->
+  <line x1="195" y1="300" x2="645" y2="300" stroke="#4A5251" />
+  <text x="205" y="290" fill="#F7F0EB" font-family="monospace" font-size="10">UMN-2026-001</text>
+  <text x="280" y="290" fill="#FFFFFF" font-family="sans-serif" font-size="11">Urban Infrastructure Mapping</text>
+  <text x="430" y="290" fill="#D5BFAE" font-family="monospace" font-size="10">POST /api/geo</text>
+  <rect x="530" y="278" width="55" height="18" rx="9" fill="#5F6650" />
+  <text x="557" y="290" fill="#FFF" font-family="sans-serif" font-size="9" text-anchor="middle">Active</text>
+  <text x="605" y="290" fill="#A96A75" font-family="sans-serif" font-size="11">View ↗</text>
+
+  <!-- Row 2 -->
+  <line x1="195" y1="338" x2="645" y2="338" stroke="#4A5251" />
+  <text x="205" y="328" fill="#F7F0EB" font-family="monospace" font-size="10">UMN-2026-002</text>
+  <text x="280" y="328" fill="#FFFFFF" font-family="sans-serif" font-size="11">Citizen Request Verification</text>
+  <text x="430" y="328" fill="#D5BFAE" font-family="monospace" font-size="10">GET /api/citizen</text>
+  <rect x="530" y="316" width="55" height="18" rx="9" fill="#5F6650" />
+  <text x="557" y="328" fill="#FFF" font-family="sans-serif" font-size="9" text-anchor="middle">Verified</text>
+  <text x="605" y="328" fill="#A96A75" font-family="sans-serif" font-size="11">View ↗</text>
+
+  <!-- Row 3 -->
+  <line x1="195" y1="376" x2="645" y2="376" stroke="#4A5251" />
+  <text x="205" y="366" fill="#F7F0EB" font-family="monospace" font-size="10">UMN-2026-003</text>
+  <text x="280" y="366" fill="#FFFFFF" font-family="sans-serif" font-size="11">Relational Database Sync</text>
+  <text x="430" y="366" fill="#D5BFAE" font-family="monospace" font-size="10">PUT /api/sync</text>
+  <rect x="530" y="354" width="55" height="18" rx="9" fill="#A96A75" />
+  <text x="557" y="366" fill="#FFF" font-family="sans-serif" font-size="9" text-anchor="middle">Synced</text>
+  <text x="605" y="366" fill="#A96A75" font-family="sans-serif" font-size="11">View ↗</text>
+</svg>

@@ -1,0 +1,512 @@
+[
+    {
+        "id": "audit_6b0a61a0018445.84553911",
+        "timestamp": "2026-11-28 06:07:44",
+        "event": "PAGE_VIEW",
+        "user": "Visitor",
+        "ip": "::1",
+        "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36",
+        "status": "SUCCESS",
+        "details": "Loaded clean route: /roche_portfolio/testimonials"
+    },
+    {
+        "id": "audit_6b0a616aadd855.02745957",
+        "timestamp": "2026-11-28 06:06:50",
+        "event": "PAGE_VIEW",
+        "user": "Visitor",
+        "ip": "::1",
+        "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36",
+        "status": "SUCCESS",
+        "details": "Loaded clean route: /roche_portfolio/testimonials"
+    },
+    {
+        "id": "audit_6b0a5f3abbabc0.41480866",
+        "timestamp": "2026-11-28 05:57:30",
+        "event": "PAGE_VIEW",
+        "user": "Visitor",
+        "ip": "::1",
+        "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36",
+        "status": "SUCCESS",
+        "details": "Loaded clean route: /roche_portfolio/testimonials"
+    },
+    {
+        "id": "audit_6b0a5cd7cf13e7.44322177",
+        "timestamp": "2026-11-28 05:47:19",
+        "event": "PAGE_VIEW",
+        "user": "Visitor",
+        "ip": "::1",
+        "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36",
+        "status": "SUCCESS",
+        "details": "Loaded clean route: /roche_portfolio/testimonials"
+    },
+    {
+        "id": "audit_6b0a5c4a9e66f0.39455228",
+        "timestamp": "2026-11-28 05:44:58",
+        "event": "COMMENT_POSTED",
+        "user": "cheche",
+        "ip": "::1",
+        "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36",
+        "status": "SUCCESS",
+        "details": "Submitted comment (this website is so good...)"
+    },
+    {
+        "id": "audit_6b0a5c2c62cf06.89433268",
+        "timestamp": "2026-11-28 05:44:28",
+        "event": "COMMENT_POSTED",
+        "user": "Anonymous",
+        "ip": "::1",
+        "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36",
+        "status": "SUCCESS",
+        "details": "Submitted comment (this is great...)"
+    },
+    {
+        "id": "audit_6b0a5c1e31fe76.23672261",
+        "timestamp": "2026-11-28 05:44:14",
+        "event": "SESSION_TIMEOUT",
+        "user": "roche_admin",
+        "ip": "::1",
+        "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36",
+        "status": "NOTICE",
+        "details": "Auto logout after inactivity"
+    },
+    {
+        "id": "audit_6b0a5c1e2cf242.01320713",
+        "timestamp": "2026-11-28 05:44:14",
+        "event": "PAGE_VIEW",
+        "user": "Visitor",
+        "ip": "::1",
+        "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36",
+        "status": "SUCCESS",
+        "details": "Loaded clean route: /roche_portfolio/testimonials"
+    },
+    {
+        "id": "audit_6b0a57511cbc64.93545648",
+        "timestamp": "2026-11-28 05:23:45",
+        "event": "COMMENT_DELETED",
+        "user": "roche_admin",
+        "ip": "::1",
+        "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36",
+        "status": "WARN",
+        "details": "Deleted comment #cmt_6b0a56bd6b19c_763"
+    },
+    {
+        "id": "audit_6b0a5733b0d6e9.90110358",
+        "timestamp": "2026-11-28 05:23:15",
+        "event": "PAGE_VIEW",
+        "user": "Visitor",
+        "ip": "::1",
+        "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36",
+        "status": "SUCCESS",
+        "details": "Loaded clean route: /roche_portfolio/testimonials"
+    },
+    {
+        "id": "audit_6b0a572503bf79.95011914",
+        "timestamp": "2026-11-28 05:23:01",
+        "event": "PAGE_VIEW",
+        "user": "Visitor",
+        "ip": "::1",
+        "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36",
+        "status": "SUCCESS",
+        "details": "Loaded clean route: /roche_portfolio/testimonials."
+    },
+    {
+        "id": "audit_6b0a56bd6c6521.05514970",
+        "timestamp": "2026-11-28 05:21:17",
+        "event": "COMMENT_POSTED",
+        "user": "John Carlo Dela Cruz",
+        "ip": "::1",
+        "user_agent": "curl/8.7.1",
+        "status": "SUCCESS",
+        "details": "Submitted comment (Mabuhay Roche-Ann! Outstanding...)"
+    },
+    {
+        "id": "audit_6b0a54389f41e7.79075055",
+        "timestamp": "2026-11-28 05:10:32",
+        "event": "COMMENT_DELETED",
+        "user": "roche_admin",
+        "ip": "::1",
+        "user_agent": "curl/8.7.1",
+        "status": "WARN",
+        "details": "Deleted comment #cmt_6b0a528364941_599"
+    },
+    {
+        "id": "audit_6b0a5283675284.26654816",
+        "timestamp": "2026-11-28 05:03:15",
+        "event": "COMMENT_POSTED",
+        "user": "Engr. Alex Rivera",
+        "ip": "::1",
+        "user_agent": "curl/8.7.1",
+        "status": "SUCCESS",
+        "details": "Submitted comment (Great portfolio Roche-Ann! Ver...)"
+    },
+    {
+        "id": "audit_6b09a633069a78.81556675",
+        "timestamp": "2026-11-27 16:48:03",
+        "event": "PAGE_VIEW",
+        "user": "Visitor",
+        "ip": "::1",
+        "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36",
+        "status": "SUCCESS",
+        "details": "Loaded clean route: /roche_portfolio/certifications"
+    },
+    {
+        "id": "audit_6b09a631ed2c74.87400017",
+        "timestamp": "2026-11-27 16:48:01",
+        "event": "PAGE_VIEW",
+        "user": "Visitor",
+        "ip": "::1",
+        "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36",
+        "status": "SUCCESS",
+        "details": "Loaded clean route: /roche_portfolio/certifications"
+    },
+    {
+        "id": "audit_6b09a53483d640.06873034",
+        "timestamp": "2026-11-27 16:43:48",
+        "event": "PAGE_VIEW",
+        "user": "Visitor",
+        "ip": "::1",
+        "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36",
+        "status": "SUCCESS",
+        "details": "Loaded clean route: /roche_portfolio/"
+    },
+    {
+        "id": "audit_6b09a52cb72d57.16116130",
+        "timestamp": "2026-11-27 16:43:40",
+        "event": "PAGE_VIEW",
+        "user": "Visitor",
+        "ip": "::1",
+        "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36",
+        "status": "SUCCESS",
+        "details": "Loaded clean route: /roche_portfolio/"
+    },
+    {
+        "id": "audit_6b09a5281ba6b9.14622722",
+        "timestamp": "2026-11-27 16:43:36",
+        "event": "PAGE_VIEW",
+        "user": "Visitor",
+        "ip": "::1",
+        "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36",
+        "status": "SUCCESS",
+        "details": "Loaded clean route: /roche_portfolio/"
+    },
+    {
+        "id": "audit_6b09a4bf400251.93036061",
+        "timestamp": "2026-11-27 16:41:51",
+        "event": "PAGE_VIEW",
+        "user": "Visitor",
+        "ip": "::1",
+        "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36",
+        "status": "SUCCESS",
+        "details": "Loaded clean route: /roche_portfolio/testimonials"
+    },
+    {
+        "id": "audit_6b09a2f92e9594.92835187",
+        "timestamp": "2026-11-27 16:34:17",
+        "event": "PAGE_VIEW",
+        "user": "Visitor",
+        "ip": "::1",
+        "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36",
+        "status": "SUCCESS",
+        "details": "Loaded clean route: /roche_portfolio/projects"
+    },
+    {
+        "id": "audit_6b09a25637d024.52810336",
+        "timestamp": "2026-11-27 16:31:34",
+        "event": "PAGE_VIEW",
+        "user": "Visitor",
+        "ip": "::1",
+        "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36",
+        "status": "SUCCESS",
+        "details": "Loaded clean route: /roche_portfolio/testimonials"
+    },
+    {
+        "id": "audit_6b09a2524dde26.05052741",
+        "timestamp": "2026-11-27 16:31:30",
+        "event": "PAGE_VIEW",
+        "user": "Visitor",
+        "ip": "::1",
+        "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36",
+        "status": "SUCCESS",
+        "details": "Loaded clean route: /roche_portfolio/testimonials"
+    },
+    {
+        "id": "audit_6b09a24d8df2a9.15907351",
+        "timestamp": "2026-11-27 16:31:25",
+        "event": "PAGE_VIEW",
+        "user": "Visitor",
+        "ip": "::1",
+        "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36",
+        "status": "SUCCESS",
+        "details": "Loaded clean route: /roche_portfolio/testimonials"
+    },
+    {
+        "id": "audit_6b09a24a6365b1.31022129",
+        "timestamp": "2026-11-27 16:31:22",
+        "event": "PAGE_VIEW",
+        "user": "Visitor",
+        "ip": "::1",
+        "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36",
+        "status": "SUCCESS",
+        "details": "Loaded clean route: /roche_portfolio/testimonials"
+    },
+    {
+        "id": "audit_6b09a2463a5953.91011583",
+        "timestamp": "2026-11-27 16:31:18",
+        "event": "PAGE_VIEW",
+        "user": "Visitor",
+        "ip": "::1",
+        "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36",
+        "status": "SUCCESS",
+        "details": "Loaded clean route: /roche_portfolio/"
+    },
+    {
+        "id": "audit_6b09a14e6936a5.85186250",
+        "timestamp": "2026-11-27 16:27:10",
+        "event": "PAGE_VIEW",
+        "user": "Visitor",
+        "ip": "::1",
+        "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36",
+        "status": "SUCCESS",
+        "details": "Loaded clean route: /roche_portfolio/"
+    },
+    {
+        "id": "audit_6b099b91675f89.36773390",
+        "timestamp": "2026-11-27 16:02:41",
+        "event": "PAGE_VIEW",
+        "user": "Visitor",
+        "ip": "::1",
+        "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36",
+        "status": "SUCCESS",
+        "details": "Loaded view: #skills"
+    },
+    {
+        "id": "audit_6b099b908c06c7.61884951",
+        "timestamp": "2026-11-27 16:02:40",
+        "event": "PAGE_VIEW",
+        "user": "Visitor",
+        "ip": "::1",
+        "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36",
+        "status": "SUCCESS",
+        "details": "Loaded view: #skills"
+    },
+    {
+        "id": "audit_6b099b2b2fe093.65471153",
+        "timestamp": "2026-11-27 16:00:59",
+        "event": "PAGE_VIEW",
+        "user": "Visitor",
+        "ip": "::1",
+        "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36",
+        "status": "SUCCESS",
+        "details": "Loaded view: #projects"
+    },
+    {
+        "id": "audit_6b0999d861c0d7.64775620",
+        "timestamp": "2026-11-27 15:55:20",
+        "event": "LOGOUT",
+        "user": "roche_admin",
+        "ip": "::1",
+        "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36",
+        "status": "SUCCESS",
+        "details": "User logged out"
+    },
+    {
+        "id": "audit_6b0999d13fd748.02398416",
+        "timestamp": "2026-11-27 15:55:13",
+        "event": "LOGIN_SUCCESS",
+        "user": "roche_admin",
+        "ip": "::1",
+        "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36",
+        "status": "SUCCESS",
+        "details": "Admin logged in"
+    },
+    {
+        "id": "audit_6b0999bbbed930.56667059",
+        "timestamp": "2026-11-27 15:54:51",
+        "event": "PAGE_VIEW",
+        "user": "Visitor",
+        "ip": "::1",
+        "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36",
+        "status": "SUCCESS",
+        "details": "Loaded view: #admin"
+    },
+    {
+        "id": "audit_6b0999459902c8.46538549",
+        "timestamp": "2026-11-27 15:52:53",
+        "event": "PAGE_VIEW",
+        "user": "Visitor",
+        "ip": "::1",
+        "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36",
+        "status": "SUCCESS",
+        "details": "Loaded view: #home"
+    },
+    {
+        "id": "audit_6b09991051e485.52808406",
+        "timestamp": "2026-11-27 15:52:00",
+        "event": "PAGE_VIEW",
+        "user": "Visitor",
+        "ip": "::1",
+        "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36",
+        "status": "SUCCESS",
+        "details": "Loaded view: #home"
+    },
+    {
+        "id": "audit_6b09988218c6e5.93508589",
+        "timestamp": "2026-11-27 15:49:38",
+        "event": "PAGE_VIEW",
+        "user": "Visitor",
+        "ip": "::1",
+        "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36",
+        "status": "SUCCESS",
+        "details": "Loaded view: #about"
+    },
+    {
+        "id": "audit_6b0996c1cf9d22.12704259",
+        "timestamp": "2026-11-27 15:42:09",
+        "event": "LOGOUT",
+        "user": "roche_admin",
+        "ip": "::1",
+        "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36",
+        "status": "SUCCESS",
+        "details": "User initiated logout"
+    },
+    {
+        "id": "audit_6b0996a6a64a13.16713468",
+        "timestamp": "2026-11-27 15:41:42",
+        "event": "LOGIN_SUCCESS",
+        "user": "roche_admin",
+        "ip": "::1",
+        "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36",
+        "status": "SUCCESS",
+        "details": "Admin logged in successfully"
+    },
+    {
+        "id": "audit_6b09961fbbac67.39487418",
+        "timestamp": "2026-11-27 15:39:27",
+        "event": "LOGOUT",
+        "user": "roche_admin",
+        "ip": "::1",
+        "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36",
+        "status": "SUCCESS",
+        "details": "User initiated logout"
+    },
+    {
+        "id": "audit_6b09960db3b810.05649495",
+        "timestamp": "2026-11-27 15:39:09",
+        "event": "LOGIN_SUCCESS",
+        "user": "roche_admin",
+        "ip": "::1",
+        "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36",
+        "status": "SUCCESS",
+        "details": "Admin logged in successfully"
+    },
+    {
+        "id": "audit_6b0995f1380239.48028944",
+        "timestamp": "2026-11-27 15:38:41",
+        "event": "PAGE_VIEW",
+        "user": "Visitor",
+        "ip": "::1",
+        "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36",
+        "status": "SUCCESS",
+        "details": "Loaded view: #home"
+    },
+    {
+        "id": "audit_6b0995ae1293b8.22466167",
+        "timestamp": "2026-11-27 15:37:34",
+        "event": "CONTACT_SUBMIT",
+        "user": "Maria Santos",
+        "ip": "::1",
+        "user_agent": "curl/8.7.1",
+        "status": "SUCCESS",
+        "details": "Subject: Full-Stack Developer Role (maria.santos@gmail.com)"
+    },
+    {
+        "id": "audit_6b0995198fcef5.81721499",
+        "timestamp": "2026-11-27 15:35:05",
+        "event": "LOGIN_SUCCESS",
+        "user": "roche_admin",
+        "ip": "::1",
+        "user_agent": "curl/8.7.1",
+        "status": "SUCCESS",
+        "details": "Admin logged in successfully"
+    },
+    {
+        "id": "audit_6b09947fb53608.08799223",
+        "timestamp": "2026-11-27 15:32:31",
+        "event": "PAGE_VIEW",
+        "user": "Visitor",
+        "ip": "::1",
+        "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36",
+        "status": "SUCCESS",
+        "details": "Loaded view: #about"
+    },
+    {
+        "id": "audit_6b099471d7ad19.38405424",
+        "timestamp": "2026-11-27 15:32:17",
+        "event": "LOGIN_FAILURE",
+        "user": "roche_admin",
+        "ip": "::1",
+        "user_agent": "curl/8.7.1",
+        "status": "WARN",
+        "details": "Failed attempt (5/5)"
+    },
+    {
+        "id": "audit_6b099467b1fcd3.68346081",
+        "timestamp": "2026-11-27 15:32:07",
+        "event": "LOGIN_FAILURE",
+        "user": "roche_admin",
+        "ip": "::1",
+        "user_agent": "curl/8.7.1",
+        "status": "WARN",
+        "details": "Failed attempt (4/5)"
+    },
+    {
+        "id": "audit_6b0994513c19e5.53917986",
+        "timestamp": "2026-11-27 15:31:45",
+        "event": "LOGIN_FAILURE",
+        "user": "roche_admin",
+        "ip": "::1",
+        "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36",
+        "status": "WARN",
+        "details": "Failed attempt (3/5)"
+    },
+    {
+        "id": "audit_6b09944f4a7559.81322160",
+        "timestamp": "2026-11-27 15:31:43",
+        "event": "LOGIN_FAILURE",
+        "user": "roche_admin",
+        "ip": "::1",
+        "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36",
+        "status": "WARN",
+        "details": "Failed attempt (2/5)"
+    },
+    {
+        "id": "audit_6b09943e2fc2f3.64154124",
+        "timestamp": "2026-11-27 15:31:26",
+        "event": "LOGIN_FAILURE",
+        "user": "roche_admin",
+        "ip": "::1",
+        "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36",
+        "status": "WARN",
+        "details": "Failed attempt (1/5)"
+    },
+    {
+        "id": "audit_6b099404b8df62.48951957",
+        "timestamp": "2026-11-27 15:30:28",
+        "event": "PAGE_VIEW",
+        "user": "Visitor",
+        "ip": "::1",
+        "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36",
+        "status": "SUCCESS",
+        "details": "Loaded view: #about"
+    },
+    {
+        "id": "audit_6b0993ee98d059.01782962",
+        "timestamp": "2026-11-27 15:30:06",
+        "event": "PAGE_VIEW",
+        "user": "Visitor",
+        "ip": "::1",
+        "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36",
+        "status": "SUCCESS",
+        "details": "Loaded view: #home"
+    }
+]

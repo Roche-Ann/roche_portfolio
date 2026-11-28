@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- Browser Tab Title (strictly Roche-Ann Mapait) -->
+  <title>Roche-Ann Mapait</title>
+
+  <!-- Circular Face Favicons (Embedded Data-URI bypasses browser cache immediately) -->
+  <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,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">
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/favicon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/favicon.png">
+  <link rel="shortcut icon" href="data:image/png;base64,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">
+
+  <!-- SEO Primary Meta Tags -->
+  <meta name="title" content="Roche-Ann Mapait | Full-Stack Web Developer">
+  <meta name="description" content="Official portfolio of Roche-Ann Mapait, Full-Stack Web Developer and BS Information Technology graduate from Bestlink College of the Philippines. Project Manager & Lead Developer of UMAN Public Market Management System, skilled in PHP, MySQL, React, and WordPress.">
+  <meta name="keywords" content="Roche-Ann Mapait, Roche-Ann P. Mapait, Roche Ann Mapait, Full-Stack Web Developer, Web Developer Philippines, Bestlink College of the Philippines, BS IT, UMAN Capstone Project, PHP Developer, MySQL Developer, React Developer, WordPress Developer, Quezon City Web Developer">
+  <meta name="author" content="Roche-Ann Mapait">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+
+  <!-- Open Graph / Facebook / LinkedIn Social Metadata -->
+  <meta property="og:type" content="profile">
+  <meta property="og:site_name" content="Roche-Ann Mapait Portfolio">
+  <meta property="og:title" content="Roche-Ann Mapait | Full-Stack Web Developer">
+  <meta property="og:description" content="Full-Stack Web Developer & BS IT Graduate from Bestlink College of the Philippines. Project Manager & Lead Developer of UMAN.">
+  <meta property="og:image" content="./assets/favicon.png">
+  <meta property="profile:first_name" content="Roche-Ann">
+  <meta property="profile:last_name" content="Mapait">
+
+  <!-- Twitter Card Metadata -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Roche-Ann Mapait | Full-Stack Web Developer">
+  <meta name="twitter:description" content="Full-Stack Web Developer & BS IT Graduate from Bestlink College of the Philippines.">
+  <meta name="twitter:image" content="./assets/favicon.png">
+
+  <!-- Google Structured Data (Schema.org Person & Projects) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Roche-Ann Mapait",
+    "alternateName": ["Roche-Ann P. Mapait", "Roche Ann Mapait"],
+    "jobTitle": "Full-Stack Web Developer",
+    "description": "Full-Stack Web Developer and Bachelor of Science in Information Technology graduate from Bestlink College of the Philippines. Project Manager and System Developer of the UMAN municipal management system.",
+    "image": "./assets/favicon.png",
+    "alumniOf": {
+      "@type": "CollegeOrUniversity",
+      "name": "Bestlink College of the Philippines"
+    },
+    "hasCredential": [
+      {
+        "@type": "EducationalOccupationalCredential",
+        "name": "Bachelor of Science in Information Technology (BS IT)",
+        "recognizedBy": {
+          "@type": "CollegeOrUniversity",
+          "name": "Bestlink College of the Philippines"
+        }
+      },
+      {
+        "@type": "EducationalOccupationalCredential",
+        "name": "WordPress Web Development Certification (2024)",
+        "recognizedBy": {
+          "@type": "Organization",
+          "name": "CloudTech"
+        }
+      },
+      {
+        "@type": "EducationalOccupationalCredential",
+        "name": "Digital Transformation in Information Management Associate Course",
+        "recognizedBy": {
+          "@type": "Organization",
+          "name": "Singapore Institute of Multidisciplinary Professions"
+        }
+      }
+    ],
+    "knowsAbout": [
+      "Full-Stack Web Development",
+      "PHP",
+      "MySQL",
+      "React.js",
+      "JavaScript",
+      "Tailwind CSS",
+      "WordPress",
+      "Database Normalization",
+      "RESTful APIs",
+      "Software Development Life Cycle (SDLC)"
+    ],
+    "sameAs": [
+      "https://www.facebook.com/share/1JJdTTwWNv/",
+      "https://www.tiktok.com/@sheknowsroc",
+      "https://www.instagram.com/sheknowsroc?bqrl=eWE3cmNyMzcyeWg3&utm_source=qr",
+      "https://github.com/"
+    ]
+  }
+  </script>
+
+  <!-- Google Fonts: Merienda, Noto Sans, Delius, Lato, Science Gothic, Space Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Merienda:wght@300..900&family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Delius&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Science+Gothic:wght@300;400;700;900&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Immediate Theme Initializer -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("portfolio-theme");
+        if (saved === "light") {
+          document.documentElement.classList.remove("dark");
+        } else {
+          document.documentElement.classList.add("dark");
+        }
+      } catch (e) {
+        document.documentElement.classList.add("dark");
+      }
+    })();
+  </script>
+
+  <!-- Clean URLs Dynamic Base Tag -->
+  <script>
+    (function () {
+      var path = window.location.pathname;
+      var baseHref = path.startsWith('/roche_portfolio') ? '/roche_portfolio/' : '/';
+      var base = document.createElement('base');
+      base.href = baseHref;
+      document.head.appendChild(base);
+    })();
+  </script>
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+    };
+  </script>
+  <script type="module" crossorigin src="./assets/index.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index.css">
+</head>
+<body class="bg-[#F7F0EB] dark:bg-[#121018] text-[#2E3433] dark:text-[#FDF9F3] transition-colors">
+  <div id="root"></div>
+</body>
+</html>

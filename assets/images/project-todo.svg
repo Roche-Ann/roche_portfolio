@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 380" width="100%" height="100%">
+  <!-- Browser Chrome in Peony -->
+  <rect width="600" height="380" rx="12" fill="#F7F0EB" />
+  <rect width="600" height="42" rx="12" fill="#D5BFAE" />
+  <circle cx="24" cy="21" r="6" fill="#A96A75" />
+  <circle cx="44" cy="21" r="6" fill="#6E8B7A" />
+  <circle cx="64" cy="21" r="6" fill="#5F6650" />
+  <rect x="120" y="10" width="360" height="22" rx="6" fill="#F7F0EB" />
+  <text x="300" y="25" fill="#2E3433" font-family="sans-serif" font-size="11" text-anchor="middle">localhost:5173/react-todo-app</text>
+
+  <!-- App Header in Midnight -->
+  <rect x="120" y="60" width="360" height="50" rx="10" fill="#2E3433" />
+  <text x="145" y="91" fill="#FFFFFF" font-family="sans-serif" font-size="16" font-weight="bold">✓ TaskMaster React</text>
+  <rect x="390" y="72" width="75" height="26" rx="13" fill="#A96A75" />
+  <text x="427" y="89" fill="#FFFFFF" font-family="sans-serif" font-size="10" font-weight="bold" text-anchor="middle">4 / 6 Done</text>
+
+  <!-- Input Field -->
+  <rect x="120" y="125" width="280" height="40" rx="8" fill="#FFFFFF" stroke="#D5BFAE" stroke-width="1.5" />
+  <text x="135" y="150" fill="#5F6650" font-family="sans-serif" font-size="12">Enter new developer sprint task...</text>
+  <rect x="410" y="125" width="70" height="40" rx="8" fill="#A96A75" />
+  <text x="445" y="150" fill="#FFFFFF" font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="middle">+ Add</text>
+
+  <!-- Filter tabs -->
+  <rect x="120" y="178" width="55" height="24" rx="12" fill="#2E3433" />
+  <text x="147" y="194" fill="#FFFFFF" font-family="sans-serif" font-size="10" font-weight="bold" text-anchor="middle">All (6)</text>
+  <rect x="185" y="178" width="65" height="24" rx="12" fill="#D5BFAE" />
+  <text x="217" y="194" fill="#2E3433" font-family="sans-serif" font-size="10" text-anchor="middle">Active (2)</text>
+  <rect x="260" y="178" width="75" height="24" rx="12" fill="#D5BFAE" />
+  <text x="297" y="194" fill="#2E3433" font-family="sans-serif" font-size="10" text-anchor="middle">Completed (4)</text>
+
+  <!-- Task Cards -->
+  <!-- Card 1 (Completed) -->
+  <rect x="120" y="215" width="360" height="42" rx="8" fill="#FFFFFF" stroke="#D5BFAE" />
+  <circle cx="140" cy="236" r="10" fill="#6E8B7A" />
+  <path d="M136 236 L139 239 L145 233" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" fill="none" />
+  <text x="160" y="240" fill="#6E8B7A" font-family="sans-serif" font-size="12" text-decoration="line-through">Configure MySQL Connection &amp; Schema</text>
+  <rect x="420" y="226" width="50" height="20" rx="4" fill="#F7F0EB" />
+  <text x="445" y="240" fill="#5F6650" font-family="sans-serif" font-size="9" text-anchor="middle">High</text>
+
+  <!-- Card 2 (Completed) -->
+  <rect x="120" y="265" width="360" height="42" rx="8" fill="#FFFFFF" stroke="#D5BFAE" />
+  <circle cx="140" cy="286" r="10" fill="#6E8B7A" />
+  <path d="M136 286 L139 289 L145 283" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" fill="none" />
+  <text x="160" y="290" fill="#6E8B7A" font-family="sans-serif" font-size="12" text-decoration="line-through">Build PHP REST API Endpoints</text>
+  <rect x="420" y="276" width="50" height="20" rx="4" fill="#F7F0EB" />
+  <text x="445" y="290" fill="#5F6650" font-family="sans-serif" font-size="9" text-anchor="middle">Med</text>
+
+  <!-- Card 3 (Active) -->
+  <rect x="120" y="315" width="360" height="42" rx="8" fill="#FFFFFF" stroke="#A96A75" stroke-width="1.5" />
+  <circle cx="140" cy="336" r="10" fill="none" stroke="#A96A75" stroke-width="2" />
+  <text x="160" y="340" fill="#2E3433" font-family="sans-serif" font-size="12" font-weight="600">Connect React Frontend with Axios Hooks</text>
+  <rect x="420" y="326" width="50" height="20" rx="4" fill="#A96A75" />
+  <text x="445" y="340" fill="#FFFFFF" font-family="sans-serif" font-size="9" font-weight="bold" text-anchor="middle">Urgent</text>
+</svg>

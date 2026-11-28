@@ -1,0 +1,24 @@
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # 1. Do not rewrite existing physical files or directories
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # 2. Allow direct execution of PHP scripts and API calls
+  RewriteCond %{REQUEST_URI} \.php$ [NC]
+  RewriteRule ^ - [L]
+
+  # 3. Do not rewrite missing static assets (images, css, js, fonts) to index.html
+  RewriteCond %{REQUEST_URI} \.(?:png|jpe?g|gif|webp|svg|ico|css|js|pdf|woff2?|ttf|eot)$ [NC]
+  RewriteRule ^ - [R=404,L]
+
+  # 4. Rewrite all clean URLs to index.html for React SPA History Routing
+  RewriteRule ^ index.html [L]
+</IfModule>
+
+# Universal Fallback for hosts where mod_rewrite is limited
+<IfModule !mod_rewrite.c>
+  ErrorDocument 404 /index.html
+</IfModule>

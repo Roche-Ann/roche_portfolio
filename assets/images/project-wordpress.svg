@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 380" width="100%" height="100%">
+  <!-- Window in Peony -->
+  <rect width="600" height="380" rx="12" fill="#F7F0EB" />
+  <rect width="600" height="42" rx="12" fill="#D5BFAE" />
+  <circle cx="24" cy="21" r="6" fill="#A96A75" />
+  <circle cx="44" cy="21" r="6" fill="#6E8B7A" />
+  <circle cx="64" cy="21" r="6" fill="#5F6650" />
+  <rect x="120" y="10" width="360" height="22" rx="6" fill="#F7F0EB" />
+  <text x="300" y="25" fill="#2E3433" font-family="sans-serif" font-size="11" text-anchor="middle">https://client-portal.wordpress.org</text>
+
+  <!-- WordPress Nav Header in Midnight -->
+  <rect x="0" y="42" width="600" height="50" fill="#2E3433" />
+  <circle cx="40" cy="67" r="15" fill="#F7F0EB" />
+  <text x="40" y="73" fill="#2E3433" font-family="serif" font-size="18" font-weight="bold" text-anchor="middle">W</text>
+  <text x="70" y="72" fill="#FFFFFF" font-family="sans-serif" font-size="14" font-weight="bold">CloudTech Business CMS</text>
+  
+  <text x="330" y="71" fill="#D5BFAE" font-family="sans-serif" font-size="11">Home</text>
+  <text x="385" y="71" fill="#FFFFFF" font-family="sans-serif" font-size="11">Services</text>
+  <text x="450" y="71" fill="#FFFFFF" font-family="sans-serif" font-size="11">Case Studies</text>
+  <rect x="525" y="55" width="60" height="24" rx="4" fill="#A96A75" />
+  <text x="555" y="71" fill="#FFFFFF" font-family="sans-serif" font-size="10" font-weight="bold" text-anchor="middle">Contact</text>
+
+  <!-- Hero Banner in Parchment -->
+  <rect x="40" y="110" width="520" height="110" rx="8" fill="#D5BFAE" stroke="#6E8B7A" stroke-width="1.5" />
+  <text x="65" y="145" fill="#2E3433" font-family="sans-serif" font-size="18" font-weight="bold">Enterprise CMS &amp; Custom WP Solutions</text>
+  <text x="65" y="170" fill="#5F6650" font-family="sans-serif" font-size="12">Tailored templates, Gutenberg block integration, SEO and lightning performance.</text>
+  <rect x="65" y="185" width="115" height="26" rx="4" fill="#A96A75" />
+  <text x="122" y="202" fill="#FFFFFF" font-family="sans-serif" font-size="10" font-weight="bold" text-anchor="middle">Explore Solutions</text>
+
+  <!-- 3 WP Feature Cards -->
+  <rect x="40" y="240" width="160" height="110" rx="8" fill="#FFFFFF" stroke="#D5BFAE" />
+  <text x="55" y="265" fill="#6E8B7A" font-family="sans-serif" font-size="20">🎨</text>
+  <text x="55" y="290" fill="#2E3433" font-family="sans-serif" font-size="12" font-weight="bold">Custom Themes</text>
+  <text x="55" y="310" fill="#5F6650" font-family="sans-serif" font-size="10">Semantic PHP templates with responsive CSS styling.</text>
+
+  <rect x="220" y="240" width="160" height="110" rx="8" fill="#FFFFFF" stroke="#D5BFAE" />
+  <text x="235" y="265" fill="#6E8B7A" font-family="sans-serif" font-size="20">⚡</text>
+  <text x="235" y="290" fill="#2E3433" font-family="sans-serif" font-size="12" font-weight="bold">Speed &amp; SEO</text>
+  <text x="235" y="310" fill="#5F6650" font-family="sans-serif" font-size="10">Asset minification, clean markup and caching setups.</text>
+
+  <rect x="400" y="240" width="160" height="110" rx="8" fill="#FFFFFF" stroke="#D5BFAE" />
+  <text x="415" y="265" fill="#6E8B7A" font-family="sans-serif" font-size="20">🔒</text>
+  <text x="415" y="290" fill="#2E3433" font-family="sans-serif" font-size="12" font-weight="bold">Plugin Security</text>
+  <text x="415" y="310" fill="#5F6650" font-family="sans-serif" font-size="10">Hardened wp-admin, secure forms &amp; CloudTech vetted.</text>
+</svg>

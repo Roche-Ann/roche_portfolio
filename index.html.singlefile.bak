@@ -1,0 +1,2420 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Roche-Ann P. Mapait | Full-Stack Web Developer & BS IT</title>
+  <meta name="description"
+    content="Portfolio of Roche-Ann P. Mapait - BS IT Graduate and Full-Stack Web Developer from Philippines. I build responsive web systems from frontend to backend and database.">
+  <meta name="author" content="Roche-Ann P. Mapait">
+  <meta name="keywords"
+    content="Roche-Ann Mapait, Full-Stack Developer, BS IT, PHP, MySQL, React, Tailwind CSS, WordPress, Philippines, Web Developer">
+
+  <!-- Open Graph Meta Tags -->
+  <meta property="og:title" content="Roche-Ann P. Mapait | Full-Stack Web Developer">
+  <meta property="og:description" content="I build responsive web systems from frontend to backend and database.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/images/profile-photo.jpg?v=grad2">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Science+Gothic:wght@100..900&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Science+Gothic:wght@100..900&display=swap"
+    rel="stylesheet">
+
+  <!-- Immediate Theme Initializer: Default to Sunset Dark Mode if not set, or restore saved -->
+  <script>
+    (function () {
+      try {
+        const theme = localStorage.getItem('portfolio-theme');
+        if (theme === 'light') {
+          document.documentElement.classList.remove('dark');
+        } else {
+          // Default to Sunset Dark Mode
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { }
+    })();
+  </script>
+
+  <!-- Tailwind CSS (Local with CDN fallback) -->
+  <script src="assets/js/tailwind.min.js"></script>
+  <script>
+    if (typeof tailwind === 'undefined') {
+      document.write('<script src="https://cdn.tailwindcss.com"><\/script>');
+    }
+  </script>
+  <script>
+    window.tailwind = window.tailwind || {};
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            earth: {
+              midnight: '#2E3433',       /* Navbar, footer, headings */
+              midnightDark: '#222726',
+              olive: '#5F6650',          /* Secondary headings, timeline */
+              sage: '#6E8B7A',           /* Accents, skill pills, icons */
+              grape: '#A96A75',          /* Buttons, CTA, highlights */
+              grapeHover: '#955863',
+              parchment: '#D5BFAE',      /* Section backgrounds */
+              parchmentSoft: '#E6D7CB',
+              peony: '#F7F0EB',          /* Main background */
+              cardBg: '#FFFFFF'
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Lucide Icons (Local with CDN fallback) -->
+  <script src="assets/js/lucide.min.js"></script>
+  <script>
+    if (typeof lucide === 'undefined') {
+      document.write('<script src="https://unpkg.com/lucide@latest"><\/script>');
+    }
+  </script>
+
+  <!-- Custom Earthy Styles -->
+  <link rel="stylesheet" href="assets/css/styles.css?v=sciencegothic">
+
+
+</head>
+
+<body
+  class="bg-[#F7F0EB] text-[#2E3433] antialiased selection:bg-[#D5BFAE] selection:text-[#2E3433] min-h-screen flex flex-col justify-between">
+
+  <!-- ========================================================
+       TOP NOTIFICATION BAR / AVAILABILITY TICKER (Midnight)
+       ======================================================== -->
+  <div class="bg-[#2E3433] text-[#F7F0EB] text-xs sm:text-sm py-2 px-4 border-b border-[#242928]">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center space-x-2">
+        <span class="relative flex h-2.5 w-2.5">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#A96A75] opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#A96A75]"></span>
+        </span>
+        <span class="font-medium text-[#D5BFAE]">Available for Hire:</span>
+        <span class="text-white">Full-Stack Web Developer &amp; BS IT Specialist | Philippines</span>
+      </div>
+      <div class="hidden sm:flex items-center space-x-4 text-[#D5BFAE]">
+        <a href="https://www.linkedin.com/in/roche-ann-mapait" target="_blank" rel="noopener noreferrer"
+          class="hover:text-white transition-colors flex items-center gap-1.5" title="View LinkedIn Profile">
+          <i data-lucide="linkedin" class="w-3.5 h-3.5 text-[#A96A75]"></i>
+          <span>LinkedIn</span>
+        </a>
+        <span class="text-[#5F6650]">•</span>
+        <a href="mailto:roche.mapait@gmail.com" class="hover:text-white transition-colors flex items-center gap-1.5">
+          <i data-lucide="mail" class="w-3.5 h-3.5 text-[#A96A75]"></i>
+          <span>roche.mapait@gmail.com</span>
+        </a>
+        <span class="text-[#5F6650]">•</span>
+        <a href="tel:+639346264296" class="hover:text-white transition-colors flex items-center gap-1.5">
+          <i data-lucide="phone" class="w-3.5 h-3.5 text-[#A96A75]"></i>
+          <span>+63 934 6264 296</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       STICKY HEADER / NAVIGATION (Midnight #2E3433)
+       ======================================================== -->
+  <header id="mainNavbar"
+    class="sticky top-0 z-50 bg-[#2E3433] text-white border-b border-[#5F6650]/40 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+
+        <!-- Logo / Personal Brand -->
+        <a href="#" class="group flex items-center gap-3">
+          <div
+            class="w-11 h-11 rounded-full overflow-hidden border-2 border-[#A96A75] shadow-md group-hover:scale-105 transition-transform shrink-0 bg-[#2E3433]">
+            <img src="assets/images/profile-photo.jpg?v=grad2" alt="Roche-Ann P. Mapait" class="w-full h-full object-cover"
+              style="object-fit: cover; object-position: center 15%;">
+          </div>
+          <div>
+            <div
+              class="font-name text-base sm:text-lg font-extrabold tracking-tight text-white group-hover:text-[#D5BFAE] transition-colors">
+              ROCHE-ANN P. MAPAIT
+            </div>
+            <div class="text-xs font-semibold text-[#D5BFAE] tracking-wide uppercase">
+              Full-Stack Developer • BS IT
+            </div>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center space-x-1 xl:space-x-2">
+          <a href="#about"
+            class="nav-desktop-link px-3 py-2 text-sm font-medium text-[#F7F0EB]/80 hover:text-white transition-colors">About</a>
+          <a href="#skills"
+            class="nav-desktop-link px-3 py-2 text-sm font-medium text-[#F7F0EB]/80 hover:text-white transition-colors">Skills</a>
+          <a href="#projects"
+            class="nav-desktop-link px-3 py-2 text-sm font-medium text-[#F7F0EB]/80 hover:text-white transition-colors">Projects</a>
+          <a href="#experience"
+            class="nav-desktop-link px-3 py-2 text-sm font-medium text-[#F7F0EB]/80 hover:text-white transition-colors">Experience</a>
+          <a href="#certification"
+            class="nav-desktop-link px-3 py-2 text-sm font-medium text-[#F7F0EB]/80 hover:text-white transition-colors">Certification</a>
+          <a href="#services"
+            class="nav-desktop-link px-3 py-2 text-sm font-medium text-[#F7F0EB]/80 hover:text-white transition-colors">Services</a>
+          <a href="#contact"
+            class="nav-desktop-link px-3 py-2 text-sm font-medium text-[#F7F0EB]/80 hover:text-white transition-colors">Contact</a>
+        </nav>
+
+        <!-- Theme Mode Toggle Button (Sign / Icon Only) -->
+        <div class="hidden sm:flex items-center">
+          <button id="themeToggleBtn" onclick="if(window.toggleSunsetTheme)window.toggleSunsetTheme(event)"
+            class="w-10 h-10 rounded-xl bg-[#5F6650]/40 hover:bg-[#5F6650] text-[#F7F0EB] hover:text-white border border-[#6E8B7A] shadow-sm flex items-center justify-center transition-all cursor-pointer group"
+            title="Toggle Dark / Light Mode" aria-label="Toggle Dark / Light Mode">
+            <i id="themeToggleIcon" data-lucide="moon"
+              class="w-5 h-5 text-[#D5BFAE] group-hover:rotate-12 transition-transform"></i>
+          </button>
+        </div>
+
+        <!-- Mobile Mode Toggle & Menu Button -->
+        <div class="flex items-center gap-2 lg:hidden">
+          <button id="mobileThemeToggleBtn" onclick="if(window.toggleSunsetTheme)window.toggleSunsetTheme(event)"
+            class="w-10 h-10 rounded-xl bg-[#5F6650]/40 hover:bg-[#5F6650] text-[#F7F0EB] hover:text-white border border-[#6E8B7A] flex items-center justify-center transition-colors"
+            title="Toggle Dark / Light Mode" aria-label="Toggle Dark / Light Mode">
+            <i id="mobileThemeToggleIcon" data-lucide="moon" class="w-5 h-5 text-[#D5BFAE]"></i>
+          </button>
+          <button id="mobileMenuBtn" type="button"
+            class="p-2.5 rounded-lg text-white hover:bg-[#5F6650]/40 transition-colors" aria-label="Toggle mobile menu"
+            aria-expanded="false">
+            <i data-lucide="menu" class="w-6 h-6"></i>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Mobile Drawer Menu in Midnight -->
+    <div id="mobileMenu" class="hidden lg:hidden border-b border-[#5F6650] bg-[#2E3433] px-4 pt-3 pb-6 shadow-2xl">
+      <div class="flex flex-col space-y-1">
+        <a href="#about"
+          class="mobile-nav-link px-3 py-2.5 rounded-md text-base font-semibold text-[#F7F0EB] hover:bg-[#5F6650]/40 hover:text-white">About
+          Me</a>
+        <a href="#skills"
+          class="mobile-nav-link px-3 py-2.5 rounded-md text-base font-semibold text-[#F7F0EB] hover:bg-[#5F6650]/40 hover:text-white">Skills
+          &amp; Tech Stack</a>
+        <a href="#projects"
+          class="mobile-nav-link px-3 py-2.5 rounded-md text-base font-semibold text-[#F7F0EB] hover:bg-[#5F6650]/40 hover:text-white">Featured
+          Projects</a>
+        <a href="#experience"
+          class="mobile-nav-link px-3 py-2.5 rounded-md text-base font-semibold text-[#F7F0EB] hover:bg-[#5F6650]/40 hover:text-white">Experience
+          &amp; OJT</a>
+        <a href="#certification"
+          class="mobile-nav-link px-3 py-2.5 rounded-md text-base font-semibold text-[#F7F0EB] hover:bg-[#5F6650]/40 hover:text-white">CloudTech
+          Certification</a>
+        <a href="#services"
+          class="mobile-nav-link px-3 py-2.5 rounded-md text-base font-semibold text-[#F7F0EB] hover:bg-[#5F6650]/40 hover:text-white">Services
+          Offered</a>
+        <a href="#contact"
+          class="mobile-nav-link px-3 py-2.5 rounded-md text-base font-semibold text-[#F7F0EB] hover:bg-[#5F6650]/40 hover:text-white">Contact
+          &amp; Inquiries</a>
+        <a href="https://www.linkedin.com/in/roche-ann-mapait" target="_blank" rel="noopener noreferrer"
+          class="mobile-nav-link px-3 py-2.5 rounded-md text-base font-semibold text-[#D5BFAE] hover:bg-[#5F6650]/40 hover:text-white flex items-center gap-2">
+          <i data-lucide="linkedin" class="w-4 h-4 text-[#A96A75]"></i>
+          <span>LinkedIn Profile</span>
+        </a>
+        <a href="https://www.facebook.com/share/1JJdTTwWNv/" target="_blank" rel="noopener noreferrer"
+          class="mobile-nav-link px-3 py-2.5 rounded-md text-base font-semibold text-[#D5BFAE] hover:bg-[#5F6650]/40 hover:text-white flex items-center gap-2">
+          <svg class="w-4 h-4 fill-current text-[#1877F2]" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+          <span>Facebook</span>
+        </a>
+        <a href="https://www.tiktok.com/@sheknowsroc" target="_blank" rel="noopener noreferrer"
+          class="mobile-nav-link px-3 py-2.5 rounded-md text-base font-semibold text-[#D5BFAE] hover:bg-[#5F6650]/40 hover:text-white flex items-center gap-2">
+          <svg class="w-4 h-4 fill-current text-white" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64c.298-.002.595.042.88.13V9.4a6.33 6.33 0 0 0-1-.08A6.34 6.34 0 0 0 3 15.66a6.34 6.34 0 0 0 10.82 4.46 6.27 6.27 0 0 0 1.88-4.48V8.71a8.28 8.28 0 0 0 4.89 1.58V6.84a4.86 4.86 0 0 1-1-.15z"/></svg>
+          <span>TikTok - @sheknowsroc</span>
+        </a>
+      </div>
+      <div class="mt-4 pt-4 border-t border-[#5F6650]/50 flex flex-col gap-2.5">
+        <button id="drawerThemeToggleBtn" onclick="if(window.toggleSunsetTheme)window.toggleSunsetTheme(event)"
+          class="w-full flex items-center justify-center gap-2 py-2.5 text-sm font-semibold rounded-lg bg-[#5F6650]/40 text-[#F7F0EB] border border-[#6E8B7A] hover:bg-[#5F6650] transition-colors">
+          <i id="drawerThemeToggleIcon" data-lucide="moon" class="w-4 h-4 text-[#D5BFAE]"></i>
+          <span id="drawerThemeToggleText">Toggle Theme Mode</span>
+        </button>
+        <a href="#contact"
+          class="mobile-nav-link w-full flex items-center justify-center gap-2 py-3 text-sm font-bold text-white rounded-lg bg-[#A96A75] hover:bg-[#955863] shadow-md">
+          <span>Get in Touch</span>
+          <i data-lucide="mail" class="w-4 h-4"></i>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================
+       HERO SECTION (Peony #F7F0EB Canvas)
+       ======================================================== -->
+  <section id="hero" class="relative pt-12 pb-20 md:pt-20 md:pb-32 overflow-hidden bg-[#F7F0EB]">
+    <!-- Ambient Earthy Blobs -->
+    <div class="absolute -top-32 -left-32 w-96 h-96 bg-[#D5BFAE]/30 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute top-1/2 -right-32 w-96 h-96 bg-[#A96A75]/15 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute bottom-0 left-1/3 w-80 h-80 bg-[#6E8B7A]/20 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+
+        <!-- Left Column: Copy & CTAs (7 cols) -->
+        <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+
+          <!-- Status Pill in Sage / Olive -->
+          <div
+            class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#D5BFAE] shadow-sm text-xs font-semibold text-[#2E3433]">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#A96A75] animate-pulse"></span>
+            <span>BS IT Graduate &amp; Full-Stack Web Developer</span>
+            <span class="text-[#D5BFAE]">|</span>
+            <span class="text-[#5F6650] font-bold">Philippines 🇵🇭</span>
+          </div>
+
+          <!-- Main Hero Heading (Midnight #2E3433) -->
+          <div class="space-y-2">
+            <h1 class="font-name text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-[#2E3433] leading-tight min-h-[1.25em]">
+              <span id="typingHeroName" class="font-name inline"></span><span id="typingHeroCursor" class="typing-cursor text-[#A96A75] font-light" aria-hidden="true">|</span>
+              <span class="sr-only">ROCHE-ANN P. MAPAIT</span>
+            </h1>
+            <!-- Secondary Heading in Olive #5F6650 -->
+            <div
+              class="text-xl sm:text-2xl lg:text-3xl font-bold text-[#5F6650] flex items-center justify-center lg:justify-start gap-2 flex-wrap">
+              <span>Full-Stack Web Developer</span>
+              <span class="text-[#A96A75]">|</span>
+              <span class="text-[#A96A75]">BS IT</span>
+            </div>
+          </div>
+
+          <!-- Hero Quote / Tagline with Grape Accent Border -->
+          <div
+            class="hero-tagline-box relative p-4 sm:p-5 rounded-2xl bg-white border-l-4 border-[#A96A75] shadow-sm border border-[#D5BFAE]/60">
+            <p class="hero-tagline text-base sm:text-lg lg:text-xl font-semibold italic text-[#2E3433]">
+              "Building clean, functional web experiences that are accessible online and user-friendly"
+            </p>
+          </div>
+
+          <!-- Value Description in Midnight Text -->
+          <p class="text-[#2E3433]/80 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto lg:mx-0">
+            Specializing in building end-to-end web architectures with modern frontend frameworks (React, Tailwind CSS),
+            robust server-side scripting (PHP APIs), and optimized relational databases (MySQL). Equipped with
+            real-world IT infrastructure, systems development, and data audit experience.
+          </p>
+
+          <!-- Direct Contact Pills with 1-Click Copy -->
+          <div class="pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-3">
+            <!-- Email Pill -->
+            <div
+              class="flex items-center bg-white rounded-xl border border-[#D5BFAE] shadow-sm overflow-hidden text-xs sm:text-sm">
+              <a href="mailto:roche.mapait@gmail.com"
+                class="flex items-center gap-2 px-3.5 py-2.5 text-[#2E3433] hover:text-[#A96A75] hover:bg-[#F7F0EB] transition-colors">
+                <i data-lucide="mail" class="w-4 h-4 text-[#6E8B7A]"></i>
+                <span class="font-medium">roche.mapait@gmail.com</span>
+              </a>
+              <button data-copy="roche.mapait@gmail.com" data-copy-label="Email" title="Copy email address"
+                class="px-2.5 py-2.5 bg-[#F7F0EB] hover:bg-[#D5BFAE]/40 text-[#2E3433] border-l border-[#D5BFAE] transition-colors">
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+
+            <!-- Phone Pill -->
+            <div
+              class="flex items-center bg-white rounded-xl border border-[#D5BFAE] shadow-sm overflow-hidden text-xs sm:text-sm">
+              <a href="tel:+639346264296"
+                class="flex items-center gap-2 px-3.5 py-2.5 text-[#2E3433] hover:text-[#A96A75] hover:bg-[#F7F0EB] transition-colors">
+                <i data-lucide="phone" class="w-4 h-4 text-[#6E8B7A]"></i>
+                <span class="font-medium">+63 934 6264 296</span>
+              </a>
+              <button data-copy="+63 934 6264 296" data-copy-label="Phone number" title="Copy phone number"
+                class="px-2.5 py-2.5 bg-[#F7F0EB] hover:bg-[#D5BFAE]/40 text-[#2E3433] border-l border-[#D5BFAE] transition-colors">
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Trust Badges in Olive & Sage -->
+          <div class="pt-4 grid grid-cols-3 gap-2 sm:gap-4 max-w-lg mx-auto lg:mx-0">
+            <div class="bg-white p-3 rounded-xl border border-[#D5BFAE] text-center shadow-sm">
+              <div class="text-xl sm:text-2xl font-black text-[#2E3433]">BS IT</div>
+              <div class="text-[11px] sm:text-xs text-[#5F6650] font-medium">Graduate Degree</div>
+            </div>
+            <div class="bg-white p-3 rounded-xl border border-[#D5BFAE] text-center shadow-sm">
+              <div class="text-xl sm:text-2xl font-black text-[#A96A75]">6+</div>
+              <div class="text-[11px] sm:text-xs text-[#5F6650] font-medium">Core Projects</div>
+            </div>
+            <div class="bg-white p-3 rounded-xl border border-[#D5BFAE] text-center shadow-sm">
+              <div class="text-xl sm:text-2xl font-black text-[#5F6650]">CloudTech</div>
+              <div class="text-[11px] sm:text-xs text-[#5F6650] font-medium">WP Certified</div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Right Column: Large Circular Profile Photo with Midnight Border & Grape Accent Ring (5 cols) -->
+        <div class="lg:col-span-5 flex flex-col items-center justify-center">
+          <div class="relative w-full max-w-sm sm:max-w-md flex flex-col items-center">
+
+            <!-- Ambient Earthy Glow behind Circle -->
+            <div
+              class="profile-ambient-glow absolute inset-0 bg-gradient-to-tr from-[#5F6650]/30 via-[#A96A75]/30 to-[#D5BFAE]/40 rounded-full blur-3xl transform scale-95 pointer-events-none">
+            </div>
+
+            <!-- Outer Grape #A96A75 Accent Ring -->
+            <div
+              class="profile-photo-ring relative p-2.5 sm:p-3 rounded-full bg-gradient-to-br from-[#A96A75] via-[#A96A75] to-[#5F6650] shadow-2xl ring-4 sm:ring-8 ring-[#A96A75]/25 ring-offset-4 ring-offset-[#F7F0EB]">
+
+              <!-- Inner Midnight #2E3433 Border Container -->
+              <div
+                class="profile-photo-border w-64 h-64 sm:w-80 sm:h-80 md:w-88 md:h-88 lg:w-96 lg:h-96 rounded-full overflow-hidden border-[6px] sm:border-8 border-[#2E3433] bg-[#2E3433] relative shadow-inner">
+                <img src="assets/images/profile-photo.jpg?v=grad2" alt="Roche-Ann P. Mapait - Full-Stack Web Developer"
+                  class="w-full h-full object-cover transition-transform duration-700 ease-out hover:scale-105"
+                  style="object-fit: cover; object-position: center 15%;">
+              </div>
+
+              <!-- Floating Tech Badges around the Circle -->
+              <div
+                class="absolute -top-1 -right-1 sm:top-2 sm:right-2 bg-white px-3.5 py-1.5 rounded-full shadow-lg border border-[#D5BFAE] flex items-center gap-2 animate-float">
+                <span class="w-2.5 h-2.5 rounded-full bg-[#A96A75]"></span>
+                <span class="text-xs font-bold text-[#2E3433]">BS IT Graduate</span>
+              </div>
+
+              <div
+                class="absolute bottom-4 -left-2 sm:bottom-6 sm:left-1 bg-white px-3.5 py-1.5 rounded-full shadow-lg border border-[#D5BFAE] flex items-center gap-2">
+                <i data-lucide="code-2" class="w-3.5 h-3.5 text-[#6E8B7A]"></i>
+                <span class="text-xs font-bold text-[#2E3433]">Full-Stack Dev</span>
+              </div>
+            </div>
+
+            <!-- Small Badge Below: "Available for Work" -->
+            <div
+              class="mt-6 inline-flex items-center gap-2 px-5 py-2 rounded-full bg-white border-2 border-[#A96A75] shadow-md text-xs sm:text-sm font-bold text-[#2E3433]">
+              <span class="relative flex h-2.5 w-2.5">
+                <span
+                  class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#A96A75] opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#A96A75]"></span>
+              </span>
+              <span class="font-name font-bold tracking-wide">ROCHE-ANN MAPAIT</span>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================
+       ABOUT ME SECTION (Parchment #D5BFAE Background)
+       ======================================================== -->
+  <section id="about" class="py-20 bg-[#D5BFAE]/30 border-y border-[#D5BFAE] relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Section Header -->
+      <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
+        <div
+          class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white text-[#5F6650] text-xs font-bold uppercase tracking-wider border border-[#D5BFAE]">
+          <i data-lucide="user" class="w-3.5 h-3.5 text-[#6E8B7A]"></i>
+          <span>Background &amp; Profile</span>
+        </div>
+        <!-- Headings in Midnight #2E3433 -->
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-[#2E3433] tracking-tight">
+          About <span class="text-[#A96A75]">Roche-Ann</span>
+        </h2>
+        <!-- Secondary Heading in Olive #5F6650 -->
+        <p class="text-[#5F6650] text-base leading-relaxed font-medium">
+          A dedicated BS Information Technology graduate with hands-on capabilities across frontend design, backend
+          systems, database modeling, and technical support.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+
+        <!-- Left: Profile Photo & Highlights Cards (5 cols) in White Cards on Parchment -->
+        <div class="lg:col-span-5 space-y-4">
+
+          <!-- Smaller Version: Rounded Square with Olive #5F6650 Border -->
+          <div
+            class="bg-white p-5 rounded-3xl border border-[#D5BFAE] shadow-sm flex flex-col sm:flex-row items-center gap-5">
+            <div
+              class="relative w-36 h-36 sm:w-40 sm:h-40 rounded-2xl overflow-hidden border-4 border-[#5F6650] shadow-md bg-[#2E3433] shrink-0">
+              <img src="assets/images/profile-photo.jpg?v=grad2" alt="Roche-Ann P. Mapait - Full-Stack Developer"
+                class="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
+                style="object-fit: cover; object-position: center 15%;">
+            </div>
+            <div class="text-center sm:text-left space-y-1.5">
+              <span
+                class="inline-block px-2.5 py-0.5 rounded-md bg-[#F7F0EB] text-[#5F6650] border border-[#D5BFAE] text-[11px] font-bold uppercase tracking-wider">
+                Full-Stack Web Dev
+              </span>
+              <h4 class="text-lg font-black text-[#2E3433]">Roche-Ann P. Mapait</h4>
+              <p class="text-xs text-[#5F6650] font-medium leading-relaxed">
+                BS IT Graduate • React, PHP &amp; MySQL Specialist • Philippines
+              </p>
+            </div>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-white border border-[#D5BFAE] shadow-sm space-y-3">
+            <div class="w-10 h-10 rounded-xl bg-[#2E3433] text-white flex items-center justify-center">
+              <i data-lucide="graduation-cap" class="w-5 h-5 text-[#D5BFAE]"></i>
+            </div>
+            <h3 class="text-lg font-bold text-[#2E3433]">BS Information Technology Graduate</h3>
+            <p class="text-sm text-[#2E3433]/80 leading-relaxed">
+              Equipped with a solid academic foundation in the Software Development Life Cycle (SDLC), data structures,
+              web application architecture, and IT infrastructure administration.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-white border border-[#D5BFAE] shadow-sm space-y-3">
+            <div
+              class="w-10 h-10 rounded-xl bg-[#F7F0EB] text-[#5F6650] border border-[#D5BFAE] flex items-center justify-center">
+              <i data-lucide="cpu" class="w-5 h-5 text-[#6E8B7A]"></i>
+            </div>
+            <h3 class="text-lg font-bold text-[#2E3433]">Dual Expertise: Software &amp; Hardware</h3>
+            <p class="text-sm text-[#2E3433]/80 leading-relaxed">
+              Unlike developers restricted solely to code, Roche-Ann combines full-stack programming (React, PHP, MySQL)
+              with real-world technical support (Windows OS formatting, LAN router setup, printer troubleshooting, and
+              Excel inventory audits).
+            </p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-white border border-[#D5BFAE] shadow-sm space-y-3">
+            <div class="w-10 h-10 rounded-xl bg-[#5F6650] text-white flex items-center justify-center">
+              <i data-lucide="award" class="w-5 h-5 text-[#D5BFAE]"></i>
+            </div>
+            <h3 class="text-lg font-bold text-[#2E3433]">Certified Professional Credentials</h3>
+            <p class="text-sm text-[#2E3433]/80 leading-relaxed">
+              Certified by CloudTech in WordPress Web Development (Oct 19, 2025), validating industry-standard CMS
+              configuration, responsive theme architecture, and web security.
+            </p>
+          </div>
+        </div>
+
+        <!-- Right: Narrative & Career Highlights (7 cols) -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="space-y-4 text-[#2E3433] leading-relaxed">
+            <h3 class="text-2xl font-extrabold text-[#2E3433]">
+              "Building systems that don't just look great, but run reliably from user interface to database storage."
+            </h3>
+
+            <p class="text-[#2E3433]/90">
+              Mabuhay! I'm <strong>Roche-Ann P. Mapait</strong>, a Full-Stack Web Developer and BS IT graduate from the
+              Philippines. My passion lies in taking ideas and transforming them into functional, responsive web
+              applications that solve practical everyday problems.
+            </p>
+
+            <p class="text-[#2E3433]/90">
+              Throughout my academic journey and professional training, I have focused on mastering both ends of the
+              stack: designing intuitive, clean user interfaces with <strong>React</strong> and <strong>Tailwind
+                CSS</strong>, and powering them with robust <strong>PHP REST APIs</strong>, and relational <strong>MySQL
+                databases</strong> featuring complex JOIN queries and optimized schemas.
+            </p>
+
+            <p class="text-[#2E3433]/90">
+              In addition to web development, my practical OJT experience as a <strong>Property Custodian</strong> and
+              technical support specialist sharpened my analytical precision—organizing hardware assets, conducting
+              inventory audits in Excel, and configuring networking equipment. This blend of software engineering and IT
+              infrastructure makes me a dependable, resourceful addition to any tech team.
+            </p>
+          </div>
+
+          <!-- Quick facts grid in White on Parchment -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-2">
+            <div class="p-3.5 bg-white rounded-xl border border-[#D5BFAE] text-center shadow-sm">
+              <div class="text-xs text-[#5F6650] font-semibold uppercase">Degree</div>
+              <div class="text-sm font-bold text-[#2E3433] mt-1">BS IT</div>
+            </div>
+            <div class="p-3.5 bg-white rounded-xl border border-[#D5BFAE] text-center shadow-sm">
+              <div class="text-xs text-[#5F6650] font-semibold uppercase">Location</div>
+              <div class="text-sm font-bold text-[#2E3433] mt-1">Philippines</div>
+            </div>
+            <div class="p-3.5 bg-white rounded-xl border border-[#D5BFAE] text-center shadow-sm">
+              <div class="text-xs text-[#5F6650] font-semibold uppercase">Availability</div>
+              <div class="text-sm font-bold text-[#A96A75] mt-1">Full-Time / Freelance</div>
+            </div>
+            <div class="p-3.5 bg-white rounded-xl border border-[#D5BFAE] text-center shadow-sm">
+              <div class="text-xs text-[#5F6650] font-semibold uppercase">Language</div>
+              <div class="text-sm font-bold text-[#2E3433] mt-1">English, Filipino</div>
+            </div>
+          </div>
+
+          <!-- Actions (Only View Resume Button in About - Opens Pop-up with Download inside) -->
+          <div class="pt-2 flex flex-wrap items-center gap-3">
+            <button type="button" onclick="if(window.openResumeModal)window.openResumeModal();else{document.getElementById('resumeModal').classList.remove('hidden');document.body.style.overflow='hidden';}"
+              class="open-resume-btn inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#2E3433] text-white font-bold text-sm hover:bg-[#3D4544] shadow-md hover:shadow-lg transition-all cursor-pointer"
+              title="View Resume (Pop-up Preview)">
+              <i data-lucide="file-text" class="w-4 h-4 text-[#D5BFAE]"></i>
+              <span>View Resume</span>
+            </button>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================
+       SKILLS SECTION (Peony #F7F0EB Background & Sage Pills)
+       ======================================================== -->
+  <section id="skills" class="py-20 bg-[#F7F0EB] relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Section Header -->
+      <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
+        <div
+          class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white text-[#5F6650] text-xs font-bold uppercase tracking-wider border border-[#D5BFAE]">
+          <i data-lucide="code-2" class="w-3.5 h-3.5 text-[#6E8B7A]"></i>
+          <span>Technical Capabilities</span>
+        </div>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-[#2E3433] tracking-tight">
+          Categorized <span class="text-[#5F6650]">Skills &amp; Competencies</span>
+        </h2>
+        <p class="text-[#5F6650] text-base leading-relaxed font-medium">
+          Carefully categorized technical proficiencies covering the complete software engineering stack, IT
+          infrastructure support, and data management.
+        </p>
+      </div>
+
+      <!-- 6 Categorized Skill Cards (White Cards, Sage / Coffee #6E8B7A Pills and Icons) -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <!-- 1. FRONTEND -->
+        <div
+          class="bg-white rounded-2xl p-6 border border-[#D5BFAE] shadow-sm card-hover-effect flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <div
+                class="w-12 h-12 rounded-xl bg-[#F7F0EB] text-[#2E3433] flex items-center justify-center border border-[#D5BFAE]">
+                <i data-lucide="layout" class="w-6 h-6 text-[#6E8B7A]"></i>
+              </div>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-[#D5BFAE]/30 text-[#5F6650]">6
+                Technologies</span>
+            </div>
+            <h3 class="text-xl font-bold text-[#2E3433] mb-2">Frontend Development</h3>
+            <p class="text-xs text-[#5F6650] mb-4">
+              Building dynamic, accessible, mobile-first, responsive user interfaces and modular components.
+            </p>
+            <!-- Skill pills in Sage #6E8B7A -->
+            <div class="flex flex-wrap gap-2">
+              <span
+                class="px-3 py-1.5 rounded-lg bg-[#F7F0EB] text-[#2E3433] border border-[#6E8B7A]/40 text-xs font-bold">HTML</span>
+              <span
+                class="px-3 py-1.5 rounded-lg bg-[#F7F0EB] text-[#2E3433] border border-[#6E8B7A]/40 text-xs font-bold">CSS</span>
+              <span
+                class="px-3 py-1.5 rounded-lg bg-[#F7F0EB] text-[#2E3433] border border-[#6E8B7A]/40 text-xs font-bold">JavaScript</span>
+              <span
+                class="px-3 py-1.5 rounded-lg bg-[#F7F0EB] text-[#2E3433] border border-[#6E8B7A]/40 text-xs font-bold">Bootstrap</span>
+              <span
+                class="px-3 py-1.5 rounded-lg bg-[#F7F0EB] text-[#2E3433] border border-[#6E8B7A]/40 text-xs font-bold">Tailwind</span>
+              <span class="px-3 py-1.5 rounded-lg bg-[#6E8B7A] text-white text-xs font-bold shadow-sm">React</span>
+            </div>
+          </div>
+          <div
+            class="mt-6 pt-4 border-t border-[#D5BFAE]/40 text-[11px] text-[#5F6650] flex items-center justify-between">
+            <span>Responsive Layouts</span>
+            <span class="text-[#A96A75] font-semibold">High Proficiency</span>
+          </div>
+        </div>
+
+        <!-- 2. BACKEND -->
+        <div
+          class="bg-white rounded-2xl p-6 border border-[#D5BFAE] shadow-sm card-hover-effect flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <div
+                class="w-12 h-12 rounded-xl bg-[#F7F0EB] text-[#2E3433] flex items-center justify-center border border-[#D5BFAE]">
+                <i data-lucide="server" class="w-6 h-6 text-[#6E8B7A]"></i>
+              </div>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-[#D5BFAE]/30 text-[#5F6650]">3 Core
+                Pillars</span>
+            </div>
+            <h3 class="text-xl font-bold text-[#2E3433] mb-2">Backend Development</h3>
+            <p class="text-xs text-[#5F6650] mb-4">
+              Architecting secure server logic, scalable REST APIs, and structured SDLC execution.
+            </p>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 rounded-lg bg-[#6E8B7A] text-white text-xs font-bold shadow-sm">PHP</span>
+              <span
+                class="px-3 py-1.5 rounded-lg bg-[#F7F0EB] text-[#2E3433] border border-[#6E8B7A]/40 text-xs font-bold">API
+                (RESTful)</span>
+              <span
+                class="px-3 py-1.5 rounded-lg bg-[#F7F0EB] text-[#2E3433] border border-[#6E8B7A]/40 text-xs font-bold">SDLC</span>
+            </div>
+          </div>
+          <div
+            class="mt-6 pt-4 border-t border-[#D5BFAE]/40 text-[11px] text-[#5F6650] flex items-center justify-between">
+            <span>Endpoint Security &amp; Flow</span>
+            <span class="text-[#A96A75] font-semibold">Production Ready</span>
+          </div>
+        </div>
+
+        <!-- 3. DATABASE -->
+        <div
+          class="bg-white rounded-2xl p-6 border border-[#D5BFAE] shadow-sm card-hover-effect flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <div
+                class="w-12 h-12 rounded-xl bg-[#F7F0EB] text-[#2E3433] flex items-center justify-center border border-[#D5BFAE]">
+                <i data-lucide="database" class="w-6 h-6 text-[#6E8B7A]"></i>
+              </div>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-[#D5BFAE]/30 text-[#5F6650]">Relational
+                Engine</span>
+            </div>
+            <h3 class="text-xl font-bold text-[#2E3433] mb-2">Database Management</h3>
+            <p class="text-xs text-[#5F6650] mb-4">
+              Designing normalized schemas, writing multi-table relational joins, and secure CRUD execution.
+            </p>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 rounded-lg bg-[#6E8B7A] text-white text-xs font-bold shadow-sm">MySQL</span>
+              <span
+                class="px-3 py-1.5 rounded-lg bg-[#F7F0EB] text-[#2E3433] border border-[#6E8B7A]/40 text-xs font-bold">CRUD
+                Operations</span>
+              <span
+                class="px-3 py-1.5 rounded-lg bg-[#F7F0EB] text-[#2E3433] border border-[#6E8B7A]/40 text-xs font-bold">Joins
+                (Inner, Left, Outer)</span>
+            </div>
+          </div>
+          <div
+            class="mt-6 pt-4 border-t border-[#D5BFAE]/40 text-[11px] text-[#5F6650] flex items-center justify-between">
+            <span>Query Optimization &amp; Integrity</span>
+            <span class="text-[#A96A75] font-semibold">Advanced SQL</span>
+          </div>
+        </div>
+
+        <!-- 4. TOOLS -->
+        <div
+          class="bg-white rounded-2xl p-6 border border-[#D5BFAE] shadow-sm card-hover-effect flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <div
+                class="w-12 h-12 rounded-xl bg-[#F7F0EB] text-[#2E3433] flex items-center justify-center border border-[#D5BFAE]">
+                <i data-lucide="wrench" class="w-6 h-6 text-[#6E8B7A]"></i>
+              </div>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-[#D5BFAE]/30 text-[#5F6650]">5 Dev
+                Utilities</span>
+            </div>
+            <h3 class="text-xl font-bold text-[#2E3433] mb-2">Tools &amp; Environments</h3>
+            <p class="text-xs text-[#5F6650] mb-4">
+              Version control, collaborative code repositories, design prototyping, and CMS management.
+            </p>
+            <div class="flex flex-wrap gap-2">
+              <span
+                class="px-3 py-1.5 rounded-lg bg-[#F7F0EB] text-[#2E3433] border border-[#6E8B7A]/40 text-xs font-bold">Git</span>
+              <span
+                class="px-3 py-1.5 rounded-lg bg-[#F7F0EB] text-[#2E3433] border border-[#6E8B7A]/40 text-xs font-bold">GitHub</span>
+              <span
+                class="px-3 py-1.5 rounded-lg bg-[#F7F0EB] text-[#2E3433] border border-[#6E8B7A]/40 text-xs font-bold">VS
+                Code</span>
+              <span
+                class="px-3 py-1.5 rounded-lg bg-[#F7F0EB] text-[#2E3433] border border-[#6E8B7A]/40 text-xs font-bold">Figma</span>
+              <span class="px-3 py-1.5 rounded-lg bg-[#6E8B7A] text-white text-xs font-bold shadow-sm">WordPress</span>
+            </div>
+          </div>
+          <div
+            class="mt-6 pt-4 border-t border-[#D5BFAE]/40 text-[11px] text-[#5F6650] flex items-center justify-between">
+            <span>Workflow &amp; Version Control</span>
+            <span class="text-[#A96A75] font-semibold">Seamless Git Flow</span>
+          </div>
+        </div>
+
+        <!-- 5. SUPPORT -->
+        <div
+          class="bg-white rounded-2xl p-6 border border-[#D5BFAE] shadow-sm card-hover-effect flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <div
+                class="w-12 h-12 rounded-xl bg-[#F7F0EB] text-[#2E3433] flex items-center justify-center border border-[#D5BFAE]">
+                <i data-lucide="network" class="w-6 h-6 text-[#6E8B7A]"></i>
+              </div>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-[#D5BFAE]/30 text-[#5F6650]">IT Support</span>
+            </div>
+            <h3 class="text-xl font-bold text-[#2E3433] mb-2">Technical IT Support</h3>
+            <p class="text-xs text-[#5F6650] mb-4">
+              Operating system deployment, hardware peripherals, network diagnostics, and connectivity.
+            </p>
+            <div class="flex flex-wrap gap-2">
+              <span
+                class="px-3 py-1.5 rounded-lg bg-[#F7F0EB] text-[#2E3433] border border-[#6E8B7A]/40 text-xs font-bold">Windows
+                Formatting</span>
+              <span
+                class="px-3 py-1.5 rounded-lg bg-[#F7F0EB] text-[#2E3433] border border-[#6E8B7A]/40 text-xs font-bold">Printer
+                Setup</span>
+              <span
+                class="px-3 py-1.5 rounded-lg bg-[#F7F0EB] text-[#2E3433] border border-[#6E8B7A]/40 text-xs font-bold">Wi-Fi
+                LAN</span>
+              <span
+                class="px-3 py-1.5 rounded-lg bg-[#F7F0EB] text-[#2E3433] border border-[#6E8B7A]/40 text-xs font-bold">Router
+                Config</span>
+            </div>
+          </div>
+          <div
+            class="mt-6 pt-4 border-t border-[#D5BFAE]/40 text-[11px] text-[#5F6650] flex items-center justify-between">
+            <span>Hardware &amp; Networking</span>
+            <span class="text-[#A96A75] font-semibold">Practical OJT Tested</span>
+          </div>
+        </div>
+
+        <!-- 6. DATA -->
+        <div
+          class="bg-white rounded-2xl p-6 border border-[#D5BFAE] shadow-sm card-hover-effect flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <div
+                class="w-12 h-12 rounded-xl bg-[#F7F0EB] text-[#2E3433] flex items-center justify-center border border-[#D5BFAE]">
+                <i data-lucide="file-spreadsheet" class="w-6 h-6 text-[#6E8B7A]"></i>
+              </div>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-[#D5BFAE]/30 text-[#5F6650]">Data
+                Integrity</span>
+            </div>
+            <h3 class="text-xl font-bold text-[#2E3433] mb-2">Data Management &amp; Audit</h3>
+            <p class="text-xs text-[#5F6650] mb-4">
+              Accurate alphanumeric record encoding, stock verification, and error-free auditing.
+            </p>
+            <div class="flex flex-wrap gap-2">
+              <span
+                class="px-3 py-1.5 rounded-lg bg-[#F7F0EB] text-[#2E3433] border border-[#6E8B7A]/40 text-xs font-bold">Excel
+                Encoding</span>
+              <span class="px-3 py-1.5 rounded-lg bg-[#6E8B7A] text-white text-xs font-bold shadow-sm">Auditing</span>
+              <span
+                class="px-3 py-1.5 rounded-lg bg-[#F7F0EB] text-[#2E3433] border border-[#6E8B7A]/40 text-xs font-bold">Spreadsheet
+                Analysis</span>
+            </div>
+          </div>
+          <div
+            class="mt-6 pt-4 border-t border-[#D5BFAE]/40 text-[11px] text-[#5F6650] flex items-center justify-between">
+            <span>Asset Tracking &amp; Accuracy</span>
+            <span class="text-[#A96A75] font-semibold">100% Precision</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================
+       PROJECTS SECTION (Parchment #D5BFAE Background)
+       ======================================================== -->
+  <section id="projects" class="py-20 bg-[#D5BFAE]/30 border-t border-[#D5BFAE] relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Section Header -->
+      <div class="text-center max-w-3xl mx-auto mb-12 space-y-3">
+        <div
+          class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white text-[#5F6650] text-xs font-bold uppercase tracking-wider border border-[#D5BFAE]">
+          <i data-lucide="briefcase" class="w-3.5 h-3.5 text-[#6E8B7A]"></i>
+          <span>Featured Work</span>
+        </div>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-[#2E3433] tracking-tight">
+          Systems &amp; Applications <span class="text-[#5F6650]">Built by Roche-Ann</span>
+        </h2>
+        <p class="text-[#5F6650] text-base leading-relaxed font-medium">
+          Explore complete systems spanning full-stack web applications, React frontends, PHP and MySQL relational
+          portals, and IT infrastructure loggers.
+        </p>
+      </div>
+
+      <!-- Filter Tabs (Active in Grape #A96A75) -->
+      <div class="flex flex-wrap items-center justify-center gap-2 mb-10">
+        <button
+          class="filter-btn px-4 py-2 text-xs sm:text-sm font-bold rounded-xl bg-[#A96A75] text-white shadow-sm border border-[#A96A75] transition-all"
+          data-filter="all">
+          All Projects (7)
+        </button>
+        <button
+          class="filter-btn px-4 py-2 text-xs sm:text-sm font-semibold rounded-xl bg-white text-[#2E3433] border border-[#D5BFAE] hover:border-[#6E8B7A] transition-all"
+          data-filter="fullstack">
+          Full-Stack Web Systems
+        </button>
+        <button
+          class="filter-btn px-4 py-2 text-xs sm:text-sm font-semibold rounded-xl bg-white text-[#2E3433] border border-[#D5BFAE] hover:border-[#6E8B7A] transition-all"
+          data-filter="frontend">
+          React &amp; Frontend
+        </button>
+        <button
+          class="filter-btn px-4 py-2 text-xs sm:text-sm font-semibold rounded-xl bg-white text-[#2E3433] border border-[#D5BFAE] hover:border-[#6E8B7A] transition-all"
+          data-filter="backend">
+          PHP &amp; MySQL
+        </button>
+        <button
+          class="filter-btn px-4 py-2 text-xs sm:text-sm font-semibold rounded-xl bg-white text-[#2E3433] border border-[#D5BFAE] hover:border-[#6E8B7A] transition-all"
+          data-filter="support">
+          IT Support &amp; Tools
+        </button>
+      </div>
+
+      <!-- Projects Grid (7 Projects) in White Cards on Parchment Canvas -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+        <!-- 1. UMAN - Research Capstone Project (FEATURED) -->
+        <div
+          class="project-card bg-white rounded-2xl border-2 border-[#A96A75] shadow-md hover:shadow-xl overflow-hidden flex flex-col justify-between card-hover-effect transition-all"
+          data-category="fullstack backend">
+          <div>
+            <div class="relative aspect-video bg-[#2E3433] overflow-hidden group cursor-pointer view-project-btn"
+              data-project="uman">
+              <img src="assets/images/project-uman.svg" alt="UMAN - Research Capstone Project"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+              <div
+                class="absolute inset-0 bg-[#2E3433]/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                <span class="px-3.5 py-1.5 rounded-lg bg-white text-[#2E3433] font-bold text-xs shadow-md">Click for
+                  System Details</span>
+              </div>
+              <div class="absolute top-3 right-3 flex flex-col items-end gap-1">
+                <span
+                  class="px-2.5 py-1 rounded-md text-[11px] font-bold bg-[#A96A75] text-white shadow flex items-center gap-1">
+                  <i data-lucide="award" class="w-3 h-3"></i>
+                  <span>FEATURED • Capstone</span>
+                </span>
+                <span
+                  class="px-2 py-0.5 rounded text-[10px] font-semibold bg-[#2E3433]/90 text-[#D5BFAE] border border-[#5F6650]/60 backdrop-blur-sm">
+                  Role: System Developer
+                </span>
+              </div>
+            </div>
+            <div class="p-6">
+              <div class="text-xs font-semibold text-[#A96A75] uppercase tracking-wider mb-1">
+                HTML + CSS + JavaScript + PHP + MySQL
+              </div>
+              <h3 class="text-xl font-bold text-[#2E3433] mb-2">UMAN - Research Capstone Project</h3>
+              <p class="text-[#2E3433]/80 text-sm leading-relaxed mb-4">
+                Research Capstone Project - Full-stack web-based system developed as part of BS Information Technology
+                capstone. Built with frontend, backend, and database - responsive UI, API integration, and system
+                modules.
+              </p>
+              <div class="flex flex-wrap gap-1.5 mb-2">
+                <span
+                  class="text-[10px] font-semibold px-2 py-0.5 rounded bg-[#F7F0EB] text-[#2E3433] border border-[#D5BFAE]">HTML</span>
+                <span
+                  class="text-[10px] font-semibold px-2 py-0.5 rounded bg-[#F7F0EB] text-[#2E3433] border border-[#D5BFAE]">CSS</span>
+                <span
+                  class="text-[10px] font-semibold px-2 py-0.5 rounded bg-[#F7F0EB] text-[#2E3433] border border-[#D5BFAE]">JavaScript</span>
+                <span
+                  class="text-[10px] font-semibold px-2 py-0.5 rounded bg-[#F7F0EB] text-[#2E3433] border border-[#D5BFAE]">PHP</span>
+                <span
+                  class="text-[10px] font-semibold px-2 py-0.5 rounded bg-[#F7F0EB] text-[#2E3433] border border-[#D5BFAE]">MySQL</span>
+              </div>
+            </div>
+          </div>
+          <div class="px-6 pb-6 pt-2 border-t border-[#D5BFAE]/40 flex items-center justify-between">
+            <button
+              class="view-project-btn text-xs font-bold text-[#A96A75] hover:text-[#955863] flex items-center gap-1"
+              data-project="uman">
+              <span>View System Specs</span>
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </button>
+            <div class="flex items-center gap-2">
+              <a href="https://uman.infragovservices.com/home.php" target="_blank" rel="noopener noreferrer"
+                class="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-bold rounded-lg bg-[#A96A75] hover:bg-[#955863] text-white shadow-sm transition-all"
+                title="Visit Live Capstone Project">
+                <span>Visit Live Project</span>
+                <i data-lucide="external-link" class="w-3 h-3"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Hotel Management Project -->
+        <div
+          class="project-card bg-white rounded-2xl border border-[#D5BFAE] shadow-sm overflow-hidden flex flex-col justify-between card-hover-effect transition-all"
+          data-category="fullstack backend">
+          <div>
+            <div class="relative aspect-video bg-[#2E3433] overflow-hidden group cursor-pointer view-project-btn"
+              data-project="hotel">
+              <img src="assets/images/project-hotel.svg" alt="Hotel Management Project - React + Tailwind + PHP API + MySQL"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+              <div
+                class="absolute inset-0 bg-[#2E3433]/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                <span class="px-3.5 py-1.5 rounded-lg bg-white text-[#2E3433] font-bold text-xs shadow-md">Click for
+                  System Details</span>
+              </div>
+              <span
+                class="absolute top-3 right-3 px-2.5 py-1 rounded-md text-[11px] font-bold bg-[#2E3433] text-white shadow">
+                Full-Stack
+              </span>
+            </div>
+            <div class="p-6">
+              <div class="text-xs font-semibold text-[#A96A75] uppercase tracking-wider mb-1">React + Tailwind + PHP API
+                + MySQL</div>
+              <h3 class="text-xl font-bold text-[#2E3433] mb-2">Hotel Management Project</h3>
+              <p class="text-[#2E3433]/80 text-sm leading-relaxed mb-4">
+                Full-featured room booking and hotel operations management system with real-time reservation scheduling, guest check-in/out workflows, and billing invoice generation.
+              </p>
+              <div class="flex flex-wrap gap-1.5 mb-2">
+                <span
+                  class="text-[10px] font-semibold px-2 py-0.5 rounded bg-[#F7F0EB] text-[#2E3433] border border-[#D5BFAE]">React</span>
+                <span
+                  class="text-[10px] font-semibold px-2 py-0.5 rounded bg-[#F7F0EB] text-[#2E3433] border border-[#D5BFAE]">Tailwind</span>
+                <span
+                  class="text-[10px] font-semibold px-2 py-0.5 rounded bg-[#F7F0EB] text-[#2E3433] border border-[#D5BFAE]">PHP
+                  API</span>
+                <span
+                  class="text-[10px] font-semibold px-2 py-0.5 rounded bg-[#F7F0EB] text-[#2E3433] border border-[#D5BFAE]">MySQL</span>
+              </div>
+            </div>
+          </div>
+          <div class="px-6 pb-6 pt-2 border-t border-[#D5BFAE]/40 flex items-center justify-between">
+            <button
+              class="view-project-btn text-xs font-bold text-[#A96A75] hover:text-[#955863] flex items-center gap-1"
+              data-project="hotel">
+              <span>View System Specs</span>
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </button>
+            <div class="flex items-center gap-2">
+              <button onclick="alert('GitHub repository link will be provided soon.');"
+                class="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold rounded-md bg-[#F7F0EB] text-[#5F6650] hover:bg-[#D5BFAE]/50 border border-[#D5BFAE] transition-colors"
+                title="GitHub Repository (Coming Soon)">
+                <i data-lucide="github" class="w-3 h-3 text-[#5F6650]"></i>
+                <span>GitHub</span>
+              </button>
+              <span class="text-[11px] text-[#5F6650] font-mono-code hidden sm:inline">v2.1</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. To-Do App -->
+        <div
+          class="project-card bg-white rounded-2xl border border-[#D5BFAE] shadow-sm overflow-hidden flex flex-col justify-between card-hover-effect transition-all"
+          data-category="frontend">
+          <div>
+            <div class="relative aspect-video bg-[#F7F0EB] overflow-hidden group cursor-pointer view-project-btn"
+              data-project="todo">
+              <img src="assets/images/project-todo.svg" alt="To-Do App in React"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+              <div
+                class="absolute inset-0 bg-[#2E3433]/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                <span class="px-3.5 py-1.5 rounded-lg bg-white text-[#2E3433] font-bold text-xs shadow-md">Click for
+                  System Details</span>
+              </div>
+              <span
+                class="absolute top-3 right-3 px-2.5 py-1 rounded-md text-[11px] font-bold bg-[#5F6650] text-white shadow">
+                React Frontend
+              </span>
+            </div>
+            <div class="p-6">
+              <div class="text-xs font-semibold text-[#A96A75] uppercase tracking-wider mb-1">React + Tailwind +
+                LocalStorage</div>
+              <h3 class="text-xl font-bold text-[#2E3433] mb-2">To-Do App (TaskMaster)</h3>
+              <p class="text-[#2E3433]/80 text-sm leading-relaxed mb-4">
+                Fast, responsive task manager featuring custom priority tagging, persistent local storage state, dynamic
+                filter tabs, and progress tracking.
+              </p>
+              <div class="flex flex-wrap gap-1.5 mb-2">
+                <span
+                  class="text-[10px] font-semibold px-2 py-0.5 rounded bg-[#F7F0EB] text-[#2E3433] border border-[#D5BFAE]">React
+                  Hooks</span>
+                <span
+                  class="text-[10px] font-semibold px-2 py-0.5 rounded bg-[#F7F0EB] text-[#2E3433] border border-[#D5BFAE]">Tailwind
+                  CSS</span>
+                <span
+                  class="text-[10px] font-semibold px-2 py-0.5 rounded bg-[#F7F0EB] text-[#2E3433] border border-[#D5BFAE]">JavaScript</span>
+              </div>
+            </div>
+          </div>
+          <div class="px-6 pb-6 pt-2 border-t border-[#D5BFAE]/40 flex items-center justify-between">
+            <button
+              class="view-project-btn text-xs font-bold text-[#A96A75] hover:text-[#955863] flex items-center gap-1"
+              data-project="todo">
+              <span>View System Specs</span>
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </button>
+            <div class="flex items-center gap-2">
+              <button onclick="alert('GitHub repository link will be provided soon.');"
+                class="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold rounded-md bg-[#F7F0EB] text-[#5F6650] hover:bg-[#D5BFAE]/50 border border-[#D5BFAE] transition-colors"
+                title="GitHub Repository (Coming Soon)">
+                <i data-lucide="github" class="w-3 h-3 text-[#5F6650]"></i>
+                <span>GitHub</span>
+              </button>
+              <span class="text-[11px] text-[#5F6650] font-mono-code hidden sm:inline">React 18</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Portfolio Landing Page -->
+        <div
+          class="project-card bg-white rounded-2xl border border-[#D5BFAE] shadow-sm overflow-hidden flex flex-col justify-between card-hover-effect transition-all"
+          data-category="frontend">
+          <div>
+            <div class="relative aspect-video bg-[#2E3433] overflow-hidden group cursor-pointer view-project-btn"
+              data-project="portfolio">
+              <img src="assets/images/project-portfolio.svg" alt="Portfolio Landing Page"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+              <div
+                class="absolute inset-0 bg-[#2E3433]/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                <span class="px-3.5 py-1.5 rounded-lg bg-white text-[#2E3433] font-bold text-xs shadow-md">Click for
+                  System Details</span>
+              </div>
+              <span
+                class="absolute top-3 right-3 px-2.5 py-1 rounded-md text-[11px] font-bold bg-[#2E3433] text-white shadow">
+                Web Showcase
+              </span>
+            </div>
+            <div class="p-6">
+              <div class="text-xs font-semibold text-[#A96A75] uppercase tracking-wider mb-1">Tailwind CSS + ES6+ + PHP
+                Form</div>
+              <h3 class="text-xl font-bold text-[#2E3433] mb-2">Portfolio Landing Page</h3>
+              <p class="text-[#2E3433]/80 text-sm leading-relaxed mb-4">
+                Elegant earthy portfolio designed for high conversion, displaying full-stack skills, print-ready CV
+                preview, interactive modal deep-dives, and instant clipboard utilities.
+              </p>
+              <div class="flex flex-wrap gap-1.5 mb-2">
+                <span
+                  class="text-[10px] font-semibold px-2 py-0.5 rounded bg-[#F7F0EB] text-[#2E3433] border border-[#D5BFAE]">HTML5</span>
+                <span
+                  class="text-[10px] font-semibold px-2 py-0.5 rounded bg-[#F7F0EB] text-[#2E3433] border border-[#D5BFAE]">Tailwind
+                  CSS</span>
+                <span
+                  class="text-[10px] font-semibold px-2 py-0.5 rounded bg-[#F7F0EB] text-[#2E3433] border border-[#D5BFAE]">PHP
+                  Endpoint</span>
+              </div>
+            </div>
+          </div>
+          <div class="px-6 pb-6 pt-2 border-t border-[#D5BFAE]/40 flex items-center justify-between">
+            <button
+              class="view-project-btn text-xs font-bold text-[#A96A75] hover:text-[#955863] flex items-center gap-1"
+              data-project="portfolio">
+              <span>View System Specs</span>
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </button>
+            <div class="flex items-center gap-2">
+              <button onclick="alert('GitHub repository link will be provided soon.');"
+                class="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold rounded-md bg-[#F7F0EB] text-[#5F6650] hover:bg-[#D5BFAE]/50 border border-[#D5BFAE] transition-colors"
+                title="GitHub Repository (Coming Soon)">
+                <i data-lucide="github" class="w-3 h-3 text-[#5F6650]"></i>
+                <span>GitHub</span>
+              </button>
+              <span class="text-[11px] text-[#5F6650] font-mono-code hidden sm:inline">Responsive</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. WordPress Site -->
+        <div
+          class="project-card bg-white rounded-2xl border border-[#D5BFAE] shadow-sm overflow-hidden flex flex-col justify-between card-hover-effect transition-all"
+          data-category="support backend">
+          <div>
+            <div class="relative aspect-video bg-[#F7F0EB] overflow-hidden group cursor-pointer view-project-btn"
+              data-project="wordpress">
+              <img src="assets/images/project-wordpress.svg" alt="WordPress Custom Site"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+              <div
+                class="absolute inset-0 bg-[#2E3433]/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                <span class="px-3.5 py-1.5 rounded-lg bg-white text-[#2E3433] font-bold text-xs shadow-md">Click for
+                  System Details</span>
+              </div>
+              <span
+                class="absolute top-3 right-3 px-2.5 py-1 rounded-md text-[11px] font-bold bg-[#5F6650] text-white shadow">
+                CloudTech Certified
+              </span>
+            </div>
+            <div class="p-6">
+              <div class="text-xs font-semibold text-[#A96A75] uppercase tracking-wider mb-1">WordPress + PHP Child
+                Theme + CMS</div>
+              <h3 class="text-xl font-bold text-[#2E3433] mb-2">WordPress Site</h3>
+              <p class="text-[#2E3433]/80 text-sm leading-relaxed mb-4">
+                Tailored commercial WordPress web platform engineered with custom PHP templates, secure contact forms,
+                SEO optimization, and responsive design.
+              </p>
+              <div class="flex flex-wrap gap-1.5 mb-2">
+                <span
+                  class="text-[10px] font-semibold px-2 py-0.5 rounded bg-[#F7F0EB] text-[#2E3433] border border-[#D5BFAE]">WordPress</span>
+                <span
+                  class="text-[10px] font-semibold px-2 py-0.5 rounded bg-[#F7F0EB] text-[#2E3433] border border-[#D5BFAE]">PHP
+                  Custom Theme</span>
+                <span
+                  class="text-[10px] font-semibold px-2 py-0.5 rounded bg-[#F7F0EB] text-[#2E3433] border border-[#D5BFAE]">CSS3</span>
+              </div>
+            </div>
+          </div>
+          <div class="px-6 pb-6 pt-2 border-t border-[#D5BFAE]/40 flex items-center justify-between">
+            <button
+              class="view-project-btn text-xs font-bold text-[#A96A75] hover:text-[#955863] flex items-center gap-1"
+              data-project="wordpress">
+              <span>View System Specs</span>
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </button>
+            <div class="flex items-center gap-2">
+              <button onclick="alert('GitHub repository link will be provided soon.');"
+                class="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold rounded-md bg-[#F7F0EB] text-[#5F6650] hover:bg-[#D5BFAE]/50 border border-[#D5BFAE] transition-colors"
+                title="GitHub Repository (Coming Soon)">
+                <i data-lucide="github" class="w-3 h-3 text-[#5F6650]"></i>
+                <span>GitHub</span>
+              </button>
+              <span class="text-[11px] text-[#5F6650] font-mono-code hidden sm:inline">CMS Ready</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. Student CRUD -->
+        <div
+          class="project-card bg-white rounded-2xl border border-[#D5BFAE] shadow-sm overflow-hidden flex flex-col justify-between card-hover-effect transition-all"
+          data-category="backend fullstack">
+          <div>
+            <div class="relative aspect-video bg-[#2E3433] overflow-hidden group cursor-pointer view-project-btn"
+              data-project="studentcrud">
+              <img src="assets/images/project-student-crud.svg" alt="Student CRUD System - PHP and MySQL"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+              <div
+                class="absolute inset-0 bg-[#2E3433]/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                <span class="px-3.5 py-1.5 rounded-lg bg-white text-[#2E3433] font-bold text-xs shadow-md">Click for
+                  System Details</span>
+              </div>
+              <span
+                class="absolute top-3 right-3 px-2.5 py-1 rounded-md text-[11px] font-bold bg-[#2E3433] text-white shadow">
+                Database CRUD
+              </span>
+            </div>
+            <div class="p-6">
+              <div class="text-xs font-semibold text-[#A96A75] uppercase tracking-wider mb-1">PHP + MySQL + SQL Joins +
+                PDO</div>
+              <h3 class="text-xl font-bold text-[#2E3433] mb-2">Student CRUD System</h3>
+              <p class="text-[#2E3433]/80 text-sm leading-relaxed mb-4">
+                Academic enrollment record management system supporting complete CRUD operations, parameterized SQL
+                queries, relational table joins, and enrollment tracking.
+              </p>
+              <div class="flex flex-wrap gap-1.5 mb-2">
+                <span
+                  class="text-[10px] font-semibold px-2 py-0.5 rounded bg-[#F7F0EB] text-[#2E3433] border border-[#D5BFAE]">PHP
+                  8</span>
+                <span
+                  class="text-[10px] font-semibold px-2 py-0.5 rounded bg-[#F7F0EB] text-[#2E3433] border border-[#D5BFAE]">MySQL</span>
+                <span
+                  class="text-[10px] font-semibold px-2 py-0.5 rounded bg-[#F7F0EB] text-[#2E3433] border border-[#D5BFAE]">SQL
+                  Joins</span>
+                <span
+                  class="text-[10px] font-semibold px-2 py-0.5 rounded bg-[#F7F0EB] text-[#2E3433] border border-[#D5BFAE]">CRUD</span>
+              </div>
+            </div>
+          </div>
+          <div class="px-6 pb-6 pt-2 border-t border-[#D5BFAE]/40 flex items-center justify-between">
+            <button
+              class="view-project-btn text-xs font-bold text-[#A96A75] hover:text-[#955863] flex items-center gap-1"
+              data-project="studentcrud">
+              <span>View System Specs</span>
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </button>
+            <div class="flex items-center gap-2">
+              <button onclick="alert('GitHub repository link will be provided soon.');"
+                class="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold rounded-md bg-[#F7F0EB] text-[#5F6650] hover:bg-[#D5BFAE]/50 border border-[#D5BFAE] transition-colors"
+                title="GitHub Repository (Coming Soon)">
+                <i data-lucide="github" class="w-3 h-3 text-[#5F6650]"></i>
+                <span>GitHub</span>
+              </button>
+              <span class="text-[11px] text-[#5F6650] font-mono-code hidden sm:inline">Relational</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6. IT Support Tracker -->
+        <div
+          class="project-card bg-white rounded-2xl border border-[#D5BFAE] shadow-sm overflow-hidden flex flex-col justify-between card-hover-effect transition-all"
+          data-category="support backend">
+          <div>
+            <div class="relative aspect-video bg-[#2E3433] overflow-hidden group cursor-pointer view-project-btn"
+              data-project="ittracker">
+              <img src="assets/images/project-it-tracker.svg" alt="IT Support Tracker"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+              <div
+                class="absolute inset-0 bg-[#2E3433]/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                <span class="px-3.5 py-1.5 rounded-lg bg-white text-[#2E3433] font-bold text-xs shadow-md">Click for
+                  System Details</span>
+              </div>
+              <span
+                class="absolute top-3 right-3 px-2.5 py-1 rounded-md text-[11px] font-bold bg-[#5F6650] text-white shadow">
+                IT Diagnostics
+              </span>
+            </div>
+            <div class="p-6">
+              <div class="text-xs font-semibold text-[#A96A75] uppercase tracking-wider mb-1">Hardware, LAN, OS
+                Formatting &amp; Audit Log</div>
+              <h3 class="text-xl font-bold text-[#2E3433] mb-2">IT Support Tracker</h3>
+              <p class="text-[#2E3433]/80 text-sm leading-relaxed mb-4">
+                Helpdesk ticketing and hardware diagnostic log tracking OS formatting stages, printer mapping, Wi-Fi
+                router configurations, and Excel inventory audits.
+              </p>
+              <div class="flex flex-wrap gap-1.5 mb-2">
+                <span
+                  class="text-[10px] font-semibold px-2 py-0.5 rounded bg-[#F7F0EB] text-[#2E3433] border border-[#D5BFAE]">Hardware
+                  &amp; OS</span>
+                <span
+                  class="text-[10px] font-semibold px-2 py-0.5 rounded bg-[#F7F0EB] text-[#2E3433] border border-[#D5BFAE]">LAN
+                  Routing</span>
+                <span
+                  class="text-[10px] font-semibold px-2 py-0.5 rounded bg-[#F7F0EB] text-[#2E3433] border border-[#D5BFAE]">Excel
+                  Auditing</span>
+              </div>
+            </div>
+          </div>
+          <div class="px-6 pb-6 pt-2 border-t border-[#D5BFAE]/40 flex items-center justify-between">
+            <button
+              class="view-project-btn text-xs font-bold text-[#A96A75] hover:text-[#955863] flex items-center gap-1"
+              data-project="ittracker">
+              <span>View System Specs</span>
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </button>
+            <div class="flex items-center gap-2">
+              <button onclick="alert('GitHub repository link will be provided soon.');"
+                class="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold rounded-md bg-[#F7F0EB] text-[#5F6650] hover:bg-[#D5BFAE]/50 border border-[#D5BFAE] transition-colors"
+                title="GitHub Repository (Coming Soon)">
+                <i data-lucide="github" class="w-3 h-3 text-[#5F6650]"></i>
+                <span>GitHub</span>
+              </button>
+              <span class="text-[11px] text-[#5F6650] font-mono-code hidden sm:inline">Practical OJT</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================
+       EXPERIENCE & MILESTONES (Olive #5F6650 Timeline)
+       ======================================================== -->
+  <section id="experience" class="py-20 bg-[#F7F0EB] border-t border-[#D5BFAE] relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Section Header -->
+      <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
+        <div
+          class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white text-[#5F6650] text-xs font-bold uppercase tracking-wider border border-[#D5BFAE]">
+          <i data-lucide="milestone" class="w-3.5 h-3.5 text-[#6E8B7A]"></i>
+          <span>Career Journey</span>
+        </div>
+        <!-- Headings in Midnight #2E3433 -->
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-[#2E3433] tracking-tight">
+          Professional <span class="text-[#5F6650]">Experience &amp; Milestones</span>
+        </h2>
+        <p class="text-[#5F6650] text-base leading-relaxed font-medium">
+          Demonstrated technical and operational achievements across system development, property custodian
+          responsibilities, and research forums.
+        </p>
+      </div>
+
+      <!-- Timeline Container in Olive #5F6650 -->
+      <div class="max-w-4xl mx-auto relative">
+
+        <!-- Vertical Line in Olive #5F6650 -->
+        <div
+          class="absolute left-4 md:left-1/2 top-4 bottom-4 w-1 bg-gradient-to-b from-[#5F6650] via-[#6E8B7A] to-[#D5BFAE] transform md:-translate-x-1/2 rounded-full">
+        </div>
+
+        <div class="space-y-12">
+
+          <!-- 1. System Developer Bestlink (Oct 2026) -->
+          <div class="relative flex flex-col md:flex-row items-start md:items-center">
+            <!-- Content Left / Desktop -->
+            <div class="w-full md:w-1/2 pl-12 md:pl-0 md:pr-10 text-left md:text-right">
+              <div class="bg-white p-6 rounded-2xl border-2 border-[#5F6650] shadow-md">
+                <span class="inline-block px-3 py-1 rounded-full bg-[#5F6650] text-white text-xs font-bold mb-2">
+                  October 2026
+                </span>
+                <h3 class="text-xl font-bold text-[#2E3433]">System Developer</h3>
+                <div class="text-sm font-semibold text-[#A96A75] mb-3">Bestlink</div>
+                <p class="text-xs sm:text-sm text-[#2E3433]/80 leading-relaxed">
+                  Engineered and implemented core responsive web modules and backend API services. Conducted iterative
+                  unit testing, system optimization, and database schema refinement ensuring smooth data flow and
+                  responsive UI.
+                </p>
+                <div class="mt-4 flex flex-wrap gap-1.5 md:justify-end">
+                  <span
+                    class="text-[10px] font-semibold px-2 py-0.5 rounded bg-[#F7F0EB] text-[#2E3433] border border-[#D5BFAE]">System
+                    Architecture</span>
+                  <span
+                    class="text-[10px] font-semibold px-2 py-0.5 rounded bg-[#F7F0EB] text-[#2E3433] border border-[#D5BFAE]">Full-Stack
+                    Dev</span>
+                  <span
+                    class="text-[10px] font-semibold px-2 py-0.5 rounded bg-[#F7F0EB] text-[#2E3433] border border-[#D5BFAE]">API
+                    Integration</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Dot Marker in Olive -->
+            <div
+              class="absolute left-4 md:left-1/2 w-8 h-8 rounded-full bg-[#5F6650] border-4 border-white shadow transform -translate-x-1/2 flex items-center justify-center text-white text-xs">
+              <i data-lucide="code" class="w-3.5 h-3.5 text-[#D5BFAE]"></i>
+            </div>
+
+            <!-- Empty Right spacer for desktop -->
+            <div class="hidden md:block w-1/2"></div>
+          </div>
+
+          <!-- 2. Property Custodian OJT (Jan - Apr 2026) -->
+          <div class="relative flex flex-col md:flex-row items-start md:items-center">
+            <!-- Empty Left spacer for desktop -->
+            <div class="hidden md:block w-1/2"></div>
+
+            <!-- Dot Marker in Grape -->
+            <div
+              class="absolute left-4 md:left-1/2 w-8 h-8 rounded-full bg-[#A96A75] border-4 border-white shadow transform -translate-x-1/2 flex items-center justify-center text-white text-xs">
+              <i data-lucide="archive" class="w-3.5 h-3.5 text-white"></i>
+            </div>
+
+            <!-- Content Right / Desktop -->
+            <div class="w-full md:w-1/2 pl-12 md:pl-10 text-left">
+              <div class="bg-white p-6 rounded-2xl border border-[#D5BFAE] shadow-sm">
+                <span class="inline-block px-3 py-1 rounded-full bg-[#D5BFAE]/40 text-[#5F6650] text-xs font-bold mb-2">
+                  January – April 2026
+                </span>
+                <h3 class="text-xl font-bold text-[#2E3433]">Property Custodian (OJT)</h3>
+                <div class="text-sm font-semibold text-[#A96A75] mb-3">On-the-Job Training</div>
+                <p class="text-xs sm:text-sm text-[#2E3433]/80 leading-relaxed">
+                  Supervised and organized physical hardware inventory and university property stocks. Encoded and
+                  reconciled comprehensive asset logs into Microsoft Excel, performing systematic physical-to-digital
+                  audits with strict zero-loss discrepancy standards.
+                </p>
+                <div class="mt-4 flex flex-wrap gap-1.5">
+                  <span
+                    class="text-[10px] font-semibold px-2 py-0.5 rounded bg-[#F7F0EB] text-[#2E3433] border border-[#D5BFAE]">Stock
+                    Organization</span>
+                  <span
+                    class="text-[10px] font-semibold px-2 py-0.5 rounded bg-[#F7F0EB] text-[#2E3433] border border-[#D5BFAE]">Excel
+                    Encoding</span>
+                  <span
+                    class="text-[10px] font-semibold px-2 py-0.5 rounded bg-[#F7F0EB] text-[#2E3433] border border-[#D5BFAE]">Inventory
+                    Auditing</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. Research Forum (March 2026) -->
+          <div class="relative flex flex-col md:flex-row items-start md:items-center">
+            <!-- Content Left / Desktop -->
+            <div class="w-full md:w-1/2 pl-12 md:pl-0 md:pr-10 text-left md:text-right">
+              <div class="bg-white p-6 rounded-2xl border border-[#D5BFAE] shadow-sm">
+                <span class="inline-block px-3 py-1 rounded-full bg-[#D5BFAE]/40 text-[#5F6650] text-xs font-bold mb-2">
+                  March 2026
+                </span>
+                <h3 class="text-xl font-bold text-[#2E3433]">Academic Research Forum Presenter</h3>
+                <div class="text-sm font-semibold text-[#A96A75] mb-3">SDLC &amp; System Architecture Forum</div>
+                <p class="text-xs sm:text-sm text-[#2E3433]/80 leading-relaxed">
+                  Successfully presented and defended technical research on Software Development Life Cycle (SDLC)
+                  methodologies. Demonstrated requirements analysis, relational entity-relationship diagrams (ERD), and
+                  practical web system implementations.
+                </p>
+                <div class="mt-4 flex flex-wrap gap-1.5 md:justify-end">
+                  <span
+                    class="text-[10px] font-semibold px-2 py-0.5 rounded bg-[#F7F0EB] text-[#2E3433] border border-[#D5BFAE]">SDLC
+                    Methodologies</span>
+                  <span
+                    class="text-[10px] font-semibold px-2 py-0.5 rounded bg-[#F7F0EB] text-[#2E3433] border border-[#D5BFAE]">System
+                    Defense</span>
+                  <span
+                    class="text-[10px] font-semibold px-2 py-0.5 rounded bg-[#F7F0EB] text-[#2E3433] border border-[#D5BFAE]">Technical
+                    Research</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Dot Marker in Sage -->
+            <div
+              class="absolute left-4 md:left-1/2 w-8 h-8 rounded-full bg-[#6E8B7A] border-4 border-white shadow transform -translate-x-1/2 flex items-center justify-center text-white text-xs">
+              <i data-lucide="presentation" class="w-3.5 h-3.5 text-white"></i>
+            </div>
+
+            <!-- Empty Right spacer for desktop -->
+            <div class="hidden md:block w-1/2"></div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================
+       CERTIFICATION SECTION (Parchment #D5BFAE Background)
+       ======================================================== -->
+  <section id="certification" class="py-20 bg-[#D5BFAE]/30 border-t border-[#D5BFAE] relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Section Header -->
+      <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
+        <div
+          class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white text-[#5F6650] text-xs font-bold uppercase tracking-wider border border-[#D5BFAE]">
+          <i data-lucide="shield-check" class="w-3.5 h-3.5 text-[#6E8B7A]"></i>
+          <span>Verified Credentials</span>
+        </div>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-[#2E3433] tracking-tight">
+          Professional <span class="text-[#5F6650]">Certification</span>
+        </h2>
+        <p class="text-[#5F6650] text-base leading-relaxed font-medium">
+          Recognized technical qualification confirming competency in professional CMS and web development standards.
+        </p>
+      </div>
+
+      <!-- Certificate Showcase Container in White / Parchment -->
+      <div class="max-w-4xl mx-auto bg-white rounded-3xl border-2 border-[#D5BFAE] p-6 sm:p-10 shadow-lg">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+
+          <!-- Left: Official Certificate Graphic (6 cols) -->
+          <div class="md:col-span-6 flex justify-center">
+            <a href="assets/images/cloudtech-certificate.pdf" target="_blank" rel="noopener noreferrer"
+              class="relative w-full max-w-lg shadow-2xl rounded-2xl overflow-hidden border-4 border-[#F7F0EB] group block cursor-pointer transition-transform duration-300 hover:scale-[1.02]"
+              title="Click to view full Certificate PDF in high resolution">
+              <img src="assets/images/cloudtech-certificate.png?v=cert1"
+                alt="CloudTech Certificate of Participation - WordPress Web Development - Roche-Ann P. Mapait"
+                class="w-full h-auto object-contain shadow-sm">
+              <div
+                class="absolute inset-0 bg-[#2E3433]/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                <span
+                  class="px-4 py-2 rounded-xl bg-white text-[#2E3433] font-bold text-xs shadow-lg flex items-center gap-2">
+                  <i data-lucide="external-link" class="w-4 h-4 text-[#A96A75]"></i>
+                  <span>View Full Certificate (PDF)</span>
+                </span>
+              </div>
+            </a>
+          </div>
+
+          <!-- Right: Credential Information (6 cols) -->
+          <div class="md:col-span-6 space-y-5">
+            <div
+              class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-[#F7F0EB] text-[#5F6650] border border-[#D5BFAE] text-xs font-bold">
+              <i data-lucide="award" class="w-4 h-4 text-[#A96A75]"></i>
+              <span>Official Certificate of Participation</span>
+            </div>
+
+            <div>
+              <h3 class="text-2xl sm:text-3xl font-black text-[#2E3433] leading-snug">
+                WordPress Web Development for Beginners &amp; Online Businesses
+              </h3>
+              <div class="text-base font-bold text-[#A96A75] mt-1">
+                CloudTech Online Tutorial Services
+              </div>
+              <div class="text-xs text-[#5F6650] font-medium flex items-center gap-1.5 mt-1">
+                <i data-lucide="calendar" class="w-3.5 h-3.5 text-[#5F6650]"></i>
+                <span>Issued Date: <strong>October 19, 2025</strong></span>
+              </div>
+            </div>
+
+            <p class="text-sm text-[#2E3433]/80 leading-relaxed">
+              Awarded to <strong>Roche-Ann P. Mapait</strong> for successfully completing the technical training on developing professional websites and digital platforms using WordPress, fostering innovation, entrepreneurship, and online business opportunities. Resource Speaker: Ms. Cyrille Anne Nery, MSIT.
+            </p>
+
+            <div class="space-y-2 pt-2 border-t border-[#D5BFAE]">
+              <div class="flex items-center text-xs font-medium text-[#2E3433] gap-2">
+                <i data-lucide="check" class="w-4 h-4 text-[#6E8B7A] font-bold"></i>
+                <span>WordPress Site Creation, Custom Themes &amp; CMS Hierarchy</span>
+              </div>
+              <div class="flex items-center text-xs font-medium text-[#2E3433] gap-2">
+                <i data-lucide="check" class="w-4 h-4 text-[#6E8B7A] font-bold"></i>
+                <span>PHP Theme Structure, Plugins &amp; Online Business Solutions</span>
+              </div>
+              <div class="flex items-center text-xs font-medium text-[#2E3433] gap-2">
+                <i data-lucide="check" class="w-4 h-4 text-[#6E8B7A] font-bold"></i>
+                <span>Responsive Web Design with Mobile-First Testing</span>
+              </div>
+              <div class="flex items-center text-xs font-medium text-[#2E3433] gap-2">
+                <i data-lucide="check" class="w-4 h-4 text-[#6E8B7A] font-bold"></i>
+                <span>Core Web Vitals &amp; Production Performance Tuning</span>
+              </div>
+            </div>
+
+            <div class="pt-2 flex flex-wrap items-center gap-2.5">
+              <span
+                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#F7F0EB] border border-[#D5BFAE] text-[#2E3433] font-semibold text-xs shadow-sm">
+                <i data-lucide="badge-check" class="w-4 h-4 text-[#5F6650]"></i>
+                <span>Verified by CloudTech</span>
+              </span>
+              <a href="assets/images/cloudtech-certificate.pdf" target="_blank" rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#A96A75] hover:bg-[#955863] text-white font-bold text-xs shadow-sm transition-all"
+                title="Open Official Certificate PDF">
+                <i data-lucide="file-text" class="w-4 h-4"></i>
+                <span>View Certificate PDF</span>
+              </a>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========================================================
+       SERVICES SECTION (Peony #F7F0EB Background)
+       ======================================================== -->
+  <section id="services" class="py-20 bg-[#F7F0EB] border-t border-[#D5BFAE] relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Section Header -->
+      <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
+        <div
+          class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white text-[#5F6650] text-xs font-bold uppercase tracking-wider border border-[#D5BFAE]">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5 text-[#6E8B7A]"></i>
+          <span>What I Offer</span>
+        </div>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-[#2E3433] tracking-tight">
+          Services &amp; <span class="text-[#5F6650]">Value Provided</span>
+        </h2>
+        <p class="text-[#5F6650] text-base leading-relaxed font-medium">
+          Comprehensive development and technical services tailored for businesses, teams, and academic organizations
+          needing reliable digital solutions.
+        </p>
+      </div>
+
+      <!-- 4 Services Cards in White on Peony -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+
+        <!-- 1. Web Dev (Midnight Icon Box) -->
+        <div
+          class="bg-white rounded-2xl p-6 border border-[#D5BFAE] shadow-sm card-hover-effect flex flex-col justify-between">
+          <div class="space-y-4">
+            <div class="w-12 h-12 rounded-xl bg-[#2E3433] text-white flex items-center justify-center">
+              <i data-lucide="globe" class="w-6 h-6 text-[#D5BFAE]"></i>
+            </div>
+            <h3 class="text-xl font-bold text-[#2E3433]">Web Development</h3>
+            <p class="text-xs sm:text-sm text-[#2E3433]/80 leading-relaxed">
+              Developing clean, fast, and 100% responsive web applications from the ground up using React, Tailwind CSS,
+              Bootstrap, and modern JavaScript.
+            </p>
+            <ul class="text-xs text-[#5F6650] space-y-2 pt-2">
+              <li class="flex items-center gap-2">
+                <i data-lucide="check" class="w-3.5 h-3.5 text-[#A96A75]"></i>
+                Single Page Applications (React)
+              </li>
+              <li class="flex items-center gap-2">
+                <i data-lucide="check" class="w-3.5 h-3.5 text-[#A96A75]"></i>
+                Mobile-first responsive designs
+              </li>
+              <li class="flex items-center gap-2">
+                <i data-lucide="check" class="w-3.5 h-3.5 text-[#A96A75]"></i>
+                Pixel-perfect UI from Figma designs
+              </li>
+            </ul>
+          </div>
+          <div class="mt-6 pt-4 border-t border-[#D5BFAE]/40">
+            <a href="#contact" class="text-xs font-bold text-[#A96A75] hover:text-[#955863] flex items-center gap-1">
+              <span>Request Web Project</span>
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- 2. API & Database (Olive Icon Box) -->
+        <div
+          class="bg-white rounded-2xl p-6 border border-[#D5BFAE] shadow-sm card-hover-effect flex flex-col justify-between">
+          <div class="space-y-4">
+            <div class="w-12 h-12 rounded-xl bg-[#5F6650] text-white flex items-center justify-center">
+              <i data-lucide="database" class="w-6 h-6 text-[#D5BFAE]"></i>
+            </div>
+            <h3 class="text-xl font-bold text-[#2E3433]">API &amp; Database</h3>
+            <p class="text-xs sm:text-sm text-[#2E3433]/80 leading-relaxed">
+              Architecting secure REST APIs with PHP and designing normalized MySQL databases featuring optimized
+              multi-table JOINs and CRUD security.
+            </p>
+            <ul class="text-xs text-[#5F6650] space-y-2 pt-2">
+              <li class="flex items-center gap-2">
+                <i data-lucide="check" class="w-3.5 h-3.5 text-[#A96A75]"></i>
+                RESTful API endpoints (PHP)
+              </li>
+              <li class="flex items-center gap-2">
+                <i data-lucide="check" class="w-3.5 h-3.5 text-[#A96A75]"></i>
+                MySQL normalization &amp; schema design
+              </li>
+              <li class="flex items-center gap-2">
+                <i data-lucide="check" class="w-3.5 h-3.5 text-[#A96A75]"></i>
+                SQL injection prevention with PDO
+              </li>
+            </ul>
+          </div>
+          <div class="mt-6 pt-4 border-t border-[#D5BFAE]/40">
+            <a href="#contact" class="text-xs font-bold text-[#A96A75] hover:text-[#955863] flex items-center gap-1">
+              <span>Inquire Database Architecture</span>
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- 3. WordPress (Grape Icon Box) -->
+        <div
+          class="bg-white rounded-2xl p-6 border border-[#D5BFAE] shadow-sm card-hover-effect flex flex-col justify-between">
+          <div class="space-y-4">
+            <div class="w-12 h-12 rounded-xl bg-[#A96A75] text-white flex items-center justify-center">
+              <i data-lucide="file-code" class="w-6 h-6 text-white"></i>
+            </div>
+            <h3 class="text-xl font-bold text-[#2E3433]">WordPress</h3>
+            <p class="text-xs sm:text-sm text-[#2E3433]/80 leading-relaxed">
+              Custom WordPress website creation, theme customization, plugin integration, speed optimization, and secure
+              content management.
+            </p>
+            <ul class="text-xs text-[#5F6650] space-y-2 pt-2">
+              <li class="flex items-center gap-2">
+                <i data-lucide="check" class="w-3.5 h-3.5 text-[#A96A75]"></i>
+                CloudTech-certified standards
+              </li>
+              <li class="flex items-center gap-2">
+                <i data-lucide="check" class="w-3.5 h-3.5 text-[#A96A75]"></i>
+                Custom PHP templates &amp; widgets
+              </li>
+              <li class="flex items-center gap-2">
+                <i data-lucide="check" class="w-3.5 h-3.5 text-[#A96A75]"></i>
+                Performance &amp; SEO enhancement
+              </li>
+            </ul>
+          </div>
+          <div class="mt-6 pt-4 border-t border-[#D5BFAE]/40">
+            <a href="#contact" class="text-xs font-bold text-[#A96A75] hover:text-[#955863] flex items-center gap-1">
+              <span>Order WordPress Solution</span>
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- 4. Tech Support (Sage Icon Box) -->
+        <div
+          class="bg-white rounded-2xl p-6 border border-[#D5BFAE] shadow-sm card-hover-effect flex flex-col justify-between">
+          <div class="space-y-4">
+            <div class="w-12 h-12 rounded-xl bg-[#6E8B7A] text-white flex items-center justify-center">
+              <i data-lucide="headphones" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-xl font-bold text-[#2E3433]">Tech Support</h3>
+            <p class="text-xs sm:text-sm text-[#2E3433]/80 leading-relaxed">
+              Hands-on hardware troubleshooting, clean Windows OS formatting, network printer sharing, Wi-Fi router
+              setup, and Excel inventory audits.
+            </p>
+            <ul class="text-xs text-[#5F6650] space-y-2 pt-2">
+              <li class="flex items-center gap-2">
+                <i data-lucide="check" class="w-3.5 h-3.5 text-[#A96A75]"></i>
+                Windows formatting &amp; driver installs
+              </li>
+              <li class="flex items-center gap-2">
+                <i data-lucide="check" class="w-3.5 h-3.5 text-[#A96A75]"></i>
+                Printer network spooler config
+              </li>
+              <li class="flex items-center gap-2">
+                <i data-lucide="check" class="w-3.5 h-3.5 text-[#A96A75]"></i>
+                Excel stock encoding &amp; auditing
+              </li>
+            </ul>
+          </div>
+          <div class="mt-6 pt-4 border-t border-[#D5BFAE]/40">
+            <a href="#contact" class="text-xs font-bold text-[#A96A75] hover:text-[#955863] flex items-center gap-1">
+              <span>Request Tech Support</span>
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+
+  <!-- ========================================================
+       CONTACT SECTION & FORM (Peony #F7F0EB Background)
+       ======================================================== -->
+  <section id="contact" class="py-20 bg-[#F7F0EB] border-t border-[#D5BFAE] relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Section Header -->
+      <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
+        <div
+          class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white text-[#5F6650] text-xs font-bold uppercase tracking-wider border border-[#D5BFAE]">
+          <i data-lucide="mail-check" class="w-3.5 h-3.5 text-[#6E8B7A]"></i>
+          <span>Let's Connect</span>
+        </div>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-[#2E3433] tracking-tight">
+          Get in Touch with <span class="text-[#A96A75]">Roche-Ann</span>
+        </h2>
+        <p class="text-[#5F6650] text-base leading-relaxed font-medium">
+          Whether you have an open web developer position, a freelance system project, or want to discuss full-stack
+          solutions, feel free to send a message!
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+
+        <!-- Left: Contact Details Cards (5 cols) in White on Peony -->
+        <div class="lg:col-span-5 space-y-6">
+
+          <div class="bg-white p-6 sm:p-8 rounded-3xl border border-[#D5BFAE] shadow-sm space-y-6">
+            <h3 class="text-xl font-bold text-[#2E3433]">Contact Information</h3>
+            <p class="text-sm text-[#2E3433]/80 leading-relaxed">
+              I am open to full-time remote or on-site roles in the Philippines, as well as international remote
+              contracts.
+            </p>
+
+            <!-- Direct Email Info Card -->
+            <div class="flex items-start gap-4 p-4 bg-[#F7F0EB] rounded-2xl border border-[#D5BFAE] shadow-sm">
+              <div class="w-10 h-10 rounded-xl bg-[#2E3433] text-white flex items-center justify-center shrink-0">
+                <i data-lucide="mail" class="w-5 h-5 text-[#D5BFAE]"></i>
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="text-xs text-[#5F6650] font-semibold">Direct Email Address</div>
+                <a href="mailto:roche.mapait@gmail.com"
+                  class="text-sm font-bold text-[#2E3433] hover:text-[#A96A75] break-all transition-colors">
+                  roche.mapait@gmail.com
+                </a>
+              </div>
+              <button data-copy="roche.mapait@gmail.com" data-copy-label="Email" title="Copy Email"
+                class="p-2 text-[#5F6650] hover:text-[#A96A75] hover:bg-white rounded-lg transition-colors">
+                <i data-lucide="copy" class="w-4 h-4"></i>
+              </button>
+            </div>
+
+            <!-- Direct Phone Info Card -->
+            <div class="flex items-start gap-4 p-4 bg-[#F7F0EB] rounded-2xl border border-[#D5BFAE] shadow-sm">
+              <div class="w-10 h-10 rounded-xl bg-[#A96A75] text-white flex items-center justify-center shrink-0">
+                <i data-lucide="phone" class="w-5 h-5 text-white"></i>
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="text-xs text-[#5F6650] font-semibold">Mobile &amp; WhatsApp</div>
+                <a href="tel:+639346264296"
+                  class="text-sm font-bold text-[#2E3433] hover:text-[#A96A75] transition-colors">
+                  +63 934 6264 296
+                </a>
+              </div>
+              <button data-copy="+63 934 6264 296" data-copy-label="Phone" title="Copy Phone"
+                class="p-2 text-[#5F6650] hover:text-[#A96A75] hover:bg-white rounded-lg transition-colors">
+                <i data-lucide="copy" class="w-4 h-4"></i>
+              </button>
+            </div>
+
+            <!-- Location Info Card -->
+            <div class="flex items-start gap-4 p-4 bg-[#F7F0EB] rounded-2xl border border-[#D5BFAE] shadow-sm">
+              <div class="w-10 h-10 rounded-xl bg-[#5F6650] text-white flex items-center justify-center shrink-0">
+                <i data-lucide="map-pin" class="w-5 h-5 text-[#D5BFAE]"></i>
+              </div>
+              <div>
+                <div class="text-xs text-[#5F6650] font-semibold">Base Location</div>
+                <div class="text-sm font-bold text-[#2E3433]">Philippines (GMT+8)</div>
+                <div class="text-xs text-[#6E8B7A] font-semibold">Fast reply within 24 hours</div>
+              </div>
+            </div>
+
+            <!-- Social Buttons (LinkedIn, Facebook, TikTok - One Single Line) -->
+            <div class="pt-2">
+              <div class="grid grid-cols-3 gap-2 sm:gap-2.5">
+                <a href="https://www.linkedin.com/in/roche-ann-mapait" target="_blank" rel="noopener noreferrer"
+                  class="py-2.5 px-2 rounded-xl bg-[#0077B5] hover:bg-[#005f93] text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-sm transition-all"
+                  title="Connect on LinkedIn">
+                  <i data-lucide="linkedin" class="w-4 h-4 shrink-0"></i>
+                  <span class="truncate">LinkedIn<span class="hidden xl:inline"> Profile</span></span>
+                </a>
+                <a href="https://www.facebook.com/share/1JJdTTwWNv/" target="_blank" rel="noopener noreferrer"
+                  class="py-2.5 px-2 rounded-xl bg-[#1877F2] hover:bg-[#1464cc] text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-sm transition-all"
+                  title="Visit Facebook Profile">
+                  <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                  <span class="truncate">Facebook</span>
+                </a>
+                <a href="https://www.tiktok.com/@sheknowsroc" target="_blank" rel="noopener noreferrer"
+                  class="py-2.5 px-2 rounded-xl bg-[#010101] hover:bg-[#1f1f1f] text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-sm transition-all border border-white/10"
+                  title="Follow on TikTok - @sheknowsroc">
+                  <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64c.298-.002.595.042.88.13V9.4a6.33 6.33 0 0 0-1-.08A6.34 6.34 0 0 0 3 15.66a6.34 6.34 0 0 0 10.82 4.46 6.27 6.27 0 0 0 1.88-4.48V8.71a8.28 8.28 0 0 0 4.89 1.58V6.84a4.86 4.86 0 0 1-1-.15z"/></svg>
+                  <span class="truncate">TikTok<span class="hidden md:inline"> - @sheknowsroc</span></span>
+                </a>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- Right: Interactive Contact Form (7 cols) in White Card with Grape Button -->
+        <div class="lg:col-span-7">
+          <div class="bg-white p-6 sm:p-8 rounded-3xl border-2 border-[#D5BFAE] shadow-md">
+
+            <h3 class="text-xl font-bold text-[#2E3433] mb-1">Send a Message</h3>
+            <p class="text-xs text-[#5F6650] mb-6">Fill in the form below and I'll respond directly to your email.</p>
+
+            <form id="portfolioContactForm" action="https://formspree.io/f/xqpqgvag" method="POST" class="space-y-4">
+              <!-- Formspree Subject Configuration -->
+              <input type="hidden" name="_subject" value="New Portfolio Contact from Roche-Ann Mapait Website">
+              <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <!-- Name -->
+                <div>
+                  <label for="contactName" class="block text-xs font-bold text-[#2E3433] uppercase mb-1.5">
+                    Your Name <span class="text-[#A96A75]">*</span>
+                  </label>
+                  <input type="text" id="contactName" name="name" required placeholder="e.g. Maria Santos"
+                    class="w-full px-4 py-3 rounded-xl border border-[#D5BFAE] bg-[#F7F0EB]/50 text-[#2E3433] focus:border-[#A96A75] focus:bg-white focus:ring-2 focus:ring-[#A96A75]/20 outline-none text-sm transition-all">
+                </div>
+
+                <!-- Email -->
+                <div>
+                  <label for="contactEmail" class="block text-xs font-bold text-[#2E3433] uppercase mb-1.5">
+                    Your Email <span class="text-[#A96A75]">*</span>
+                  </label>
+                  <input type="email" id="contactEmail" name="email" required placeholder="e.g. maria@company.com"
+                    class="w-full px-4 py-3 rounded-xl border border-[#D5BFAE] bg-[#F7F0EB]/50 text-[#2E3433] focus:border-[#A96A75] focus:bg-white focus:ring-2 focus:ring-[#A96A75]/20 outline-none text-sm transition-all">
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <!-- Service / Reason -->
+                <div>
+                  <label for="contactService" class="block text-xs font-bold text-[#2E3433] uppercase mb-1.5">
+                    Project or Opportunity
+                  </label>
+                  <select id="contactService" name="service"
+                    class="w-full px-4 py-3 rounded-xl border border-[#D5BFAE] bg-[#F7F0EB]/50 text-[#2E3433] focus:border-[#A96A75] focus:bg-white focus:ring-2 focus:ring-[#A96A75]/20 outline-none text-sm transition-all">
+                    <option value="Full-Time Web Developer Role">Full-Time Web Developer Job</option>
+                    <option value="Web App Development (React/PHP)">Web App Development (React/PHP)</option>
+                    <option value="API & Database Architecture">API &amp; Database Architecture</option>
+                    <option value="WordPress Website">WordPress Website Creation</option>
+                    <option value="IT Technical Support & Audit">IT Technical Support / Audit</option>
+                    <option value="Other Inquiries">Other Inquiries</option>
+                  </select>
+                </div>
+
+                <!-- Subject -->
+                <div>
+                  <label for="contactSubject" class="block text-xs font-bold text-[#2E3433] uppercase mb-1.5">
+                    Subject Line
+                  </label>
+                  <input type="text" id="contactSubject" name="subject"
+                    placeholder="e.g. Job Opportunity / Web System Project"
+                    class="w-full px-4 py-3 rounded-xl border border-[#D5BFAE] bg-[#F7F0EB]/50 text-[#2E3433] focus:border-[#A96A75] focus:bg-white focus:ring-2 focus:ring-[#A96A75]/20 outline-none text-sm transition-all">
+                </div>
+              </div>
+
+              <!-- Message -->
+              <div>
+                <label for="contactMessage" class="block text-xs font-bold text-[#2E3433] uppercase mb-1.5">
+                  Message Details <span class="text-[#A96A75]">*</span>
+                </label>
+                <textarea id="contactMessage" name="message" rows="5" required
+                  placeholder="Describe your project, position requirements, or inquiry..."
+                  class="w-full px-4 py-3 rounded-xl border border-[#D5BFAE] bg-[#F7F0EB]/50 text-[#2E3433] focus:border-[#A96A75] focus:bg-white focus:ring-2 focus:ring-[#A96A75]/20 outline-none text-sm transition-all"></textarea>
+              </div>
+
+              <!-- Submit Button (Grape #A96A75) -->
+              <button type="submit" id="submitContactBtn"
+                class="w-full py-3.5 px-6 rounded-xl bg-[#A96A75] hover:bg-[#955863] text-white font-bold text-sm shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2">
+                <span id="submitBtnSpinner" class="hidden">
+                  <svg class="animate-spin -ml-1 mr-2 h-4 w-4 text-white" fill="none" viewBox="0 0 24 24">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor"
+                      d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z">
+                    </path>
+                  </svg>
+                </span>
+                <span id="submitBtnText">Send Message to Roche-Ann</span>
+                <i data-lucide="send" class="w-4 h-4"></i>
+              </button>
+
+              <div id="formFeedbackMsg" class="hidden"></div>
+
+            </form>
+
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========================================================
+       FOOTER (Midnight #2E3433 with White Text)
+       ======================================================== -->
+  <footer class="bg-[#2E3433] text-white border-t border-[#222726] py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center pb-8 border-b border-[#5F6650]/40">
+
+        <!-- Logo & Title (6 cols) -->
+        <div class="md:col-span-6 space-y-3">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full overflow-hidden border-2 border-[#A96A75] shadow-md shrink-0 bg-[#2E3433]">
+              <img src="assets/images/profile-photo.jpg?v=grad2" alt="Roche-Ann P. Mapait" class="w-full h-full object-cover"
+                style="object-fit: cover; object-position: center 15%;">
+            </div>
+            <div class="font-name text-xl font-extrabold tracking-tight">
+              ROCHE-ANN P. MAPAIT
+            </div>
+          </div>
+          <p class="text-[#D5BFAE] text-xs sm:text-sm max-w-md">
+            Full-Stack Web Developer &amp; BS IT Graduate from the Philippines. "Building clean, functional web experiences that are accessible online and user-friendly"
+          </p>
+        </div>
+
+        <!-- Quick Links (6 cols) -->
+        <div class="md:col-span-6 flex flex-wrap md:justify-end gap-x-6 gap-y-2 text-xs text-[#D5BFAE]">
+          <a href="#about" class="hover:text-white transition-colors">About</a>
+          <a href="#skills" class="hover:text-white transition-colors">Skills</a>
+          <a href="#projects" class="hover:text-white transition-colors">Projects</a>
+          <a href="#experience" class="hover:text-white transition-colors">Experience</a>
+          <a href="#certification" class="hover:text-white transition-colors">Certification</a>
+          <a href="#services" class="hover:text-white transition-colors">Services</a>
+        </div>
+
+      </div>
+
+      <!-- Bottom Credits -->
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-[#D5BFAE]/80 gap-4">
+        <div>
+          © 2026 Roche-Ann P. Mapait. All rights reserved.
+        </div>
+        <div class="flex flex-wrap items-center gap-3 sm:gap-4">
+          <a href="https://www.linkedin.com/in/roche-ann-mapait" target="_blank" rel="noopener noreferrer"
+            class="hover:text-white transition-colors flex items-center gap-1 text-[#D5BFAE]">
+            <i data-lucide="linkedin" class="w-3.5 h-3.5 text-[#A96A75]"></i>
+            <span>LinkedIn</span>
+          </a>
+          <span>•</span>
+          <a href="https://www.facebook.com/share/1JJdTTwWNv/" target="_blank" rel="noopener noreferrer"
+            class="hover:text-white transition-colors flex items-center gap-1 text-[#D5BFAE]">
+            <svg class="w-3.5 h-3.5 fill-current text-[#1877F2]" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            <span>Facebook</span>
+          </a>
+          <span>•</span>
+          <a href="https://www.tiktok.com/@sheknowsroc" target="_blank" rel="noopener noreferrer"
+            class="hover:text-white transition-colors flex items-center gap-1 text-[#D5BFAE]">
+            <svg class="w-3.5 h-3.5 fill-current text-white" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64c.298-.002.595.042.88.13V9.4a6.33 6.33 0 0 0-1-.08A6.34 6.34 0 0 0 3 15.66a6.34 6.34 0 0 0 10.82 4.46 6.27 6.27 0 0 0 1.88-4.48V8.71a8.28 8.28 0 0 0 4.89 1.58V6.84a4.86 4.86 0 0 1-1-.15z"/></svg>
+            <span>TikTok - @sheknowsroc</span>
+          </a>
+          <span>•</span>
+          <span>Email: roche.mapait@gmail.com</span>
+          <span>•</span>
+          <span>Phone: +63 934 6264 296</span>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- ========================================================
+       PROJECT DETAILS MODAL (Earthy Theme)
+       ======================================================== -->
+  <div id="projectModal"
+    class="hidden fixed inset-0 z-50 overflow-y-auto bg-[#2E3433]/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div
+      class="relative bg-white rounded-3xl max-w-3xl w-full shadow-2xl border border-[#D5BFAE] overflow-hidden my-8 max-h-[90vh] flex flex-col">
+
+      <!-- Modal Header -->
+      <div class="p-6 border-b border-[#D5BFAE]/40 flex items-start justify-between bg-[#F7F0EB]">
+        <div>
+          <span id="modalProjBadge"
+            class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-[#2E3433] text-white mb-1.5">
+            Full-Stack
+          </span>
+          <h3 id="modalProjTitle" class="text-xl sm:text-2xl font-black text-[#2E3433]">
+            Project Title
+          </h3>
+          <p id="modalProjSubtitle" class="text-xs font-bold text-[#A96A75]">
+            Project Subtitle
+          </p>
+        </div>
+        <button id="closeProjectModal"
+          class="p-2 rounded-xl text-[#5F6650] hover:text-[#2E3433] hover:bg-[#D5BFAE]/40 transition-colors"
+          title="Close Modal">
+          <i data-lucide="x" class="w-6 h-6"></i>
+        </button>
+      </div>
+
+      <!-- Modal Body in Peony / White -->
+      <div class="p-6 overflow-y-auto space-y-6 flex-1 bg-white">
+
+        <!-- Image Preview -->
+        <div class="rounded-2xl overflow-hidden border border-[#D5BFAE] aspect-video bg-[#2E3433]">
+          <img id="modalProjImage" src="" alt="Project Preview" class="w-full h-full object-cover">
+        </div>
+
+        <!-- Description -->
+        <div>
+          <h4 class="text-xs font-bold uppercase text-[#5F6650] tracking-wider mb-2">System Overview</h4>
+          <p id="modalProjDesc" class="text-sm text-[#2E3433] leading-relaxed">
+            Project Description
+          </p>
+        </div>
+
+        <!-- Highlights List -->
+        <div>
+          <h4 class="text-xs font-bold uppercase text-[#5F6650] tracking-wider mb-3">Key Technical Architectural
+            Highlights</h4>
+          <ul id="modalProjHighlights" class="space-y-2">
+            <!-- Populated via JS -->
+          </ul>
+        </div>
+
+        <!-- Tech Stack Tags in Sage / Parchment -->
+        <div>
+          <h4 class="text-xs font-bold uppercase text-[#5F6650] tracking-wider mb-2">Technologies Used</h4>
+          <div id="modalProjTech" class="flex flex-wrap gap-2">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+
+        <!-- Metric impact in Olive / Peony -->
+        <div class="p-4 rounded-xl bg-[#F7F0EB] border border-[#D5BFAE]">
+          <div class="text-xs font-bold text-[#2E3433]">Key Metric / Performance Impact</div>
+          <div id="modalProjMetric" class="text-sm font-semibold text-[#5F6650] mt-1">Impact</div>
+        </div>
+
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="p-4 px-6 border-t border-[#D5BFAE]/40 bg-[#F7F0EB] flex items-center justify-between">
+        <span class="text-xs text-[#5F6650] font-medium">Developed by Roche-Ann P. Mapait</span>
+        <div id="modalProjActions" class="flex items-center gap-2">
+          <a href="#contact"
+            class="px-4 py-2 rounded-xl bg-[#A96A75] text-white text-xs font-bold hover:bg-[#955863] transition-colors">
+            Inquire About This System
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ========================================================
+       RESUME (CV) MODAL (Earthy Theme)
+       ======================================================== -->
+  <div id="resumeModal"
+    class="hidden fixed inset-0 z-50 overflow-y-auto bg-[#2E3433]/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div
+      class="relative bg-white rounded-3xl max-w-4xl w-full shadow-2xl border border-[#D5BFAE] overflow-hidden my-8 max-h-[92vh] flex flex-col">
+
+      <!-- Resume Modal Header Bar in Midnight -->
+      <div class="p-4 px-6 border-b border-[#242928] flex items-center justify-between bg-[#2E3433] text-white">
+        <div class="flex items-center gap-2">
+          <i data-lucide="file-text" class="w-5 h-5 text-[#D5BFAE]"></i>
+          <span class="font-bold text-sm sm:text-base">Roche-Ann P. Mapait — Curriculum Vitae</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <a href="assets/docs/Roche-Ann_Mapait_Full_Stack_Developer.pdf" download="Roche-Ann_Mapait_Full_Stack_Developer.pdf"
+            class="sunset-btn px-3.5 py-1.5 rounded-lg bg-[#A96A75] hover:bg-[#955863] text-white text-xs font-bold flex items-center gap-1.5 shadow transition-colors cursor-pointer"
+            title="Download PDF File">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+            <span>Download Resume</span>
+          </a>
+          <button id="printResumeBtn"
+            class="px-3 py-1.5 rounded-lg bg-[#5F6650] hover:bg-[#6E8B7A] text-white text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer">
+            <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+            <span>Print</span>
+          </button>
+          <button id="closeResumeModal"
+            class="p-1.5 rounded-lg text-[#D5BFAE] hover:text-white hover:bg-[#5F6650]/40 transition-colors"
+            title="Close">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Printable Resume Content in High-Contrast Midnight on Crisp White -->
+      <div class="p-6 sm:p-10 overflow-y-auto space-y-6 flex-1 text-[#2E3433] bg-white">
+
+        <!-- CV Header -->
+        <div class="border-b-2 border-[#2E3433] pb-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-center gap-4">
+              <div
+                class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden border-2 border-[#5F6650] shrink-0 bg-[#2E3433] shadow-md">
+                <img src="assets/images/profile-photo.jpg?v=grad2" alt="Roche-Ann P. Mapait" class="w-full h-full object-cover"
+                  style="object-fit: cover; object-position: center 15%;">
+              </div>
+              <div>
+                <h1 class="font-name text-2xl sm:text-3xl font-extrabold text-[#2E3433]">ROCHE-ANN P. MAPAIT</h1>
+                <div class="text-sm sm:text-base font-bold text-[#A96A75]">
+                  Full-Stack Web Developer | BS Information Technology
+                </div>
+                <div class="text-xs text-[#5F6650] mt-1">Philippines • English &amp; Filipino</div>
+              </div>
+            </div>
+            <div class="text-xs text-[#2E3433]/80 sm:text-right space-y-1">
+              <div><strong>Email:</strong> roche.mapait@gmail.com</div>
+              <div><strong>Phone:</strong> +63 934 6264 296</div>
+              <div><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/roche-ann-mapait" target="_blank"
+                  rel="noopener noreferrer" class="text-[#A96A75] hover:underline font-semibold">roche-ann-mapait</a>
+              </div>
+              <div><strong>Specialization:</strong> React, Tailwind, PHP, MySQL</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Professional Summary -->
+        <div>
+          <h2 class="text-sm font-bold uppercase tracking-wider text-[#2E3433] border-b border-[#D5BFAE] pb-1 mb-2">
+            Professional Summary
+          </h2>
+          <p class="text-xs sm:text-sm text-[#2E3433]/90 leading-relaxed">
+            Results-driven BS Information Technology graduate and Full-Stack Web Developer from the Philippines. "I
+            build responsive web systems from frontend to backend and database." Proficient in creating dynamic frontend
+            interfaces with React and Tailwind CSS, designing secure PHP REST APIs, and writing normalized MySQL
+            relational databases with complex joins and CRUD operations. Experienced in IT infrastructure support,
+            Windows OS formatting, network routing, and Excel data auditing.
+          </p>
+        </div>
+
+        <!-- Education -->
+        <div>
+          <h2 class="text-sm font-bold uppercase tracking-wider text-[#2E3433] border-b border-[#D5BFAE] pb-1 mb-2">
+            Education
+          </h2>
+          <div class="flex justify-between items-start text-xs sm:text-sm">
+            <div>
+              <div class="font-bold text-[#2E3433]">Bachelor of Science in Information Technology (BS IT)</div>
+              <div class="text-[#5F6650]">Higher Education Institution, Philippines</div>
+            </div>
+            <div class="font-bold text-[#2E3433] text-xs">Graduate</div>
+          </div>
+        </div>
+
+        <!-- Technical Skills Summary in Sage / Earthy Tags -->
+        <div>
+          <h2 class="text-sm font-bold uppercase tracking-wider text-[#2E3433] border-b border-[#D5BFAE] pb-1 mb-2">
+            Technical Skills Matrix
+          </h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-[#2E3433]">
+            <div><strong>Frontend:</strong> HTML, CSS, JavaScript, Bootstrap, Tailwind, React</div>
+            <div><strong>Backend:</strong> PHP, API (RESTful), SDLC</div>
+            <div><strong>Database:</strong> MySQL, CRUD Operations, Joins (Inner, Left, Right)</div>
+            <div><strong>Tools &amp; Workflow:</strong> Git, GitHub, VS Code, Figma, WordPress</div>
+            <div><strong>IT Support:</strong> Windows Formatting, Printer, Wi-Fi LAN, Router Config</div>
+            <div><strong>Data:</strong> Excel Encoding, Auditing, Spreadsheet Reconciliation</div>
+          </div>
+        </div>
+
+        <!-- Experience -->
+        <div>
+          <h2 class="text-sm font-bold uppercase tracking-wider text-[#2E3433] border-b border-[#D5BFAE] pb-1 mb-2">
+            Experience &amp; Practical Training
+          </h2>
+
+          <div class="space-y-4 text-xs sm:text-sm">
+            <div>
+              <div class="flex justify-between font-bold text-[#2E3433]">
+                <span>System Developer — UMAN Research Capstone Project</span>
+                <span class="text-[#A96A75] text-xs font-semibold">BS IT Capstone • Live System</span>
+              </div>
+              <p class="text-xs text-[#2E3433]/80 mt-1">
+                Full-stack web-based system developed as part of BS IT capstone. Built frontend, backend PHP APIs, and
+                relational MySQL database. Deployed live at <a href="https://uman.infragovservices.com/home.php"
+                  target="_blank" rel="noopener noreferrer"
+                  class="text-[#A96A75] underline font-semibold">uman.infragovservices.com</a>.
+              </p>
+            </div>
+
+            <div>
+              <div class="flex justify-between font-bold text-[#2E3433]">
+                <span>System Developer — Bestlink</span>
+                <span class="text-[#A96A75] text-xs font-semibold">October 2026</span>
+              </div>
+              <p class="text-xs text-[#2E3433]/80 mt-1">
+                Engineered full-stack responsive web systems. Built backend APIs in PHP, designed relational MySQL
+                tables, and developed intuitive React and Tailwind UI components.
+              </p>
+            </div>
+
+            <div>
+              <div class="flex justify-between font-bold text-[#2E3433]">
+                <span>Property Custodian (OJT)</span>
+                <span class="text-[#A96A75] text-xs font-semibold">Jan – Apr 2026</span>
+              </div>
+              <p class="text-xs text-[#2E3433]/80 mt-1">
+                Organized and cataloged physical hardware equipment stocks. Encoded asset data into Excel databases and
+                conducted systematic physical audits reconciling discrepancies.
+              </p>
+            </div>
+
+            <div>
+              <div class="flex justify-between font-bold text-[#2E3433]">
+                <span>Academic Research Forum Presenter (SDLC)</span>
+                <span class="text-[#A96A75] text-xs font-semibold">March 2026</span>
+              </div>
+              <p class="text-xs text-[#2E3433]/80 mt-1">
+                Presented software engineering research focusing on SDLC methodologies, ERD relational database
+                modeling, and scalable web system feasibility.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Certification -->
+        <div>
+          <h2 class="text-sm font-bold uppercase tracking-wider text-[#2E3433] border-b border-[#D5BFAE] pb-1 mb-2">
+            Certifications
+          </h2>
+          <div class="flex justify-between items-start text-xs sm:text-sm">
+            <div>
+              <div class="font-bold text-[#2E3433]">WordPress Web Development</div>
+              <div class="text-[#5F6650]">Issued by CloudTech</div>
+            </div>
+            <div class="font-bold text-[#2E3433] text-xs">Oct 19, 2025</div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Resume Footer in Peony -->
+      <div class="p-4 px-6 border-t border-[#D5BFAE]/40 bg-[#F7F0EB] flex items-center justify-between">
+        <span class="text-xs text-[#5F6650]">Contact: roche.mapait@gmail.com | +63 934 6264 296</span>
+        <div class="flex items-center gap-2">
+          <a href="assets/docs/Roche-Ann_Mapait_Full_Stack_Developer.pdf" download="Roche-Ann_Mapait_Full_Stack_Developer.pdf"
+            class="px-4 py-2 rounded-xl bg-[#A96A75] hover:bg-[#955863] text-white text-xs font-bold flex items-center gap-1.5 shadow transition-colors cursor-pointer"
+            title="Download PDF Resume">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+            <span>Download Resume</span>
+          </a>
+          <button id="closeResumeModalBottom"
+            onclick="document.getElementById('resumeModal').classList.add('hidden'); document.body.style.overflow='auto';"
+            class="px-4 py-2 rounded-xl bg-[#D5BFAE] text-[#2E3433] text-xs font-bold hover:bg-[#D5BFAE]/80 transition-colors cursor-pointer">
+            Close Preview
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ========================================================
+       FLOATING "CHAT WITH ROCHE-ANN" BUTTON & INTERACTIVE WIDGET
+       ======================================================== -->
+  <!-- Floating "Chat with Roche-Ann" Trigger Button (Grape #A96A75) -->
+  <button id="chatWithRocheBtn"
+    class="fixed bottom-6 right-6 z-40 flex items-center gap-2.5 px-4 py-3 sm:px-5 sm:py-3.5 rounded-full bg-[#A96A75] hover:bg-[#955863] text-white shadow-2xl hover:shadow-[#A96A75]/50 border-2 border-white/60 hover:scale-105 active:scale-95 transition-all duration-300 group"
+    title="Chat with Roche-Ann" aria-label="Chat with Roche-Ann">
+    <div class="relative flex items-center justify-center">
+      <i data-lucide="message-circle" class="w-5 h-5 text-white group-hover:rotate-12 transition-transform"></i>
+      <span
+        class="absolute -top-1 -right-1 w-2.5 h-2.5 bg-emerald-400 border-2 border-[#A96A75] rounded-full animate-pulse"></span>
+    </div>
+    <span class="font-bold text-xs sm:text-sm tracking-wide">Chat with Roche-Ann</span>
+  </button>
+
+  <!-- Interactive "Chat with Roche-Ann" Window Popup -->
+  <div id="chatWidget"
+    class="fixed bottom-22 sm:bottom-24 right-4 sm:right-6 z-50 w-[92vw] sm:w-[380px] bg-white rounded-3xl shadow-2xl border-2 border-[#D5BFAE] overflow-hidden flex flex-col opacity-0 pointer-events-none translate-y-4 scale-95 transition-all duration-300 origin-bottom-right">
+
+    <!-- Chat Header (Midnight #2E3433) -->
+    <div class="p-4 bg-[#2E3433] text-white flex items-center justify-between border-b border-[#242928]">
+      <div class="flex items-center gap-3">
+        <div class="relative w-10 h-10 rounded-full overflow-hidden border-2 border-[#A96A75] bg-[#242928] shrink-0">
+          <img src="assets/images/profile-photo.jpg?v=grad2" alt="Roche-Ann P. Mapait" class="w-full h-full object-cover"
+            style="object-fit: cover; object-position: center 15%;">
+          <span
+            class="absolute bottom-0 right-0 w-2.5 h-2.5 bg-emerald-400 border border-[#2E3433] rounded-full"></span>
+        </div>
+        <div>
+          <div class="font-bold text-sm text-white flex items-center gap-1.5">
+            <span>Roche-Ann P. Mapait</span>
+          </div>
+          <div class="text-[11px] text-[#D5BFAE] flex items-center gap-1">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span>Online • Fast Reply (&lt; 24h)</span>
+          </div>
+        </div>
+      </div>
+      <button id="closeChatWidget"
+        class="p-1.5 rounded-lg text-[#D5BFAE] hover:text-white hover:bg-white/10 transition-colors"
+        title="Close chat window">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+    </div>
+
+    <!-- Chat Conversation Body (Peony #F7F0EB) -->
+    <div class="p-4 bg-[#F7F0EB] space-y-3 max-h-[360px] overflow-y-auto text-xs sm:text-sm">
+
+      <!-- Welcome Bubble from Roche-Ann -->
+      <div class="flex items-start gap-2.5">
+        <div class="w-7 h-7 rounded-full overflow-hidden border border-[#5F6650] shrink-0 bg-[#2E3433]">
+          <img src="assets/images/profile-photo.jpg?v=grad2" alt="Roche-Ann" class="w-full h-full object-cover"
+            style="object-fit: cover; object-position: center 15%;">
+        </div>
+        <div
+          class="bg-white p-3.5 rounded-2xl rounded-tl-sm border border-[#D5BFAE] shadow-sm max-w-[85%] text-[#2E3433] leading-relaxed">
+          <p class="font-semibold mb-1">Mabuhay! 👋</p>
+          <p>I'm Roche-Ann, Full-Stack Web Developer. How can I help you today? Leave a quick message below or reach out
+            via direct channels!</p>
+          <span class="text-[10px] text-[#5F6650] mt-1.5 block font-mono-code">Just now</span>
+        </div>
+      </div>
+
+      <!-- Quick Action Chips -->
+      <div class="pt-1 flex flex-wrap gap-1.5 pl-9">
+        <button type="button"
+          class="quick-chip px-2.5 py-1 rounded-full bg-white hover:bg-[#D5BFAE]/30 text-[#2E3433] border border-[#D5BFAE] text-[11px] font-semibold transition-colors"
+          data-text="Hi Roche-Ann, I'd like to discuss a job opportunity or web development project.">
+          💼 Hire Roche-Ann
+        </button>
+        <button type="button"
+          class="quick-chip px-2.5 py-1 rounded-full bg-white hover:bg-[#D5BFAE]/30 text-[#2E3433] border border-[#D5BFAE] text-[11px] font-semibold transition-colors"
+          data-text="Hi Roche-Ann, I saw your UMAN Capstone Project and want to ask about its tech stack.">
+          🚀 UMAN Capstone
+        </button>
+      </div>
+
+      <!-- Direct Channels Bar -->
+      <div class="p-2.5 rounded-xl bg-white border border-[#D5BFAE] flex items-center justify-between text-xs">
+        <span class="font-bold text-[#5F6650] text-[11px]">Instant Channels:</span>
+        <div class="flex items-center gap-1.5">
+          <a href="https://www.linkedin.com/in/roche-ann-mapait" target="_blank" rel="noopener noreferrer"
+            class="p-1.5 rounded-lg bg-[#0077B5] text-white hover:bg-[#005f93] transition-colors" title="LinkedIn">
+            <i data-lucide="linkedin" class="w-3.5 h-3.5"></i>
+          </a>
+          <a href="https://www.facebook.com/share/1JJdTTwWNv/" target="_blank" rel="noopener noreferrer"
+            class="p-1.5 rounded-lg bg-[#1877F2] text-white hover:bg-[#1464cc] transition-colors" title="Facebook">
+            <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+          </a>
+          <a href="https://www.tiktok.com/@sheknowsroc" target="_blank" rel="noopener noreferrer"
+            class="p-1.5 rounded-lg bg-[#010101] text-white hover:bg-[#1f1f1f] transition-colors border border-white/10" title="TikTok @sheknowsroc">
+            <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64c.298-.002.595.042.88.13V9.4a6.33 6.33 0 0 0-1-.08A6.34 6.34 0 0 0 3 15.66a6.34 6.34 0 0 0 10.82 4.46 6.27 6.27 0 0 0 1.88-4.48V8.71a8.28 8.28 0 0 0 4.89 1.58V6.84a4.86 4.86 0 0 1-1-.15z"/></svg>
+          </a>
+          <a href="tel:+639346264296"
+            class="p-1.5 rounded-lg bg-[#5F6650] text-white hover:bg-[#2E3433] transition-colors" title="Call / Phone">
+            <i data-lucide="phone" class="w-3.5 h-3.5"></i>
+          </a>
+          <a href="mailto:roche.mapait@gmail.com"
+            class="p-1.5 rounded-lg bg-[#A96A75] text-white hover:bg-[#955863] transition-colors" title="Email">
+            <i data-lucide="mail" class="w-3.5 h-3.5"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Quick Chat Form Container -->
+      <form id="chatWidgetForm" class="space-y-2 pt-1">
+        <input type="text" id="chatName" name="name" required placeholder="Your Name"
+          class="w-full px-3 py-2 rounded-xl border border-[#D5BFAE] bg-white text-xs text-[#2E3433] outline-none focus:border-[#A96A75] focus:ring-1 focus:ring-[#A96A75]">
+        <input type="email" id="chatEmail" name="email" required placeholder="Your Email Address"
+          class="w-full px-3 py-2 rounded-xl border border-[#D5BFAE] bg-white text-xs text-[#2E3433] outline-none focus:border-[#A96A75] focus:ring-1 focus:ring-[#A96A75]">
+        <textarea id="chatMessage" name="message" rows="2" required placeholder="Type your message to Roche-Ann..."
+          class="w-full px-3 py-2 rounded-xl border border-[#D5BFAE] bg-white text-xs text-[#2E3433] outline-none focus:border-[#A96A75] focus:ring-1 focus:ring-[#A96A75] resize-none"></textarea>
+
+        <button type="submit" id="chatSubmitBtn"
+          class="w-full py-2.5 rounded-xl bg-[#A96A75] hover:bg-[#955863] text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow transition-all">
+          <i data-lucide="send" class="w-3.5 h-3.5"></i>
+          <span>Send to Roche-Ann</span>
+        </button>
+      </form>
+
+      <div id="chatSuccessMessage"
+        class="hidden p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs text-center font-medium">
+        ✓ Message sent! Roche-Ann will reply to your email shortly.
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Discreet Floating Back to Top Button (Above Chat button when scrolled) -->
+  <button id="backToTopBtn"
+    class="fixed bottom-22 sm:bottom-24 right-7 z-30 p-2.5 rounded-xl bg-[#2E3433]/85 text-[#F7F0EB] hover:bg-[#2E3433] hover:text-white shadow-lg opacity-0 pointer-events-none translate-y-3 transition-all duration-300 border border-[#D5BFAE]/60 backdrop-blur-sm"
+    title="Back to top" aria-label="Back to top">
+    <i data-lucide="chevron-up" class="w-4 h-4"></i>
+  </button>
+
+  <!-- ========================================================
+       TOAST NOTIFICATION CONTAINER
+       ======================================================== -->
+  <div id="toastContainer"
+    class="fixed bottom-6 left-6 z-50 flex flex-col space-y-2 pointer-events-none max-w-sm w-full">
+    <!-- Toasts dynamically appended via JavaScript -->
+  </div>
+
+  <!-- Custom Scripts -->
+  <script src="assets/js/main.js?v=formspree2"></script>
+
+</body>
+
+</html>

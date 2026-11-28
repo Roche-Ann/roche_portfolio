@@ -1,0 +1,81 @@
+/* Earthy Light + Sunset Dark Theme System */
+:root {
+  --bg-primary: #F7F0EB;
+  --bg-surface: #FFFFFF;
+  --bg-secondary: #EFE7E0;
+  --text-primary: #2E3433;
+  --text-secondary: #5F6650;
+  --accent: #A96A75;
+  --accent-hover: #955863;
+  --sage: #6E8B7A;
+  --border: #D5BFAE;
+}
+
+html.dark {
+  --bg-primary: #121018;
+  --bg-surface: #1E1A29;
+  --bg-secondary: #181522;
+  --text-primary: #FDF9F3;
+  --text-secondary: #D4AFB9;
+  --accent: #FF8C42;
+  --accent-hover: #E87A30;
+  --sage: #4E6E5D;
+  --border: #3D3550;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: 'Lato', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  transition: background-color 0.4s ease-in-out, color 0.4s ease-in-out;
+}
+
+.font-name {
+  font-family: 'Merienda', 'Noto Sans', cursive, sans-serif !important;
+}
+
+.font-navbar {
+  font-family: 'Delius', 'Lato', 'Science Gothic', 'Space Mono', sans-serif;
+}
+
+.font-delius {
+  font-family: 'Delius', cursive;
+}
+
+.font-lato {
+  font-family: 'Lato', sans-serif;
+}
+
+.font-space-mono {
+  font-family: 'Space Mono', monospace;
+}
+
+.font-mono-custom {
+  font-family: 'Space Mono', 'JetBrains Mono', monospace;
+}
+
+/* Adaptive Social Icons for Light & Dark Mode */
+.social-icon {
+  filter: brightness(0);
+  transition: filter 0.3s ease, transform 0.2s ease;
+}
+
+html.dark .social-icon {
+  filter: brightness(0) invert(1);
+}
+
+/* Code & Content Protection */
+body {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+input, textarea {
+  -webkit-user-select: text !important;
+  -moz-user-select: text !important;
+  -ms-user-select: text !important;
+  user-select: text !important;
+}

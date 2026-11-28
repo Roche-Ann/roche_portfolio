@@ -1,0 +1,111 @@
+/* Animations: Book Flip, Typing, Soft View Fade, Popups */
+
+/* Soft 400ms Fade Transition for Views */
+.view-fade {
+  animation: fadeIn 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 3D Book Flip Animation (perspective 1000px, 0.8s) */
+.book-flip-card {
+  perspective: 1000px;
+  -webkit-perspective: 1000px;
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+  cursor: pointer;
+  will-change: transform;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.book-flip-card:hover:not(.flipping) {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 25px -5px rgba(46, 52, 51, 0.12), 0 8px 10px -6px rgba(46, 52, 51, 0.06);
+}
+
+html.dark .book-flip-card:hover:not(.flipping) {
+  box-shadow: 0 20px 30px -5px rgba(10, 8, 18, 0.7), 0 0 20px rgba(255, 140, 66, 0.15) !important;
+}
+
+@keyframes bookFlipTurn {
+  0% {
+    transform: perspective(1000px) rotateY(0deg) scale(1);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  }
+  25% {
+    transform: perspective(1000px) rotateY(-50deg) scale(1.02) skewY(-1.2deg);
+    box-shadow: -18px 18px 30px rgba(0, 0, 0, 0.2);
+  }
+  50% {
+    transform: perspective(1000px) rotateY(-180deg) scale(1.03);
+    box-shadow: 0 25px 38px rgba(0, 0, 0, 0.25);
+  }
+  75% {
+    transform: perspective(1000px) rotateY(-310deg) scale(1.02) skewY(1.2deg);
+    box-shadow: 18px 18px 30px rgba(0, 0, 0, 0.2);
+  }
+  100% {
+    transform: perspective(1000px) rotateY(-360deg) scale(1);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  }
+}
+
+.book-flip-card.flipping {
+  animation: bookFlipTurn 0.8s cubic-bezier(0.45, 0.05, 0.25, 1) forwards !important;
+}
+
+/* Hero Profile Waving Hand Animation - Pinned naturally at the circle base */
+@keyframes waveHand {
+  0% { transform: rotate(0deg); }
+  20% { transform: rotate(2deg) translateY(-2px); }
+  40% { transform: rotate(-2deg) translateY(0px); }
+  60% { transform: rotate(2deg) translateY(-2px); }
+  80% { transform: rotate(-1deg) translateY(0px); }
+  100% { transform: rotate(0deg); }
+}
+
+.animate-wave-hand {
+  animation: waveHand 2.2s ease-in-out infinite;
+  transform-origin: 50% 98%;
+}
+
+/* Typing Cursor Pulse */
+.typing-cursor {
+  display: inline-block;
+  width: 3px;
+  height: 1.1em;
+  background-color: currentColor;
+  margin-left: 2px;
+  vertical-align: middle;
+  animation: blink 0.8s infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* Modal Popup Scale Animation */
+.modal-enter {
+  animation: modalScale 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes modalScale {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}

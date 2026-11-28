@@ -1,0 +1,21 @@
+{
+  "name": "roche_portfolio",
+  "type": "module",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "cp index.html.source index.html && vite build && cp dist/index.html index.html && cp -r dist/assets/* assets/ && cp -f index.html 404.html && cp -f index.html dist/404.html && cp -f .htaccess dist/.htaccess && cp -f _redirects dist/_redirects && cp -f vercel.json dist/vercel.json && cp -f favicon.ico dist/favicon.ico 2>/dev/null || true"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@vitejs/plugin-react": "^6.3.0",
+    "lucide-react": "^1.79.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "vite": "^8.3.8"
+  }
+}
