@@ -1,5 +1,45 @@
 [
     {
+        "id": "audit_6b0a745e6bf7c8.76130505",
+        "timestamp": "2026-11-28 07:27:42",
+        "event": "PAGE_VIEW",
+        "user": "Visitor",
+        "ip": "::1",
+        "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36",
+        "status": "SUCCESS",
+        "details": "Loaded clean route: /roche_portfolio/testimonials"
+    },
+    {
+        "id": "audit_6b0a745b339f07.88224899",
+        "timestamp": "2026-11-28 07:27:39",
+        "event": "PAGE_VIEW",
+        "user": "Visitor",
+        "ip": "::1",
+        "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36",
+        "status": "SUCCESS",
+        "details": "Loaded clean route: /roche_portfolio/testimonials"
+    },
+    {
+        "id": "audit_6b0a70a3cd2598.67295668",
+        "timestamp": "2026-11-28 07:11:47",
+        "event": "PAGE_VIEW",
+        "user": "Visitor",
+        "ip": "::1",
+        "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36",
+        "status": "SUCCESS",
+        "details": "Loaded clean route: /roche_portfolio/testimonials"
+    },
+    {
+        "id": "audit_6b0a6f248b4d00.69520711",
+        "timestamp": "2026-11-28 07:05:24",
+        "event": "PAGE_VIEW",
+        "user": "Visitor",
+        "ip": "::1",
+        "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36",
+        "status": "SUCCESS",
+        "details": "Loaded clean route: /roche_portfolio/testimonials"
+    },
+    {
         "id": "audit_6b0a61a0018445.84553911",
         "timestamp": "2026-11-28 06:07:44",
         "event": "PAGE_VIEW",

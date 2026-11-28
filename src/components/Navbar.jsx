@@ -7,6 +7,10 @@ import {
   Sun,
   Moon,
   Heart,
+  ChevronRight,
+  ChevronLeft,
+  Check,
+  Sparkles,
 } from 'lucide-react';
 import logoImg from '../assets/logo-navbar.png';
 
@@ -53,12 +57,16 @@ export default function Navbar({
   setActivePage,
   isDark,
   toggleTheme,
+  theme = 'dark',
+  setTheme,
   mobileMenuOpen,
   setMobileMenuOpen,
   onOpenTestimonials,
   onSelectProject,
 }) {
   const [searchQuery, setSearchQuery] = useState('');
+  const [appearanceViewOpen, setAppearanceViewOpen] = useState(false);
+  const [floatingAppearanceOpen, setFloatingAppearanceOpen] = useState(false);
 
   // Left sidebar menu items in EXACT requested order:
   // About, Skills, Projects, Experiences, Services, Testimonials, Contact
@@ -223,6 +231,133 @@ export default function Navbar({
         </button>
       </div>
 
+      {/* FLOATING TOP-RIGHT APPEARANCE SWITCHER */}
+      <div className="fixed top-3 right-3 sm:top-5 sm:right-5 z-40">
+        <button
+          type="button"
+          onClick={() => setFloatingAppearanceOpen((prev) => !prev)}
+          className="h-9 sm:h-10 px-3.5 rounded-full bg-white/90 dark:bg-[#1E1A29]/90 backdrop-blur-md border border-[#D5BFAE] dark:border-[#3D3550] shadow-md hover:shadow-lg flex items-center gap-2 cursor-pointer transition-all hover:scale-105 active:scale-95 text-[#2E3433] dark:text-white select-none"
+          title="Switch appearance"
+          aria-label="Switch appearance menu"
+        >
+          {theme === 'dark' ? (
+            <Moon className="w-4 h-4 text-[#FF8C42]" />
+          ) : theme === 'white' ? (
+            <Sun className="w-4 h-4 text-amber-500" />
+          ) : (
+            <Sparkles className="w-4 h-4 text-[#A96A75]" />
+          )}
+          <span className="text-xs font-bold font-lato hidden sm:inline" style={{ fontFamily: "'Lato', sans-serif" }}>
+            {theme === 'dark' ? 'Sunset Dark' : theme === 'white' ? 'Plain White' : 'Earthy Light'}
+          </span>
+        </button>
+
+        {/* FLOATING POPUP (Matching uploaded image) */}
+        {floatingAppearanceOpen && (
+          <>
+            <div
+              className="fixed inset-0 z-40 bg-black/20"
+              onClick={() => setFloatingAppearanceOpen(false)}
+            />
+            <div className="absolute right-0 mt-2 w-72 rounded-2xl bg-[#232B2B] dark:bg-[#1C1827] text-white shadow-2xl border border-white/10 p-3.5 z-50 animate-in fade-in zoom-in-95 duration-150">
+              {/* Header */}
+              <div className="flex items-center justify-between pb-3 border-b border-white/10 mb-2.5">
+                <div className="flex items-center gap-2">
+                  <div className="p-1 rounded-md bg-sky-500/10 border border-sky-500/40 text-sky-400">
+                    <ChevronLeft className="w-3.5 h-3.5" />
+                  </div>
+                  <span className="font-bold text-sm tracking-tight text-white font-lato">
+                    Switch appearance
+                  </span>
+                </div>
+                <div className="text-white/70">
+                  {theme === 'dark' ? <Moon className="w-4 h-4 text-[#FF8C42]" /> : <Sun className="w-4 h-4 text-amber-400" />}
+                </div>
+              </div>
+
+              {/* Dark mode quick toggle */}
+              <div className="flex items-center justify-between py-2.5 px-2 border-b border-white/10 mb-2">
+                <span className="text-xs font-semibold text-white/90">Dark mode</span>
+                <button
+                  type="button"
+                  onClick={toggleTheme}
+                  className={`w-11 h-6 rounded-full p-1 transition-colors flex items-center cursor-pointer ${
+                    isDark ? 'bg-[#FF8C42]' : 'bg-[#5F6650]'
+                  }`}
+                  aria-label="Toggle dark mode"
+                >
+                  <div
+                    className={`w-4 h-4 rounded-full bg-white shadow-md transform transition-transform duration-200 ${
+                      isDark ? 'translate-x-5' : 'translate-x-0'
+                    }`}
+                  />
+                </button>
+              </div>
+
+              {/* Theme Presets */}
+              <div className="space-y-1.5 pt-1">
+                <button
+                  type="button"
+                  onClick={() => { setTheme('earthy'); setFloatingAppearanceOpen(false); }}
+                  className={`w-full flex items-center justify-between p-2.5 rounded-xl text-left text-xs transition-all cursor-pointer ${
+                    theme === 'earthy'
+                      ? 'bg-[#A96A75]/25 border border-[#A96A75] text-white font-bold'
+                      : 'bg-white/[0.04] border border-white/5 text-white/80 hover:bg-white/[0.08]'
+                  }`}
+                >
+                  <div className="flex items-center gap-2.5">
+                    <span className="w-4 h-4 rounded-full bg-[#F7F0EB] border border-white/40 shadow-inner" />
+                    <div>
+                      <div className="font-bold">Earthy Light Mode</div>
+                      <div className="text-[10px] text-white/50 font-normal">Warm natural beige (#F7F0EB)</div>
+                    </div>
+                  </div>
+                  {theme === 'earthy' && <Check className="w-4 h-4 text-[#A96A75]" />}
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => { setTheme('dark'); setFloatingAppearanceOpen(false); }}
+                  className={`w-full flex items-center justify-between p-2.5 rounded-xl text-left text-xs transition-all cursor-pointer ${
+                    theme === 'dark'
+                      ? 'bg-[#FF8C42]/25 border border-[#FF8C42] text-white font-bold'
+                      : 'bg-white/[0.04] border border-white/5 text-white/80 hover:bg-white/[0.08]'
+                  }`}
+                >
+                  <div className="flex items-center gap-2.5">
+                    <span className="w-4 h-4 rounded-full bg-[#121018] border border-white/40 shadow-inner" />
+                    <div>
+                      <div className="font-bold">Sunset Dark Mode</div>
+                      <div className="text-[10px] text-white/50 font-normal">Deep night &amp; sunset orange</div>
+                    </div>
+                  </div>
+                  {theme === 'dark' && <Check className="w-4 h-4 text-[#FF8C42]" />}
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => { setTheme('white'); setFloatingAppearanceOpen(false); }}
+                  className={`w-full flex items-center justify-between p-2.5 rounded-xl text-left text-xs transition-all cursor-pointer ${
+                    theme === 'white'
+                      ? 'bg-white/20 border border-white text-white font-bold'
+                      : 'bg-white/[0.04] border border-white/5 text-white/80 hover:bg-white/[0.08]'
+                  }`}
+                >
+                  <div className="flex items-center gap-2.5">
+                    <span className="w-4 h-4 rounded-full bg-white border border-black/30 shadow-inner" />
+                    <div>
+                      <div className="font-bold">Plain White Appearance</div>
+                      <div className="text-[10px] text-white/50 font-normal">Clean crisp pure white (#FFFFFF)</div>
+                    </div>
+                  </div>
+                  {theme === 'white' && <Check className="w-4 h-4 text-white" />}
+                </button>
+              </div>
+            </div>
+          </>
+        )}
+      </div>
+
       {/* LEFT SIDEBAR MENU (Opened by clicking Logo Picture) */}
       {mobileMenuOpen && (
         <div className="fixed inset-0 z-50 overflow-hidden">
@@ -318,105 +453,224 @@ export default function Navbar({
 
             {/* Menu in exact order: About, Skills, Projects, Experiences, Services, Testimonials, Contact */}
             {/* No separate "Home" item - logo picture IS the Home button */}
-            <nav className="flex-1 px-3 py-2 space-y-1 overflow-y-auto">
-              {filteredMenuItems.map((item) => {
-                const isActive = activePage === item.page;
-                return (
+            {appearanceViewOpen ? (
+              <div className="flex-1 flex flex-col p-4 animate-in fade-in duration-200">
+                {/* Header matching uploaded screenshot */}
+                <div className="flex items-center justify-between pb-3.5 border-b border-[#5F6650]/30 mb-3">
                   <button
-                    key={item.label}
-                    onClick={() => {
-                      setMobileMenuOpen(false);
-                      if (item.id === 'testimonials') {
-                        if (onOpenTestimonials) {
-                          onOpenTestimonials();
-                        }
-                      }
-                      if (item.id === 'projects' && onSelectProject) {
-                        onSelectProject('all');
-                      }
-                      setActivePage(item.page);
-                      window.scrollTo({ top: 0, behavior: 'smooth' });
-                    }}
-                    className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-[15px] font-semibold transition-all cursor-pointer text-left font-delius tracking-wide ${
-                      isActive
-                        ? 'bg-[#A96A75]/25 text-white border-l-4 border-[#A96A75] dark:border-[#FF8C42] font-bold'
-                        : 'text-[#F7F0EB]/90 hover:bg-white/10 dark:hover:bg-white/5 hover:text-white'
-                    }`}
-                    style={{ fontFamily: "'Delius', cursive" }}
+                    type="button"
+                    onClick={() => setAppearanceViewOpen(false)}
+                    className="flex items-center gap-2 text-white hover:text-white/80 transition-colors cursor-pointer"
                   >
-                    {item.icon}
-                    <span>{item.label}</span>
+                    <div className="p-1 rounded-md bg-sky-500/10 border border-sky-500/40 text-sky-400">
+                      <ChevronLeft className="w-4 h-4" />
+                    </div>
+                    <span className="font-bold text-sm tracking-tight font-lato" style={{ fontFamily: "'Lato', sans-serif" }}>
+                      Switch appearance
+                    </span>
                   </button>
-                );
-              })}
-
-              {/* Below menu: Projects list with small colored dot - UMAN, Portfolio Website, Inventory System */}
-              {filteredProjects.length > 0 && (
-                <div className="pt-4 mt-3 border-t border-[#5F6650]/40">
-                  <div
-                    className="px-3.5 pb-2 text-[11px] font-bold uppercase tracking-widest text-[#D5BFAE]/70 dark:text-[#D4AFB9]/70 font-space-mono"
-                    style={{ fontFamily: "'Space Mono', monospace" }}
-                  >
-                    Projects
+                  <div className="text-white/70">
+                    {theme === 'dark' ? <Moon className="w-4 h-4 text-[#FF8C42]" /> : <Sun className="w-4 h-4 text-amber-400" />}
                   </div>
-                  <div className="space-y-1">
-                    {filteredProjects.map((proj) => (
+                </div>
+
+                {/* Dark mode toggle row */}
+                <div className="flex items-center justify-between py-3 px-2 border-b border-[#5F6650]/20 mb-4">
+                  <span className="text-xs font-semibold text-white/90">Dark mode</span>
+                  <button
+                    type="button"
+                    onClick={toggleTheme}
+                    className={`w-11 h-6 rounded-full p-1 transition-colors flex items-center cursor-pointer ${
+                      isDark ? 'bg-[#FF8C42]' : 'bg-[#5F6650]'
+                    }`}
+                    aria-label="Toggle dark mode"
+                  >
+                    <div
+                      className={`w-4 h-4 rounded-full bg-white shadow-md transform transition-transform duration-200 ${
+                        isDark ? 'translate-x-5' : 'translate-x-0'
+                      }`}
+                    />
+                  </button>
+                </div>
+
+                {/* Theme presets title */}
+                <div className="px-2 text-[10px] font-bold uppercase tracking-wider text-[#D5BFAE]/60 mb-2 font-space-mono">
+                  Theme Presets
+                </div>
+
+                {/* 3 Appearance Choices */}
+                <div className="space-y-2">
+                  <button
+                    type="button"
+                    onClick={() => setTheme('earthy')}
+                    className={`w-full flex items-center justify-between p-3 rounded-xl border text-left transition-all cursor-pointer ${
+                      theme === 'earthy'
+                        ? 'bg-[#A96A75]/25 border-[#A96A75] text-white font-bold shadow-sm'
+                        : 'bg-white/[0.04] border-white/10 text-white/80 hover:bg-white/[0.08]'
+                    }`}
+                  >
+                    <div className="flex items-center gap-3">
+                      <span className="w-4 h-4 rounded-full bg-[#F7F0EB] border border-white/40 shadow-inner shrink-0" />
+                      <div>
+                        <div className="text-xs font-bold text-white">Earthy Light Mode</div>
+                        <div className="text-[10px] text-[#D5BFAE]/70">Warm natural beige (#F7F0EB)</div>
+                      </div>
+                    </div>
+                    {theme === 'earthy' && <Check className="w-4 h-4 text-[#A96A75]" />}
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => setTheme('dark')}
+                    className={`w-full flex items-center justify-between p-3 rounded-xl border text-left transition-all cursor-pointer ${
+                      theme === 'dark'
+                        ? 'bg-[#FF8C42]/20 border-[#FF8C42] text-white font-bold shadow-sm'
+                        : 'bg-white/[0.04] border-white/10 text-white/80 hover:bg-white/[0.08]'
+                    }`}
+                  >
+                    <div className="flex items-center gap-3">
+                      <span className="w-4 h-4 rounded-full bg-[#121018] border border-white/40 shadow-inner shrink-0" />
+                      <div>
+                        <div className="text-xs font-bold text-white">Sunset Dark Mode</div>
+                        <div className="text-[10px] text-[#D4AFB9]/70">Deep twilight &amp; sunset glow</div>
+                      </div>
+                    </div>
+                    {theme === 'dark' && <Check className="w-4 h-4 text-[#FF8C42]" />}
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => setTheme('white')}
+                    className={`w-full flex items-center justify-between p-3 rounded-xl border text-left transition-all cursor-pointer ${
+                      theme === 'white'
+                        ? 'bg-white/20 border-white text-white font-bold shadow-sm'
+                        : 'bg-white/[0.04] border-white/10 text-white/80 hover:bg-white/[0.08]'
+                    }`}
+                  >
+                    <div className="flex items-center gap-3">
+                      <span className="w-4 h-4 rounded-full bg-white border border-black/30 shadow-inner shrink-0" />
+                      <div>
+                        <div className="text-xs font-bold text-white">Plain White Appearance</div>
+                        <div className="text-[10px] text-white/70">Clean, crisp pure white (#FFFFFF)</div>
+                      </div>
+                    </div>
+                    {theme === 'white' && <Check className="w-4 h-4 text-white" />}
+                  </button>
+                </div>
+
+                {/* Back to navigation button */}
+                <div className="mt-auto pt-4 border-t border-[#5F6650]/30">
+                  <button
+                    type="button"
+                    onClick={() => setAppearanceViewOpen(false)}
+                    className="w-full py-2.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-xs font-bold text-white transition-colors cursor-pointer flex items-center justify-center gap-2"
+                  >
+                    <ChevronLeft className="w-4 h-4" />
+                    <span>Back to Navigation</span>
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <>
+                <nav className="flex-1 px-3 py-2 space-y-1 overflow-y-auto">
+                  {filteredMenuItems.map((item) => {
+                    const isActive = activePage === item.page;
+                    return (
                       <button
-                        key={proj.name}
+                        key={item.label}
                         onClick={() => {
                           setMobileMenuOpen(false);
-                          if (onSelectProject) {
-                            onSelectProject(proj.id);
-                          } else {
-                            setActivePage('projects');
+                          if (item.id === 'testimonials') {
+                            if (onOpenTestimonials) {
+                              onOpenTestimonials();
+                            }
                           }
+                          if (item.id === 'projects' && onSelectProject) {
+                            onSelectProject('all');
+                          }
+                          setActivePage(item.page);
                           window.scrollTo({ top: 0, behavior: 'smooth' });
                         }}
-                        className="w-full flex items-center gap-2.5 px-3.5 py-2 rounded-lg text-sm font-medium text-[#F7F0EB]/85 hover:text-white hover:bg-white/10 dark:hover:bg-white/5 transition-colors cursor-pointer text-left font-delius"
+                        className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-[15px] font-semibold transition-all cursor-pointer text-left font-delius tracking-wide ${
+                          isActive
+                            ? 'bg-[#A96A75]/25 text-white border-l-4 border-[#A96A75] dark:border-[#FF8C42] font-bold'
+                            : 'text-[#F7F0EB]/90 hover:bg-white/10 dark:hover:bg-white/5 hover:text-white'
+                        }`}
                         style={{ fontFamily: "'Delius', cursive" }}
                       >
-                        <span className={`w-2 h-2 rounded-full shrink-0 ${proj.dotColor}`}></span>
-                        <span className="truncate">{proj.name}</span>
+                        {item.icon}
+                        <span>{item.label}</span>
                       </button>
-                    ))}
-                  </div>
-                </div>
-              )}
-            </nav>
+                    );
+                  })}
 
-            {/* Sidebar Lower Section: Mode Setting (Replaced Let's Talk) */}
-            <div className="p-4 border-t border-[#5F6650]/40">
-              <button
-                type="button"
-                onClick={toggleTheme}
-                className="w-full flex items-center justify-between px-3.5 py-3 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] dark:bg-black/30 dark:hover:bg-black/45 border border-white/10 text-white transition-all cursor-pointer group select-none shadow-sm"
-                title={isDark ? "Switch to Earthy Light Mode" : "Switch to Sunset Dark Mode"}
-                aria-label="Toggle Theme Mode Setting"
-              >
-                <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 rounded-lg bg-[#5F6650]/30 dark:bg-[#3D3550] flex items-center justify-center text-[#D5BFAE] dark:text-[#FF8C42] transition-colors">
-                    {isDark ? (
-                      <Sun className="w-4 h-4 text-[#FF8C42] transition-transform group-hover:rotate-45" />
-                    ) : (
-                      <Moon className="w-4 h-4 text-[#D5BFAE] transition-transform group-hover:rotate-12" />
-                    )}
-                  </div>
-                  <div className="text-left">
-                    <div className="text-xs font-bold text-white font-lato tracking-wide" style={{ fontFamily: "'Lato', sans-serif" }}>
-                      {isDark ? 'Sunset Dark Mode' : 'Earthy Light Mode'}
+                  {/* Below menu: Projects list with small colored dot - UMAN, Portfolio Website, Inventory System */}
+                  {filteredProjects.length > 0 && (
+                    <div className="pt-4 mt-3 border-t border-[#5F6650]/40">
+                      <div
+                        className="px-3.5 pb-2 text-[11px] font-bold uppercase tracking-widest text-[#D5BFAE]/70 dark:text-[#D4AFB9]/70 font-space-mono"
+                        style={{ fontFamily: "'Space Mono', monospace" }}
+                      >
+                        Projects
+                      </div>
+                      <div className="space-y-1">
+                        {filteredProjects.map((proj) => (
+                          <button
+                            key={proj.name}
+                            onClick={() => {
+                              setMobileMenuOpen(false);
+                              if (onSelectProject) {
+                                onSelectProject(proj.id);
+                              } else {
+                                setActivePage('projects');
+                              }
+                              window.scrollTo({ top: 0, behavior: 'smooth' });
+                            }}
+                            className="w-full flex items-center gap-2.5 px-3.5 py-2 rounded-lg text-sm font-medium text-[#F7F0EB]/85 hover:text-white hover:bg-white/10 dark:hover:bg-white/5 transition-colors cursor-pointer text-left font-delius"
+                            style={{ fontFamily: "'Delius', cursive" }}
+                          >
+                            <span className={`w-2 h-2 rounded-full shrink-0 ${proj.dotColor}`}></span>
+                            <span className="truncate">{proj.name}</span>
+                          </button>
+                        ))}
+                      </div>
                     </div>
-                    <div className="text-[10px] text-[#D5BFAE]/70 dark:text-[#D4AFB9]/70 font-space-mono" style={{ fontFamily: "'Space Mono', monospace" }}>
-                      Tap to switch
-                    </div>
-                  </div>
-                </div>
+                  )}
+                </nav>
 
-                {/* Switch indicator */}
-                <div className={`w-11 h-6 rounded-full p-1 transition-colors flex items-center ${isDark ? 'bg-[#FF8C42]' : 'bg-[#5F6650]'}`}>
-                  <div className={`w-4 h-4 rounded-full bg-white shadow-md transform transition-transform duration-200 ${isDark ? 'translate-x-5' : 'translate-x-0'}`} />
+                {/* Sidebar Lower Section: Switch appearance button */}
+                <div className="p-4 border-t border-[#5F6650]/40">
+                  <button
+                    type="button"
+                    onClick={() => setAppearanceViewOpen(true)}
+                    className="w-full flex items-center justify-between px-3.5 py-3 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] dark:bg-black/30 dark:hover:bg-black/45 border border-white/10 text-white transition-all cursor-pointer group select-none shadow-sm"
+                    title="Switch appearance (Earthy Light, Sunset Dark, Plain White)"
+                    aria-label="Switch appearance"
+                  >
+                    <div className="flex items-center gap-3">
+                      <div className="w-8 h-8 rounded-lg bg-[#5F6650]/30 dark:bg-[#3D3550] flex items-center justify-center text-[#D5BFAE] dark:text-[#FF8C42] transition-colors">
+                        {theme === 'dark' ? (
+                          <Moon className="w-4 h-4 text-[#FF8C42]" />
+                        ) : theme === 'white' ? (
+                          <Sun className="w-4 h-4 text-amber-400" />
+                        ) : (
+                          <Sparkles className="w-4 h-4 text-[#D5BFAE]" />
+                        )}
+                      </div>
+                      <div className="text-left">
+                        <div className="text-xs font-bold text-white font-lato tracking-wide" style={{ fontFamily: "'Lato', sans-serif" }}>
+                          Switch appearance
+                        </div>
+                        <div className="text-[10px] text-[#D5BFAE]/70 dark:text-[#D4AFB9]/70 font-space-mono" style={{ fontFamily: "'Space Mono', monospace" }}>
+                          {theme === 'dark' ? 'Sunset Dark Mode' : theme === 'white' ? 'Plain White' : 'Earthy Light Mode'}
+                        </div>
+                      </div>
+                    </div>
+                    <ChevronRight className="w-4 h-4 text-white/50 group-hover:text-white group-hover:translate-x-0.5 transition-transform" />
+                  </button>
                 </div>
-              </button>
-            </div>
+              </>
+            )}
           </aside>
         </div>
       )}

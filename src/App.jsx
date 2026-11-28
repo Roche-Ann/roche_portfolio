@@ -108,15 +108,19 @@ export default function App() {
   const [isAdminOpen, setIsAdminOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  const [isDark, setIsDark] = useState(() => {
+  const [theme, setTheme] = useState(() => {
     try {
       const saved = localStorage.getItem('portfolio-theme');
-      if (saved) return saved === 'dark';
-      return document.documentElement.classList.contains('dark');
+      if (saved === 'white') return 'white';
+      if (saved === 'light' || saved === 'earthy') return 'earthy';
+      if (saved === 'dark') return 'dark';
+      return document.documentElement.classList.contains('dark') ? 'dark' : 'earthy';
     } catch {
-      return true;
+      return 'dark';
     }
   });
+
+  const isDark = theme === 'dark';
 
   // 1. Initialize Code Protection (disable right-click, inspect, copy)
   useEffect(() => {
@@ -181,23 +185,29 @@ export default function App() {
     return () => window.removeEventListener('popstate', handlePopState);
   }, []);
 
-  // 3. Theme synchronization
+  // 3. Theme synchronization (Earthy Light, Sunset Dark, Plain White)
   useEffect(() => {
     try {
-      if (isDark) {
-        document.documentElement.classList.add('dark');
+      const root = document.documentElement;
+      root.classList.remove('dark', 'theme-earthy', 'theme-sunset', 'theme-white');
+
+      if (theme === 'dark') {
+        root.classList.add('dark', 'theme-sunset');
         localStorage.setItem('portfolio-theme', 'dark');
+      } else if (theme === 'white') {
+        root.classList.add('theme-white');
+        localStorage.setItem('portfolio-theme', 'white');
       } else {
-        document.documentElement.classList.remove('dark');
-        localStorage.setItem('portfolio-theme', 'light');
+        root.classList.add('theme-earthy');
+        localStorage.setItem('portfolio-theme', 'earthy');
       }
     } catch (e) {
       console.error('Theme sync error:', e);
     }
-  }, [isDark]);
+  }, [theme]);
 
   const toggleTheme = () => {
-    setIsDark(!isDark);
+    setTheme((prev) => (prev === 'dark' ? 'earthy' : 'dark'));
   };
 
   // Scroll to top and push clean URL to history
@@ -226,6 +236,8 @@ export default function App() {
           setActivePage={handlePageChange}
           isDark={isDark}
           toggleTheme={toggleTheme}
+          theme={theme}
+          setTheme={setTheme}
           mobileMenuOpen={mobileMenuOpen}
           setMobileMenuOpen={setMobileMenuOpen}
           onOpenTestimonials={() => setIsTestimonialsOpen(true)}

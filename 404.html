@@ -125,13 +125,17 @@
     (function () {
       try {
         var saved = localStorage.getItem("portfolio-theme");
-        if (saved === "light") {
-          document.documentElement.classList.remove("dark");
+        var html = document.documentElement;
+        html.classList.remove("dark", "theme-earthy", "theme-sunset", "theme-white");
+        if (saved === "white") {
+          html.classList.add("theme-white");
+        } else if (saved === "light" || saved === "earthy") {
+          html.classList.add("theme-earthy");
         } else {
-          document.documentElement.classList.add("dark");
+          html.classList.add("dark", "theme-sunset");
         }
       } catch (e) {
-        document.documentElement.classList.add("dark");
+        document.documentElement.classList.add("dark", "theme-sunset");
       }
     })();
   </script>
