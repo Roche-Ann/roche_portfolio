@@ -132,15 +132,13 @@ export default function Navbar({
   ];
 
   // Below menu: Projects list with small colored dots
-  // UMAN, Portfolio Website, Inventory System, Hotel Management, etc.
+  // UMAN, Portfolio Website, Inventory System, Hotel Management, More system
   const sidebarProjects = [
     { id: 'uman', name: 'UMAN', dotColor: 'bg-[#10B981]' },
     { id: 'portfolio', name: 'Portfolio Website', dotColor: 'bg-[#F5A06A]' },
     { id: 'inventory', name: 'Inventory System', dotColor: 'bg-[#3E8E8E]' },
     { id: 'hotel-mgmt', name: 'Hotel Management System', dotColor: 'bg-[#8B5CF6]' },
-    { id: 'student-crud', name: 'Student Information System', dotColor: 'bg-[#EC4899]' },
-    { id: 'helpdesk', name: 'IT Helpdesk & Asset Tracker', dotColor: 'bg-[#3B82F6]' },
-    { id: 'taskmaster', name: 'TaskMaster & Planner', dotColor: 'bg-[#F59E0B]' },
+    { id: 'more-systems', name: 'More system', dotColor: 'bg-[#EC4899]' },
   ];
 
   // Logo button click handler:
@@ -248,16 +246,16 @@ export default function Navbar({
             role="dialog"
             aria-label="Left Sidebar Menu"
           >
-            {/* 1. SEARCH BAR AT THE VERY TOP OF THE SIDEBAR (ABOVE THE PICTURE) */}
+            {/* 1. SEARCH BAR AT THE VERY TOP OF THE SIDEBAR (ABOVE THE PICTURE) - Frosted Glass */}
             <div className="p-3.5 pb-1">
               <div className="relative flex items-center">
-                <Search className="w-3.5 h-3.5 absolute left-3 pointer-events-none text-[#5A6B6B]" />
+                <Search className="w-3.5 h-3.5 absolute left-3 pointer-events-none text-[#5A6B6B] dark:text-white/60" />
                 <input
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search..."
-                  className="w-full pl-8 pr-7 py-2.5 text-xs rounded-xl bg-white dark:bg-white/10 border border-white/80 dark:border-white/20 text-[#2E3A3A] dark:text-white placeholder-[#5A6B6B] dark:placeholder-white/40 transition-all font-lato focus:outline-none focus:border-[#4F7A7A] focus:ring-1 focus:ring-[#4F7A7A] search-input shadow-sm"
+                  className="w-full pl-8 pr-7 py-2.5 text-xs rounded-xl bg-white/25 dark:bg-white/10 border border-white/50 dark:border-white/20 text-[#2E3A3A] dark:text-white placeholder-[#5A6B6B] dark:placeholder-white/40 transition-all font-lato focus:outline-none focus:border-[#4F7A7A] focus:ring-1 focus:ring-[#4F7A7A] search-input shadow-sm backdrop-blur-md"
                   style={{ fontFamily: "'Lato', sans-serif" }}
                 />
                 {searchQuery && (
@@ -499,7 +497,11 @@ export default function Navbar({
                               setMobileMenuOpen(false);
                               setSearchQuery('');
                               if (onSelectProject) {
-                                onSelectProject(proj.id);
+                                if (proj.id === 'more-systems') {
+                                  onSelectProject('all');
+                                } else {
+                                  onSelectProject(proj.id);
+                                }
                               } else {
                                 setActivePage('projects');
                               }
