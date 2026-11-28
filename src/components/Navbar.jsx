@@ -223,42 +223,42 @@ export default function Navbar({
       {/* LEFT SIDEBAR MENU (Opened by clicking Logo Picture) */}
       {mobileMenuOpen && (
         <div className="fixed inset-0 z-50 overflow-hidden">
-          {/* Backdrop Overlay with blur matching Image 1 */}
+          {/* Backdrop Overlay matching Image 2 */}
           <div
             onClick={() => setMobileMenuOpen(false)}
-            className="fixed inset-0 bg-black/40 backdrop-blur-md transition-opacity cursor-pointer"
+            className="fixed inset-0 bg-black/40 backdrop-blur-sm transition-opacity cursor-pointer"
             aria-hidden="true"
           />
 
-          {/* Left Sidebar Panel with authentic frosted glassmorphism matching Image 1 */}
+          {/* Left Sidebar Panel with authentic frosted glassmorphism matching Image 2 */}
           <aside
-            className="slide-in-left fixed top-0 left-0 bottom-0 z-50 w-72 sm:w-80 backdrop-blur-2xl text-[#2E3A3A] dark:text-white shadow-2xl flex flex-col border-r border-white/40 dark:border-white/10 overflow-y-auto transition-all font-navbar sidebar-panel"
+            className="slide-in-left fixed top-0 left-0 bottom-0 z-50 w-72 sm:w-80 backdrop-blur-md text-[#2E3A3A] dark:text-white shadow-2xl flex flex-col border-r border-white/60 dark:border-white/10 overflow-y-auto transition-all font-navbar sidebar-panel"
             style={{
               fontFamily: "'Delius', 'Lato', 'Science Gothic', 'Space Mono', sans-serif",
               backgroundColor: isDark
                 ? 'rgba(18, 16, 24, 0.45)'
                 : theme === 'earthy'
-                ? 'rgba(253, 249, 243, 0.16)'
-                : 'rgba(255, 255, 255, 0.10)',
-              backdropFilter: 'blur(20px) saturate(180%)',
-              WebkitBackdropFilter: 'blur(20px) saturate(180%)',
-              borderRight: '1px solid rgba(255, 255, 255, 0.35)',
-              boxShadow: '0 8px 32px 0 rgba(0, 0, 0, 0.25)',
+                ? 'rgba(253, 249, 243, 0.12)'
+                : 'rgba(255, 255, 255, 0.08)',
+              backdropFilter: 'blur(16px) saturate(180%)',
+              WebkitBackdropFilter: 'blur(16px) saturate(180%)',
+              borderRight: '1px solid rgba(255, 255, 255, 0.55)',
+              boxShadow: '10px 0 40px rgba(0, 0, 0, 0.25)',
             }}
             role="dialog"
             aria-label="Left Sidebar Menu"
           >
-            {/* 1. SEARCH BAR AT THE VERY TOP OF THE SIDEBAR (ABOVE THE PICTURE) - Line removed */}
+            {/* 1. SEARCH BAR AT THE VERY TOP OF THE SIDEBAR (ABOVE THE PICTURE) */}
             <div className="p-3.5 pb-1">
               <div className="relative flex items-center">
-                <Search className="w-3.5 h-3.5 absolute left-3 pointer-events-none text-[#5A6B6B]/70 dark:text-white/40" />
+                <Search className="w-3.5 h-3.5 absolute left-3 pointer-events-none text-[#5A6B6B]" />
                 <input
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search..."
-                  className="w-full pl-8 pr-7 py-2 text-xs rounded-xl bg-white/30 dark:bg-white/10 border border-white/50 dark:border-white/20 text-[#2E3A3A] dark:text-white placeholder-[#5A6B6B]/70 dark:placeholder-white/40 transition-all font-lato focus:outline-none focus:border-[#4F7A7A] focus:bg-white/50 dark:focus:bg-white/20 search-input shadow-xs"
-                  style={{ fontFamily: "'Lato', sans-serif", backdropFilter: 'blur(8px)', WebkitBackdropFilter: 'blur(8px)' }}
+                  className="w-full pl-8 pr-7 py-2.5 text-xs rounded-xl bg-white dark:bg-white/10 border border-white/80 dark:border-white/20 text-[#2E3A3A] dark:text-white placeholder-[#5A6B6B] dark:placeholder-white/40 transition-all font-lato focus:outline-none focus:border-[#4F7A7A] focus:ring-1 focus:ring-[#4F7A7A] search-input shadow-sm"
+                  style={{ fontFamily: "'Lato', sans-serif" }}
                 />
                 {searchQuery && (
                   <button
@@ -279,7 +279,7 @@ export default function Navbar({
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(false)}
-                className="absolute top-2.5 right-3 p-1.5 rounded-lg text-[#5A6B6B]/60 hover:text-[#2E3A3A] dark:text-white/50 dark:hover:text-white hover:bg-[#F7F7F7] dark:hover:bg-white/10 transition-colors cursor-pointer"
+                className="absolute top-1.5 right-3 p-1.5 rounded-lg text-[#5A6B6B]/70 hover:text-[#2E3A3A] dark:text-white/50 dark:hover:text-white hover:bg-white/20 dark:hover:bg-white/10 transition-colors cursor-pointer"
                 title="Close sidebar"
                 aria-label="Close sidebar"
               >
@@ -474,22 +474,22 @@ export default function Navbar({
                         }}
                         className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-[15px] font-semibold transition-all cursor-pointer text-left font-delius tracking-wide ${
                           isActive
-                            ? 'bg-[#3E8E8E] text-white border-l-4 border-[#F5A06A] font-bold shadow-sm'
+                            ? 'nav-item-active bg-[#3E8E8E] text-white border-l-4 border-[#F5A06A] font-bold shadow-sm'
                             : 'text-[#2E3A3A] dark:text-white/90 hover:bg-white/20 dark:hover:bg-white/10 hover:text-[#4F7A7A] dark:hover:text-[#FF8C42]'
                         }`}
                         style={{ fontFamily: "'Delius', cursive" }}
                       >
-                        <span className={isActive ? 'text-white' : ''}>
+                        <span className={isActive ? 'text-white [&>svg]:text-white' : ''}>
                           {item.icon}
                         </span>
-                        <span>{item.label}</span>
+                        <span className={isActive ? 'text-white font-bold' : ''}>{item.label}</span>
                       </button>
                     );
                   })}
 
                   {/* Below menu: Projects list with small colored dots */}
                   {filteredProjects.length > 0 && (
-                    <div className="pt-4 mt-3 border-t border-white/30 dark:border-white/10">
+                    <div className="pt-3.5 mt-2.5 border-t border-white/55 dark:border-white/10">
                       <div
                         className="px-3.5 pb-2 text-[11px] font-bold uppercase tracking-widest text-[#4F7A7A] dark:text-[#D4AFB9] font-space-mono"
                         style={{ fontFamily: "'Space Mono', monospace" }}
@@ -531,13 +531,12 @@ export default function Navbar({
                   )}
                 </nav>
 
-                {/* 4. SWITCH APPEARANCE BUTTON IN NAVBAR ONLY (Bottom of Sidebar) */}
-                <div className="p-3.5 border-t border-white/30 dark:border-white/10">
+                {/* 4. SWITCH APPEARANCE BUTTON IN NAVBAR ONLY (Bottom of Sidebar) matching Image 2 */}
+                <div className="p-3.5 border-t border-white/55 dark:border-white/10">
                   <button
                     type="button"
                     onClick={() => setAppearanceViewOpen(true)}
-                    className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-white/25 dark:bg-white/10 hover:bg-white/40 dark:hover:bg-white/15 border border-white/40 dark:border-white/15 text-[#2E3A3A] dark:text-white transition-all cursor-pointer group select-none shadow-sm"
-                    style={{ backdropFilter: 'blur(10px)', WebkitBackdropFilter: 'blur(10px)' }}
+                    className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#1E1A29] hover:bg-white/95 dark:hover:bg-white/15 border border-white/80 dark:border-white/15 text-[#2E3A3A] dark:text-white transition-all cursor-pointer group select-none shadow-sm switch-appearance-btn"
                     title="Switch appearance"
                     aria-label="Switch appearance"
                   >

@@ -165,30 +165,30 @@ html.theme-white [class*="border-[#3D3550]"] {
   border-color: #E2E8E8 !important;
 }
 
-/* 7. Glassmorphism Sidebar */
+/* 7. Glassmorphism Sidebar matching exact Image 2 */
 aside.sidebar-panel {
-  backdrop-filter: blur(20px) saturate(180%) !important;
-  -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+  backdrop-filter: blur(16px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(180%) !important;
 }
 
 html.theme-white aside.sidebar-panel {
-  background-color: rgba(255, 255, 255, 0.10) !important;
+  background-color: rgba(255, 255, 255, 0.08) !important;
   color: #2E3A3A !important;
-  border-right: 1px solid rgba(255, 255, 255, 0.35) !important;
-  box-shadow: 10px 0 40px rgba(0, 0, 0, 0.25), inset -1px 0 0 rgba(255, 255, 255, 0.4) !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.55) !important;
+  box-shadow: 10px 0 40px rgba(0, 0, 0, 0.25) !important;
 }
 
 html.theme-earthy aside.sidebar-panel {
-  background-color: rgba(253, 249, 243, 0.16) !important;
+  background-color: rgba(253, 249, 243, 0.12) !important;
   color: #2E3433 !important;
-  border-right: 1px solid rgba(213, 191, 174, 0.35) !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.5) !important;
   box-shadow: 10px 0 40px rgba(0, 0, 0, 0.25) !important;
 }
 
 html.dark aside.sidebar-panel {
   background-color: rgba(18, 16, 24, 0.45) !important;
   color: #FFFFFF !important;
-  border-right: 1px solid rgba(255, 255, 255, 0.15) !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.2) !important;
   box-shadow: 10px 0 40px rgba(0, 0, 0, 0.5) !important;
 }
 
@@ -196,11 +196,11 @@ html.theme-white aside.sidebar-panel .border-b,
 html.theme-white aside.sidebar-panel .border-t,
 html.theme-white aside.sidebar-panel [class*="border-[#5F6650]"],
 html.theme-white aside.sidebar-panel .border-white\/10 {
-  border-color: rgba(255, 255, 255, 0.25) !important;
+  border-color: rgba(255, 255, 255, 0.55) !important;
 }
 
 html.theme-white aside.sidebar-panel button {
-  color: #2E3A3A !important;
+  color: #2E3A3A;
 }
 
 html.theme-white aside.sidebar-panel button:hover {
@@ -208,45 +208,48 @@ html.theme-white aside.sidebar-panel button:hover {
   color: #4F7A7A !important;
 }
 
-html.theme-white aside.sidebar-panel input {
-  background-color: rgba(255, 255, 255, 0.3) !important;
-  border: 1px solid rgba(255, 255, 255, 0.5) !important;
+html.theme-white aside.sidebar-panel input.search-input {
+  background-color: #FFFFFF !important;
+  border: 1px solid rgba(255, 255, 255, 0.9) !important;
   color: #2E3A3A !important;
-  backdrop-filter: blur(8px) !important;
-  -webkit-backdrop-filter: blur(8px) !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08) !important;
+}
+
+html.theme-white aside.sidebar-panel .switch-appearance-btn {
+  background-color: #FFFFFF !important;
+  border: 1px solid rgba(255, 255, 255, 0.9) !important;
+  color: #2E3A3A !important;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08) !important;
 }
 
 html.theme-white aside.sidebar-panel input::placeholder {
   color: #5A6B6B !important;
 }
 
-/* Sidebar Icons: Main Teal / Slate Green #4F7A7A */
-html.theme-white aside.sidebar-panel svg {
+/* Sidebar Inactive Icons: Main Teal / Slate Green #4F7A7A */
+html.theme-white aside.sidebar-panel button:not(.nav-item-active) svg {
   color: #4F7A7A !important;
 }
 
-html.theme-white aside.sidebar-panel .text-white,
-html.theme-white aside.sidebar-panel [class*="text-[#F7F0EB]"] {
-  color: #2E3A3A !important;
-}
-
-html.theme-white aside.sidebar-panel [class*="text-[#D5BFAE]"],
-html.theme-white aside.sidebar-panel .text-white\/70,
-html.theme-white aside.sidebar-panel .text-white\/50 {
-  color: #5A6B6B !important;
-}
-
 /* Active menu item: Deep Teal #3E8E8E with Peach Orange #F5A06A border */
-html.theme-white aside.sidebar-panel [class*="bg-[#A96A75]/25"] {
+html.theme-white aside.sidebar-panel .nav-item-active,
+html.theme-white aside.sidebar-panel button.nav-item-active,
+html.theme-white aside.sidebar-panel [class*="bg-[#3E8E8E]"] {
   background-color: #3E8E8E !important;
   color: #FFFFFF !important;
-  border-left-color: #F5A06A !important;
+  border-left: 4px solid #F5A06A !important;
 }
-html.theme-white aside.sidebar-panel [class*="bg-[#A96A75]/25"] span {
+html.theme-white aside.sidebar-panel .nav-item-active span,
+html.theme-white aside.sidebar-panel button.nav-item-active span,
+html.theme-white aside.sidebar-panel [class*="bg-[#3E8E8E]"] span {
   color: #FFFFFF !important;
 }
-html.theme-white aside.sidebar-panel [class*="bg-[#A96A75]/25"] svg {
+html.theme-white aside.sidebar-panel .nav-item-active svg,
+html.theme-white aside.sidebar-panel button.nav-item-active svg,
+html.theme-white aside.sidebar-panel [class*="bg-[#3E8E8E]"] svg {
   color: #FFFFFF !important;
+  stroke: #FFFFFF !important;
+  fill: #FFFFFF !important;
 }
 
 /* Floating Appearance Menu in Plain White */
@@ -292,11 +295,10 @@ html.theme-white footer {
 }
 
 html.theme-white aside.sidebar-panel .search-input {
-  background-color: rgba(255, 255, 255, 0.3) !important;
-  border: 1px solid rgba(255, 255, 255, 0.5) !important;
+  background-color: #FFFFFF !important;
+  border: 1px solid rgba(255, 255, 255, 0.8) !important;
   color: #2E3A3A !important;
-  backdrop-filter: blur(8px) !important;
-  -webkit-backdrop-filter: blur(8px) !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08) !important;
 }
 
 html.theme-white aside.sidebar-panel .search-input::placeholder {
@@ -305,7 +307,7 @@ html.theme-white aside.sidebar-panel .search-input::placeholder {
 
 html.theme-white aside.sidebar-panel .search-input:focus {
   border-color: #4F7A7A !important;
-  background-color: rgba(255, 255, 255, 0.9) !important;
+  background-color: #FFFFFF !important;
 }
 
 html.dark aside.sidebar-panel .search-input {
