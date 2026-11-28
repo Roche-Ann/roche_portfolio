@@ -77,7 +77,7 @@ body {
 }
 
 /* ========================================================
-   PLAIN WHITE THEME OVERRIDES (EXACT COLOR SPEC)
+   LIGHT PALETTE (EXACT USER SPEC)
    Background: White #FFFFFF
    Cards: Off-White #F7F7F7
    Main Teal / Slate Green #4F7A7A: Headings, Sidebar, Accents
@@ -87,6 +87,11 @@ body {
    ======================================================== */
 
 /* 1. Canvas & Backgrounds: Pure White #FFFFFF */
+body,
+.min-h-screen,
+.view-fade,
+main,
+section,
 html.theme-white body,
 html.theme-white .min-h-screen,
 html.theme-white .view-fade,
@@ -96,7 +101,9 @@ html.theme-white section {
   color: #5A6B6B !important;
 }
 
-/* Hide background blurry color blobs so hero & canvas are spotless #FFFFFF */
+/* Hide background blurry color blobs so hero & canvas are spotless #FFFFFF like Instagram */
+.ambient-blobs,
+.blur-3xl,
 html.theme-white .ambient-blobs,
 html.theme-white .blur-3xl {
   display: none !important;

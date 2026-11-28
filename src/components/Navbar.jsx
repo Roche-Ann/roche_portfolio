@@ -4,13 +4,7 @@ import {
   Briefcase,
   Search,
   X,
-  Sun,
-  Moon,
   Heart,
-  ChevronRight,
-  ChevronLeft,
-  Check,
-  Sparkles,
 } from 'lucide-react';
 import logoImg from '../assets/logo-navbar.png';
 
@@ -55,82 +49,75 @@ const IconCert = ({ className = "w-4 h-4" }) => (
 export default function Navbar({
   activePage,
   setActivePage,
-  isDark,
-  toggleTheme,
-  theme = 'dark',
-  setTheme,
   mobileMenuOpen,
   setMobileMenuOpen,
   onOpenTestimonials,
   onSelectProject,
 }) {
   const [searchQuery, setSearchQuery] = useState('');
-  const [appearanceViewOpen, setAppearanceViewOpen] = useState(false);
-  const [floatingAppearanceOpen, setFloatingAppearanceOpen] = useState(false);
 
   // Left sidebar menu items in EXACT requested order:
-  // About, Skills, Projects, Experiences, Services, Testimonials, Contact
-  // Sidebar menu items: Home, About, Skills, Projects, Experiences, Certifications, Hobbies, Services, Testimonials, Contact
+  // Home, About, Skills, Projects, Experiences, Certifications, Hobbies, Services, Testimonials, Contact
   const sidebarMenuItems = [
     {
       id: 'home',
       label: 'Home',
       page: 'home',
-      icon: <Home className="w-4 h-4 text-[#A96A75] dark:text-[#FF8C42]" />,
+      icon: <Home className="w-4 h-4 text-[#4F7A7A]" />,
     },
     {
       id: 'about',
       label: 'About',
       page: 'about',
-      icon: <IconAbout className="w-4 h-4 text-[#D5BFAE] dark:text-[#FF8C42]" />,
+      icon: <IconAbout className="w-4 h-4 text-[#4F7A7A]" />,
     },
     {
       id: 'skills',
       label: 'Skills',
       page: 'skills',
-      icon: <IconComputer className="w-4 h-4 text-[#6E8B7A] dark:text-[#4E6E5D]" />,
+      icon: <IconComputer className="w-4 h-4 text-[#4F7A7A]" />,
     },
     {
       id: 'projects',
       label: 'Projects',
       page: 'projects',
-      icon: <IconProjects className="w-4 h-4 text-[#A96A75] dark:text-[#FF8C42]" />,
+      icon: <IconProjects className="w-4 h-4 text-[#4F7A7A]" />,
     },
     {
       id: 'experiences',
       label: 'Experiences',
       page: 'experiences',
-      icon: <Briefcase className="w-4 h-4 text-[#D5BFAE] dark:text-[#D4AFB9]" />,
+      icon: <Briefcase className="w-4 h-4 text-[#4F7A7A]" />,
     },
     {
       id: 'certifications',
       label: 'Certifications',
       page: 'certifications',
-      icon: <IconCert className="w-4 h-4 text-[#FF8C42] dark:text-[#FF8C42]" />,
+      icon: <IconCert className="w-4 h-4 text-[#4F7A7A]" />,
     },
     {
       id: 'hobbies',
       label: 'Hobbies',
       page: 'hobbies',
-      icon: <Heart className="w-4 h-4 text-[#A96A75] dark:text-[#FF8C42]" />,
+      icon: <Heart className="w-4 h-4 text-[#4F7A7A]" />,
     },
     {
       id: 'services',
       label: 'Services',
       page: 'services',
-      icon: <IconComputer className="w-4 h-4 text-[#6E8B7A] dark:text-[#4E6E5D]" />,
+      icon: <IconComputer className="w-4 h-4 text-[#4F7A7A]" />,
     },
     {
       id: 'testimonials',
       label: 'Testimonials',
       page: 'testimonials',
-      icon: <IconTestimonials className="w-4 h-4 text-[#A96A75] dark:text-[#FF8C42]" />,
+      icon: <IconTestimonials className="w-4 h-4 text-[#4F7A7A]" />,
     },
     {
       id: 'contact',
       label: 'Contact',
       page: 'contact',
-      icon: <IconContacts className="w-4 h-4 text-[#D5BFAE] dark:text-[#FF8C42]" />,
+      icon: <IconContacts className="w-4 h-4 text-[#4F7A7A]" />,
     },
   ];
 
@@ -138,8 +125,8 @@ export default function Navbar({
   // UMAN, Portfolio Website, Inventory System
   const sidebarProjects = [
     { id: 'uman', name: 'UMAN', dotColor: 'bg-[#10B981]' },
-    { id: 'portfolio', name: 'Portfolio Website', dotColor: 'bg-[#FF8C42]' },
-    { id: 'inventory', name: 'Inventory System', dotColor: 'bg-[#3B82F6]' },
+    { id: 'portfolio', name: 'Portfolio Website', dotColor: 'bg-[#F5A06A]' },
+    { id: 'inventory', name: 'Inventory System', dotColor: 'bg-[#3E8E8E]' },
   ];
 
   // Logo button click handler:
@@ -182,20 +169,7 @@ export default function Navbar({
         }
       `}</style>
 
-      {/*
-          ENTIRE TOP NAVBAR BAR REMOVED:
-          No top strip, no dark bar across the top.
-          Only the 3D logo picture in the top-left corner, and floating theme toggle in top-right corner.
-      */}
-
-      {/* FLOATING LOGO PICTURE (Top-Left Corner) */}
-      {/*
-          - Transparent background, no white box, no platform
-          - Thin beige circle at the bottom only, upper body emerges like 3D
-          - NO artificial circle frame / border around it
-          - When clicked: opens left sidebar menu
-          - When clicked again: closes menu / goes to Home
-      */}
+      {/* FLOATING LOGO PICTURE (Top-Left Corner) - acts as Home button & sidebar opener */}
       <div className="fixed top-3 left-3 sm:top-5 sm:left-5 z-40">
         <button
           type="button"
@@ -231,164 +205,37 @@ export default function Navbar({
         </button>
       </div>
 
-      {/* FLOATING TOP-RIGHT APPEARANCE SWITCHER */}
-      <div className="fixed top-3 right-3 sm:top-5 sm:right-5 z-40">
-        <button
-          type="button"
-          onClick={() => setFloatingAppearanceOpen((prev) => !prev)}
-          className="h-9 sm:h-10 px-3.5 rounded-full bg-white/90 dark:bg-[#1E1A29]/90 backdrop-blur-md border border-[#D5BFAE] dark:border-[#3D3550] shadow-md hover:shadow-lg flex items-center gap-2 cursor-pointer transition-all hover:scale-105 active:scale-95 text-[#2E3433] dark:text-white select-none"
-          title="Switch appearance"
-          aria-label="Switch appearance menu"
-        >
-          {theme === 'dark' ? (
-            <Moon className="w-4 h-4 text-[#FF8C42]" />
-          ) : theme === 'white' ? (
-            <Sun className="w-4 h-4 text-amber-500" />
-          ) : (
-            <Sparkles className="w-4 h-4 text-[#A96A75]" />
-          )}
-          <span className="text-xs font-bold font-lato hidden sm:inline" style={{ fontFamily: "'Lato', sans-serif" }}>
-            {theme === 'dark' ? 'Sunset Dark' : theme === 'white' ? 'Plain White' : 'Earthy Light'}
-          </span>
-        </button>
-
-        {/* FLOATING POPUP (Matching uploaded image) */}
-        {floatingAppearanceOpen && (
-          <>
-            <div
-              className="fixed inset-0 z-40 bg-black/20"
-              onClick={() => setFloatingAppearanceOpen(false)}
-            />
-            <div className="absolute right-0 mt-2 w-72 rounded-2xl bg-[#232B2B] dark:bg-[#1C1827] text-white shadow-2xl border border-white/10 p-3.5 z-50 animate-in fade-in zoom-in-95 duration-150 appearance-popup">
-              {/* Header */}
-              <div className="flex items-center justify-between pb-3 border-b border-white/10 mb-2.5">
-                <div className="flex items-center gap-2">
-                  <div className="p-1 rounded-md bg-sky-500/10 border border-sky-500/40 text-sky-400">
-                    <ChevronLeft className="w-3.5 h-3.5" />
-                  </div>
-                  <span className="font-bold text-sm tracking-tight text-white font-lato">
-                    Switch appearance
-                  </span>
-                </div>
-                <div className="text-white/70">
-                  {theme === 'dark' ? <Moon className="w-4 h-4 text-[#FF8C42]" /> : <Sun className="w-4 h-4 text-amber-400" />}
-                </div>
-              </div>
-
-              {/* Dark mode quick toggle */}
-              <div className="flex items-center justify-between py-2.5 px-2 border-b border-white/10 mb-2">
-                <span className="text-xs font-semibold text-white/90">Dark mode</span>
-                <button
-                  type="button"
-                  onClick={toggleTheme}
-                  className={`w-11 h-6 rounded-full p-1 transition-colors flex items-center cursor-pointer ${
-                    isDark ? 'bg-[#FF8C42]' : 'bg-[#5F6650]'
-                  }`}
-                  aria-label="Toggle dark mode"
-                >
-                  <div
-                    className={`w-4 h-4 rounded-full bg-white shadow-md transform transition-transform duration-200 ${
-                      isDark ? 'translate-x-5' : 'translate-x-0'
-                    }`}
-                  />
-                </button>
-              </div>
-
-              {/* Theme Presets */}
-              <div className="space-y-1.5 pt-1">
-                <button
-                  type="button"
-                  onClick={() => { setTheme('earthy'); setFloatingAppearanceOpen(false); }}
-                  className={`w-full flex items-center justify-between p-2.5 rounded-xl text-left text-xs transition-all cursor-pointer ${
-                    theme === 'earthy'
-                      ? 'bg-[#A96A75]/25 border border-[#A96A75] text-white font-bold'
-                      : 'bg-white/[0.04] border border-white/5 text-white/80 hover:bg-white/[0.08]'
-                  }`}
-                >
-                  <div className="flex items-center gap-2.5">
-                    <span className="w-4 h-4 rounded-full bg-[#F7F0EB] border border-white/40 shadow-inner" />
-                    <div>
-                      <div className="font-bold">Earthy Light Mode</div>
-                      <div className="text-[10px] text-white/50 font-normal">Warm natural beige (#F7F0EB)</div>
-                    </div>
-                  </div>
-                  {theme === 'earthy' && <Check className="w-4 h-4 text-[#A96A75]" />}
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => { setTheme('dark'); setFloatingAppearanceOpen(false); }}
-                  className={`w-full flex items-center justify-between p-2.5 rounded-xl text-left text-xs transition-all cursor-pointer ${
-                    theme === 'dark'
-                      ? 'bg-[#FF8C42]/25 border border-[#FF8C42] text-white font-bold'
-                      : 'bg-white/[0.04] border border-white/5 text-white/80 hover:bg-white/[0.08]'
-                  }`}
-                >
-                  <div className="flex items-center gap-2.5">
-                    <span className="w-4 h-4 rounded-full bg-[#121018] border border-white/40 shadow-inner" />
-                    <div>
-                      <div className="font-bold">Sunset Dark Mode</div>
-                      <div className="text-[10px] text-white/50 font-normal">Deep night &amp; sunset orange</div>
-                    </div>
-                  </div>
-                  {theme === 'dark' && <Check className="w-4 h-4 text-[#FF8C42]" />}
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => { setTheme('white'); setFloatingAppearanceOpen(false); }}
-                  className={`w-full flex items-center justify-between p-2.5 rounded-xl text-left text-xs transition-all cursor-pointer ${
-                    theme === 'white'
-                      ? 'bg-white/20 border border-white text-white font-bold'
-                      : 'bg-white/[0.04] border border-white/5 text-white/80 hover:bg-white/[0.08]'
-                  }`}
-                >
-                  <div className="flex items-center gap-2.5">
-                    <span className="w-4 h-4 rounded-full bg-white border border-black/30 shadow-inner" />
-                    <div>
-                      <div className="font-bold">Plain White Appearance</div>
-                      <div className="text-[10px] text-white/50 font-normal">Clean crisp pure white (#FFFFFF)</div>
-                    </div>
-                  </div>
-                  {theme === 'white' && <Check className="w-4 h-4 text-white" />}
-                </button>
-              </div>
-            </div>
-          </>
-        )}
-      </div>
-
       {/* LEFT SIDEBAR MENU (Opened by clicking Logo Picture) */}
       {mobileMenuOpen && (
         <div className="fixed inset-0 z-50 overflow-hidden">
           {/* Backdrop Overlay */}
           <div
             onClick={() => setMobileMenuOpen(false)}
-            className="fixed inset-0 bg-black/60 backdrop-blur-sm transition-opacity cursor-pointer"
+            className="fixed inset-0 bg-black/40 backdrop-blur-sm transition-opacity cursor-pointer"
             aria-hidden="true"
           />
 
-          {/* Left Sidebar Panel */}
+          {/* Left Sidebar Panel - Clean White with Main Teal / Deep Teal Accents */}
           <aside
-            className="slide-in-left fixed top-0 left-0 bottom-0 z-50 w-72 sm:w-80 bg-[#2E3433] dark:bg-[#1E1A29] text-white shadow-2xl flex flex-col border-r border-[#5F6650]/40 overflow-y-auto transition-colors font-navbar sidebar-panel"
+            className="slide-in-left fixed top-0 left-0 bottom-0 z-50 w-72 sm:w-80 bg-white text-[#2E3A3A] shadow-2xl flex flex-col border-r border-[#E2E8E8] overflow-y-auto transition-colors font-navbar sidebar-panel"
             style={{ fontFamily: "'Delius', 'Lato', 'Science Gothic', 'Space Mono', sans-serif" }}
             role="dialog"
             aria-label="Left Sidebar Menu"
           >
-            {/* Top of Sidebar: ONLY my picture with circle like 3D, no name, no FULL-STACK DEVELOPER, no Dashboard, NO outer circle */}
-            <div className="relative pt-6 pb-4 flex flex-col items-center justify-center border-b border-[#5F6650]/30">
+            {/* Top of Sidebar: ONLY picture with circle like 3D - IS the Home button */}
+            <div className="relative pt-6 pb-4 flex flex-col items-center justify-center border-b border-[#EAEFEF]">
               {/* Subtle Close Button in Upper Corner */}
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(false)}
-                className="absolute top-3.5 right-3.5 p-1.5 rounded-lg text-white/50 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+                className="absolute top-3.5 right-3.5 p-1.5 rounded-lg text-[#5A6B6B]/60 hover:text-[#2E3A3A] hover:bg-[#F7F7F7] transition-colors cursor-pointer"
                 title="Close sidebar"
                 aria-label="Close sidebar"
               >
                 <X className="w-5 h-5" />
               </button>
 
-              {/* Logo Picture with circle like 3D - IS the Home button (NO outer circle wrapper) */}
+              {/* Logo Picture with circle like 3D - IS the Home button */}
               <button
                 type="button"
                 onClick={() => {
@@ -407,7 +254,7 @@ export default function Navbar({
                   className="h-16 sm:h-20 w-auto object-contain select-none"
                   style={{
                     background: 'transparent',
-                    filter: 'drop-shadow(0 3px 10px rgba(0, 0, 0, 0.2))',
+                    filter: 'drop-shadow(0 3px 10px rgba(0, 0, 0, 0.12))',
                   }}
                   onError={(e) => {
                     const target = e.currentTarget;
@@ -430,20 +277,20 @@ export default function Navbar({
             {/* Subtle, barely noticeable Search Bar at top of sidebar */}
             <div className="px-4 pt-3 pb-2">
               <div className="relative flex items-center">
-                <Search className="w-3.5 h-3.5 absolute left-3 pointer-events-none opacity-40 text-current" />
+                <Search className="w-3.5 h-3.5 absolute left-3 pointer-events-none text-[#5A6B6B]/50" />
                 <input
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search..."
-                  className="w-full pl-8 pr-7 py-1.5 text-xs rounded-lg transition-all font-lato focus:outline-none search-input"
+                  className="w-full pl-8 pr-7 py-1.5 text-xs rounded-lg bg-[#F7F7F7] border border-[#E2E8E8] text-[#2E3A3A] placeholder-[#5A6B6B]/60 transition-all font-lato focus:outline-none focus:border-[#4F7A7A] search-input"
                   style={{ fontFamily: "'Lato', sans-serif" }}
                 />
                 {searchQuery && (
                   <button
                     type="button"
                     onClick={() => setSearchQuery('')}
-                    className="absolute right-2.5 opacity-50 hover:opacity-100 text-xs cursor-pointer p-0.5"
+                    className="absolute right-2.5 text-[#5A6B6B]/60 hover:text-[#2E3A3A] text-xs cursor-pointer p-0.5"
                     aria-label="Clear search"
                   >
                     ×
@@ -452,237 +299,85 @@ export default function Navbar({
               </div>
             </div>
 
-            {/* Menu in exact order: About, Skills, Projects, Experiences, Services, Testimonials, Contact */}
-            {/* No separate "Home" item - logo picture IS the Home button */}
-            {appearanceViewOpen ? (
-              <div className="flex-1 flex flex-col p-4 animate-in fade-in duration-200">
-                {/* Header matching uploaded screenshot */}
-                <div className="flex items-center justify-between pb-3.5 border-b border-[#5F6650]/30 mb-3">
+            {/* Navigation Menu in requested order */}
+            <nav className="flex-1 px-3 py-2 space-y-1 overflow-y-auto">
+              {filteredMenuItems.map((item) => {
+                const isActive = activePage === item.page;
+                return (
                   <button
-                    type="button"
-                    onClick={() => setAppearanceViewOpen(false)}
-                    className="flex items-center gap-2 text-white hover:text-white/80 transition-colors cursor-pointer"
+                    key={item.label}
+                    onClick={() => {
+                      setMobileMenuOpen(false);
+                      setSearchQuery('');
+                      if (item.id === 'testimonials') {
+                        if (onOpenTestimonials) {
+                          onOpenTestimonials();
+                        }
+                      }
+                      if (item.id === 'projects' && onSelectProject) {
+                        onSelectProject('all');
+                      }
+                      setActivePage(item.page);
+                      window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }}
+                    className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-[15px] font-semibold transition-all cursor-pointer text-left font-delius tracking-wide ${
+                      isActive
+                        ? 'bg-[#3E8E8E] text-white border-l-4 border-[#F5A06A] font-bold shadow-sm'
+                        : 'text-[#2E3A3A] hover:bg-[#F7F7F7] hover:text-[#4F7A7A]'
+                    }`}
+                    style={{ fontFamily: "'Delius', cursive" }}
                   >
-                    <div className="p-1 rounded-md bg-sky-500/10 border border-sky-500/40 text-sky-400">
-                      <ChevronLeft className="w-4 h-4" />
-                    </div>
-                    <span className="font-bold text-sm tracking-tight font-lato" style={{ fontFamily: "'Lato', sans-serif" }}>
-                      Switch appearance
+                    <span className={isActive ? 'text-white' : 'text-[#4F7A7A]'}>
+                      {item.icon}
                     </span>
+                    <span>{item.label}</span>
                   </button>
-                  <div className="text-white/70">
-                    {theme === 'dark' ? <Moon className="w-4 h-4 text-[#FF8C42]" /> : <Sun className="w-4 h-4 text-amber-400" />}
+                );
+              })}
+
+              {/* Below menu: Projects list with small colored dots */}
+              {filteredProjects.length > 0 && (
+                <div className="pt-4 mt-3 border-t border-[#EAEFEF]">
+                  <div
+                    className="px-3.5 pb-2 text-[11px] font-bold uppercase tracking-widest text-[#4F7A7A] font-space-mono"
+                    style={{ fontFamily: "'Space Mono', monospace" }}
+                  >
+                    Projects
                   </div>
-                </div>
-
-                {/* Dark mode toggle row */}
-                <div className="flex items-center justify-between py-3 px-2 border-b border-[#5F6650]/20 mb-4">
-                  <span className="text-xs font-semibold text-white/90">Dark mode</span>
-                  <button
-                    type="button"
-                    onClick={toggleTheme}
-                    className={`w-11 h-6 rounded-full p-1 transition-colors flex items-center cursor-pointer ${
-                      isDark ? 'bg-[#FF8C42]' : 'bg-[#5F6650]'
-                    }`}
-                    aria-label="Toggle dark mode"
-                  >
-                    <div
-                      className={`w-4 h-4 rounded-full bg-white shadow-md transform transition-transform duration-200 ${
-                        isDark ? 'translate-x-5' : 'translate-x-0'
-                      }`}
-                    />
-                  </button>
-                </div>
-
-                {/* Theme presets title */}
-                <div className="px-2 text-[10px] font-bold uppercase tracking-wider text-[#D5BFAE]/60 mb-2 font-space-mono">
-                  Theme Presets
-                </div>
-
-                {/* 3 Appearance Choices */}
-                <div className="space-y-2">
-                  <button
-                    type="button"
-                    onClick={() => setTheme('earthy')}
-                    className={`w-full flex items-center justify-between p-3 rounded-xl border text-left transition-all cursor-pointer ${
-                      theme === 'earthy'
-                        ? 'bg-[#A96A75]/25 border-[#A96A75] text-white font-bold shadow-sm'
-                        : 'bg-white/[0.04] border-white/10 text-white/80 hover:bg-white/[0.08]'
-                    }`}
-                  >
-                    <div className="flex items-center gap-3">
-                      <span className="w-4 h-4 rounded-full bg-[#F7F0EB] border border-white/40 shadow-inner shrink-0" />
-                      <div>
-                        <div className="text-xs font-bold text-white">Earthy Light Mode</div>
-                        <div className="text-[10px] text-[#D5BFAE]/70">Warm natural beige (#F7F0EB)</div>
-                      </div>
-                    </div>
-                    {theme === 'earthy' && <Check className="w-4 h-4 text-[#A96A75]" />}
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => setTheme('dark')}
-                    className={`w-full flex items-center justify-between p-3 rounded-xl border text-left transition-all cursor-pointer ${
-                      theme === 'dark'
-                        ? 'bg-[#FF8C42]/20 border-[#FF8C42] text-white font-bold shadow-sm'
-                        : 'bg-white/[0.04] border-white/10 text-white/80 hover:bg-white/[0.08]'
-                    }`}
-                  >
-                    <div className="flex items-center gap-3">
-                      <span className="w-4 h-4 rounded-full bg-[#121018] border border-white/40 shadow-inner shrink-0" />
-                      <div>
-                        <div className="text-xs font-bold text-white">Sunset Dark Mode</div>
-                        <div className="text-[10px] text-[#D4AFB9]/70">Deep twilight &amp; sunset glow</div>
-                      </div>
-                    </div>
-                    {theme === 'dark' && <Check className="w-4 h-4 text-[#FF8C42]" />}
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => setTheme('white')}
-                    className={`w-full flex items-center justify-between p-3 rounded-xl border text-left transition-all cursor-pointer ${
-                      theme === 'white'
-                        ? 'bg-white/20 border-white text-white font-bold shadow-sm'
-                        : 'bg-white/[0.04] border-white/10 text-white/80 hover:bg-white/[0.08]'
-                    }`}
-                  >
-                    <div className="flex items-center gap-3">
-                      <span className="w-4 h-4 rounded-full bg-white border border-black/30 shadow-inner shrink-0" />
-                      <div>
-                        <div className="text-xs font-bold text-white">Plain White Appearance</div>
-                        <div className="text-[10px] text-white/70">Clean, crisp pure white (#FFFFFF)</div>
-                      </div>
-                    </div>
-                    {theme === 'white' && <Check className="w-4 h-4 text-white" />}
-                  </button>
-                </div>
-
-                {/* Back to navigation button */}
-                <div className="mt-auto pt-4 border-t border-[#5F6650]/30">
-                  <button
-                    type="button"
-                    onClick={() => setAppearanceViewOpen(false)}
-                    className="w-full py-2.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-xs font-bold text-white transition-colors cursor-pointer flex items-center justify-center gap-2"
-                  >
-                    <ChevronLeft className="w-4 h-4" />
-                    <span>Back to Navigation</span>
-                  </button>
-                </div>
-              </div>
-            ) : (
-              <>
-                <nav className="flex-1 px-3 py-2 space-y-1 overflow-y-auto">
-                  {filteredMenuItems.map((item) => {
-                    const isActive = activePage === item.page;
-                    return (
+                  <div className="space-y-1">
+                    {filteredProjects.map((proj) => (
                       <button
-                        key={item.label}
+                        key={proj.name}
                         onClick={() => {
                           setMobileMenuOpen(false);
                           setSearchQuery('');
-                          if (item.id === 'testimonials') {
-                            if (onOpenTestimonials) {
-                              onOpenTestimonials();
-                            }
+                          if (onSelectProject) {
+                            onSelectProject(proj.id);
+                          } else {
+                            setActivePage('projects');
                           }
-                          if (item.id === 'projects' && onSelectProject) {
-                            onSelectProject('all');
-                          }
-                          setActivePage(item.page);
                           window.scrollTo({ top: 0, behavior: 'smooth' });
                         }}
-                        className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-[15px] font-semibold transition-all cursor-pointer text-left font-delius tracking-wide ${
-                          isActive
-                            ? 'bg-[#A96A75]/25 text-white border-l-4 border-[#A96A75] dark:border-[#FF8C42] font-bold'
-                            : 'text-[#F7F0EB]/90 hover:bg-white/10 dark:hover:bg-white/5 hover:text-white'
-                        }`}
+                        className="w-full flex items-center gap-2.5 px-3.5 py-2 rounded-lg text-sm font-medium text-[#5A6B6B] hover:text-[#2E3A3A] hover:bg-[#F7F7F7] transition-colors cursor-pointer text-left font-delius"
                         style={{ fontFamily: "'Delius', cursive" }}
                       >
-                        {item.icon}
-                        <span>{item.label}</span>
+                        <span className={`w-2 h-2 rounded-full shrink-0 ${proj.dotColor}`}></span>
+                        <span className="truncate">{proj.name}</span>
                       </button>
-                    );
-                  })}
-
-                  {/* Below menu: Projects list with small colored dot - UMAN, Portfolio Website, Inventory System */}
-                  {filteredProjects.length > 0 && (
-                    <div className="pt-4 mt-3 border-t border-[#5F6650]/40">
-                      <div
-                        className="px-3.5 pb-2 text-[11px] font-bold uppercase tracking-widest text-[#D5BFAE]/70 dark:text-[#D4AFB9]/70 font-space-mono"
-                        style={{ fontFamily: "'Space Mono', monospace" }}
-                      >
-                        Projects
-                      </div>
-                      <div className="space-y-1">
-                        {filteredProjects.map((proj) => (
-                          <button
-                            key={proj.name}
-                            onClick={() => {
-                              setMobileMenuOpen(false);
-                              setSearchQuery('');
-                              if (onSelectProject) {
-                                onSelectProject(proj.id);
-                              } else {
-                                setActivePage('projects');
-                              }
-                              window.scrollTo({ top: 0, behavior: 'smooth' });
-                            }}
-                            className="w-full flex items-center gap-2.5 px-3.5 py-2 rounded-lg text-sm font-medium text-[#F7F0EB]/85 hover:text-white hover:bg-white/10 dark:hover:bg-white/5 transition-colors cursor-pointer text-left font-delius"
-                            style={{ fontFamily: "'Delius', cursive" }}
-                          >
-                            <span className={`w-2 h-2 rounded-full shrink-0 ${proj.dotColor}`}></span>
-                            <span className="truncate">{proj.name}</span>
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-                  )}
-
-                  {/* No result found notice */}
-                  {filteredMenuItems.length === 0 && filteredProjects.length === 0 && (
-                    <div className="py-8 px-4 text-center">
-                      <p className="text-xs opacity-60 font-medium font-lato">
-                        No result found
-                      </p>
-                    </div>
-                  )}
-                </nav>
-
-                {/* Sidebar Lower Section: Switch appearance button */}
-                <div className="p-4 border-t border-[#5F6650]/40">
-                  <button
-                    type="button"
-                    onClick={() => setAppearanceViewOpen(true)}
-                    className="w-full flex items-center justify-between px-3.5 py-3 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] dark:bg-black/30 dark:hover:bg-black/45 border border-white/10 text-white transition-all cursor-pointer group select-none shadow-sm"
-                    title="Switch appearance (Earthy Light, Sunset Dark, Plain White)"
-                    aria-label="Switch appearance"
-                  >
-                    <div className="flex items-center gap-3">
-                      <div className="w-8 h-8 rounded-lg bg-[#5F6650]/30 dark:bg-[#3D3550] flex items-center justify-center text-[#D5BFAE] dark:text-[#FF8C42] transition-colors">
-                        {theme === 'dark' ? (
-                          <Moon className="w-4 h-4 text-[#FF8C42]" />
-                        ) : theme === 'white' ? (
-                          <Sun className="w-4 h-4 text-amber-400" />
-                        ) : (
-                          <Sparkles className="w-4 h-4 text-[#D5BFAE]" />
-                        )}
-                      </div>
-                      <div className="text-left">
-                        <div className="text-xs font-bold text-white font-lato tracking-wide" style={{ fontFamily: "'Lato', sans-serif" }}>
-                          Switch appearance
-                        </div>
-                        <div className="text-[10px] text-[#D5BFAE]/70 dark:text-[#D4AFB9]/70 font-space-mono" style={{ fontFamily: "'Space Mono', monospace" }}>
-                          {theme === 'dark' ? 'Sunset Dark Mode' : theme === 'white' ? 'Plain White' : 'Earthy Light Mode'}
-                        </div>
-                      </div>
-                    </div>
-                    <ChevronRight className="w-4 h-4 text-white/50 group-hover:text-white group-hover:translate-x-0.5 transition-transform" />
-                  </button>
+                    ))}
+                  </div>
                 </div>
-              </>
-            )}
+              )}
+
+              {/* No result found notice */}
+              {filteredMenuItems.length === 0 && filteredProjects.length === 0 && (
+                <div className="py-8 px-4 text-center">
+                  <p className="text-xs text-[#5A6B6B]/70 font-medium font-lato">
+                    No result found
+                  </p>
+                </div>
+              )}
+            </nav>
           </aside>
         </div>
       )}

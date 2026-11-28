@@ -108,20 +108,6 @@ export default function App() {
   const [isAdminOpen, setIsAdminOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  const [theme, setTheme] = useState(() => {
-    try {
-      const saved = localStorage.getItem('portfolio-theme');
-      if (saved === 'dark') return 'dark';
-      if (saved === 'earthy') return 'earthy';
-      if (saved === 'white') return 'white';
-      return 'white';
-    } catch {
-      return 'white';
-    }
-  });
-
-  const isDark = theme === 'dark';
-
   // 1. Initialize Code Protection (disable right-click, inspect, copy)
   useEffect(() => {
     const cleanupProtection = initCodeProtection();
@@ -185,30 +171,17 @@ export default function App() {
     return () => window.removeEventListener('popstate', handlePopState);
   }, []);
 
-  // 3. Theme synchronization (Earthy Light, Sunset Dark, Plain White)
+  // 3. Theme initialization: Light Only (Plain White Default)
   useEffect(() => {
     try {
       const root = document.documentElement;
-      root.classList.remove('dark', 'theme-earthy', 'theme-sunset', 'theme-white');
-
-      if (theme === 'dark') {
-        root.classList.add('dark', 'theme-sunset');
-        localStorage.setItem('portfolio-theme', 'dark');
-      } else if (theme === 'white') {
-        root.classList.add('theme-white');
-        localStorage.setItem('portfolio-theme', 'white');
-      } else {
-        root.classList.add('theme-earthy');
-        localStorage.setItem('portfolio-theme', 'earthy');
-      }
+      root.classList.remove('dark', 'theme-earthy', 'theme-sunset');
+      root.classList.add('theme-white');
+      localStorage.setItem('portfolio-theme', 'white');
     } catch (e) {
       console.error('Theme sync error:', e);
     }
-  }, [theme]);
-
-  const toggleTheme = () => {
-    setTheme((prev) => (prev === 'dark' ? 'earthy' : 'dark'));
-  };
+  }, []);
 
   // Scroll to top and push clean URL to history
   const handlePageChange = (page) => {
@@ -229,21 +202,11 @@ export default function App() {
       {/* Network & Offline Status Banner */}
       <NetworkStatus />
 
-      <div className={`min-h-screen flex flex-col transition-colors ${
-        theme === 'white'
-          ? 'bg-[#FFFFFF] text-[#5A6B6B]'
-          : theme === 'dark'
-          ? 'bg-[#121018] text-[#FDF9F3]'
-          : 'bg-[#F7F0EB] text-[#2E3433]'
-      }`}>
+      <div className="min-h-screen flex flex-col bg-white text-[#5A6B6B] transition-colors">
         {/* Navigation Bar */}
         <Navbar
           activePage={activePage === 'not-found' ? '' : activePage}
           setActivePage={handlePageChange}
-          isDark={isDark}
-          toggleTheme={toggleTheme}
-          theme={theme}
-          setTheme={setTheme}
           mobileMenuOpen={mobileMenuOpen}
           setMobileMenuOpen={setMobileMenuOpen}
           onOpenTestimonials={() => setIsTestimonialsOpen(true)}
