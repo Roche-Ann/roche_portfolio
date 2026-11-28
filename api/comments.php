@@ -25,11 +25,31 @@ const DEFAULT_COMMENTS = [
     [
         'id' => 'cmt_vince_001',
         'name' => 'vince',
-        'content' => 'someone who is always proud',
+        'content' => 'Proud of your dedication and achievements! Keep shining, Roche!',
         'rating' => 5,
         'attachment' => null,
         'date' => 'Nov 28, 2026, 5:48 AM',
         'created_at' => 1795841300,
+        'ip' => '::1'
+    ],
+    [
+        'id' => 'cmt_proud_002',
+        'name' => 'someone who always proud',
+        'content' => 'Always cheering for you! Your progress and dedication are truly inspiring.',
+        'rating' => 5,
+        'attachment' => null,
+        'date' => 'Nov 28, 2026, 5:46 AM',
+        'created_at' => 1795841200,
+        'ip' => '::1'
+    ],
+    [
+        'id' => 'cmt_engr_003',
+        'name' => 'Engr. Alex Rivera',
+        'content' => 'Great portfolio Roche-Ann! Very impressed with your database normalization, security implementation, and project management skills.',
+        'rating' => 5,
+        'attachment' => null,
+        'date' => 'Nov 28, 2026, 5:03 AM',
+        'created_at' => 1795839795,
         'ip' => '::1'
     ],
     [
@@ -50,6 +70,16 @@ const DEFAULT_COMMENTS = [
         'attachment' => null,
         'date' => 'Nov 28, 2026, 5:44 AM',
         'created_at' => 1795841068,
+        'ip' => '::1'
+    ],
+    [
+        'id' => 'cmt_6b0a56bd6c6521_055',
+        'name' => 'John Carlo Dela Cruz',
+        'content' => 'Mabuhay Roche-Ann! Outstanding system architecture and database design on the UMAN Project. Very clean code and responsive UI!',
+        'rating' => 5,
+        'attachment' => null,
+        'date' => 'Nov 28, 2026, 5:21 AM',
+        'created_at' => 1795840877,
         'ip' => '::1'
     ]
 ];
