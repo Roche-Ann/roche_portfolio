@@ -101,14 +101,6 @@ html.theme-white section {
   color: #5A6B6B !important;
 }
 
-/* Hide background blurry color blobs so hero & canvas are spotless #FFFFFF like Instagram */
-.ambient-blobs,
-.blur-3xl,
-html.theme-white .ambient-blobs,
-html.theme-white .blur-3xl {
-  display: none !important;
-}
-
 /* 2. Cards: Off-White #F7F7F7 */
 html.theme-white .bg-white,
 html.theme-white [class*="bg-[#F7F0EB]/"],
