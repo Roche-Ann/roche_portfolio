@@ -2,7 +2,7 @@
    THEME SYSTEM: Earthy Light, Sunset Dark, Plain White
    ======================================================== */
 
-/* 1. Earthy Light Theme (Default Warm Earthy) */
+/* 1. Earthy Light Theme (Warm Earthy Palette) */
 :root,
 html.theme-earthy {
   --bg-primary: #F7F0EB;
@@ -30,24 +30,24 @@ html.theme-sunset {
   --border: #3D3550;
 }
 
-/* 3. Plain White Theme (Clean Crisp Pure White) */
+/* 3. Plain White Theme (Instagram-Style Pure Clean White) */
 html.theme-white {
   --bg-primary: #FFFFFF;
   --bg-surface: #FFFFFF;
-  --bg-secondary: #F8FAFC;
-  --text-primary: #0F172A;
-  --text-secondary: #475569;
+  --bg-secondary: #FFFFFF;
+  --text-primary: #000000;
+  --text-secondary: #737373;
   --accent: #A96A75;
   --accent-hover: #955863;
   --sage: #4B6B58;
-  --border: #E2E8F0;
+  --border: #DBDBDB;
 }
 
 body {
   background-color: var(--bg-primary);
   color: var(--text-primary);
   font-family: 'Lato', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  transition: background-color 0.3s ease, color 0.3s ease;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 .font-name {
@@ -75,51 +75,151 @@ body {
 }
 
 /* ========================================================
-   PLAIN WHITE APPEARANCE OVERRIDES
+   INSTAGRAM-STYLE PLAIN WHITE APPEARANCE OVERRIDES
    ======================================================== */
 html.theme-white body,
 html.theme-white .min-h-screen,
 html.theme-white .view-fade,
+html.theme-white main,
+html.theme-white section,
 html.theme-white [class*="bg-[#F7F0EB]"]:not([class*="bg-[#F7F0EB]/"]):not(button):not(span):not(input):not(textarea) {
   background-color: #FFFFFF !important;
 }
 
+/* Pure white cards with Instagram-style light border */
 html.theme-white .bg-white {
   background-color: #FFFFFF !important;
-  border-color: #E2E8F0 !important;
-  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px -1px rgba(0, 0, 0, 0.05) !important;
+  border-color: #DBDBDB !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04) !important;
 }
 
-/* Subtle clean grays for nested inputs, tags, and chips in Plain White */
-html.theme-white [class*="bg-[#F7F0EB]/"],
-html.theme-white input:not([type="checkbox"]):not([type="radio"]),
-html.theme-white textarea {
-  background-color: #F8FAFC !important;
-  border-color: #E2E8F0 !important;
-  color: #0F172A !important;
+/* Hide background blurry color blobs for pure spotless white look */
+html.theme-white .ambient-blobs,
+html.theme-white .blur-3xl {
+  display: none !important;
+}
+
+/* Typography in Plain White */
+html.theme-white [class*="text-[#2E3433]"],
+html.theme-white h1,
+html.theme-white h2,
+html.theme-white h3,
+html.theme-white h4 {
+  color: #000000 !important;
+}
+
+html.theme-white [class*="text-[#5F6650]"],
+html.theme-white p {
+  color: #737373 !important;
 }
 
 html.theme-white [class*="border-[#D5BFAE]"] {
-  border-color: #E2E8F0 !important;
+  border-color: #DBDBDB !important;
 }
 
-html.theme-white [class*="text-[#2E3433]"] {
-  color: #0F172A !important;
+/* Form inputs & textareas */
+html.theme-white input:not([type="checkbox"]):not([type="radio"]),
+html.theme-white textarea,
+html.theme-white [class*="bg-[#F7F0EB]/"] {
+  background-color: #FAFAFA !important;
+  border-color: #DBDBDB !important;
+  color: #000000 !important;
 }
 
-html.theme-white [class*="text-[#5F6650]"] {
-  color: #475569 !important;
+html.theme-white input::placeholder,
+html.theme-white textarea::placeholder {
+  color: #8E8E8E !important;
+}
+
+/* ========================================================
+   INSTAGRAM-STYLE LEFT SIDEBAR IN PLAIN WHITE
+   ======================================================== */
+html.theme-white aside.sidebar-panel {
+  background-color: #FFFFFF !important;
+  color: #000000 !important;
+  border-right: 1px solid #DBDBDB !important;
+  box-shadow: 8px 0 30px rgba(0, 0, 0, 0.05) !important;
+}
+
+html.theme-white aside.sidebar-panel button {
+  color: #262626 !important;
+}
+
+html.theme-white aside.sidebar-panel button:hover {
+  background-color: #F5F5F5 !important;
+  color: #000000 !important;
+}
+
+html.theme-white aside.sidebar-panel input {
+  background-color: #EFEFEF !important;
+  border: 1px solid #DBDBDB !important;
+  color: #000000 !important;
+}
+
+html.theme-white aside.sidebar-panel input::placeholder {
+  color: #8E8E8E !important;
+}
+
+html.theme-white aside.sidebar-panel .text-white,
+html.theme-white aside.sidebar-panel [class*="text-[#F7F0EB]"] {
+  color: #000000 !important;
+}
+
+html.theme-white aside.sidebar-panel .text-white\/70,
+html.theme-white aside.sidebar-panel .text-white\/80,
+html.theme-white aside.sidebar-panel .text-white\/90 {
+  color: #262626 !important;
+}
+
+html.theme-white aside.sidebar-panel .text-white\/40,
+html.theme-white aside.sidebar-panel .text-white\/50,
+html.theme-white aside.sidebar-panel [class*="text-[#D5BFAE]"] {
+  color: #737373 !important;
+}
+
+html.theme-white aside.sidebar-panel .border-white\/10,
+html.theme-white aside.sidebar-panel .border-white\/20,
+html.theme-white aside.sidebar-panel [class*="border-[#5F6650]"] {
+  border-color: #EFEFEF !important;
+}
+
+html.theme-white aside.sidebar-panel [class*="bg-white/[0.04]"],
+html.theme-white aside.sidebar-panel [class*="bg-white/[0.06]"] {
+  background-color: #FAFAFA !important;
+  border: 1px solid #DBDBDB !important;
+}
+
+html.theme-white aside.sidebar-panel svg {
+  color: #262626 !important;
+}
+
+/* Floating Appearance Menu in Plain White */
+html.theme-white .appearance-popup {
+  background-color: #FFFFFF !important;
+  color: #000000 !important;
+  border: 1px solid #DBDBDB !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1) !important;
+}
+
+html.theme-white .appearance-popup .text-white {
+  color: #000000 !important;
+}
+
+html.theme-white .appearance-popup .border-white\/10 {
+  border-color: #EFEFEF !important;
+}
+
+html.theme-white .appearance-popup [class*="bg-white/"] {
+  background-color: #FAFAFA !important;
+  border-color: #DBDBDB !important;
+  color: #000000 !important;
 }
 
 html.theme-white footer {
-  border-top-color: #E2E8F0 !important;
+  border-top-color: #DBDBDB !important;
 }
 
-html.theme-white .blur-3xl {
-  opacity: 0.1 !important;
-}
-
-/* Adaptive Social Icons for Light & Dark Mode */
+/* Adaptive Social Icons for Light, White & Dark Mode */
 .social-icon {
   filter: brightness(0);
   transition: filter 0.3s ease, transform 0.2s ease;

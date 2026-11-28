@@ -259,7 +259,7 @@ export default function Navbar({
               className="fixed inset-0 z-40 bg-black/20"
               onClick={() => setFloatingAppearanceOpen(false)}
             />
-            <div className="absolute right-0 mt-2 w-72 rounded-2xl bg-[#232B2B] dark:bg-[#1C1827] text-white shadow-2xl border border-white/10 p-3.5 z-50 animate-in fade-in zoom-in-95 duration-150">
+            <div className="absolute right-0 mt-2 w-72 rounded-2xl bg-[#232B2B] dark:bg-[#1C1827] text-white shadow-2xl border border-white/10 p-3.5 z-50 animate-in fade-in zoom-in-95 duration-150 appearance-popup">
               {/* Header */}
               <div className="flex items-center justify-between pb-3 border-b border-white/10 mb-2.5">
                 <div className="flex items-center gap-2">
@@ -370,7 +370,7 @@ export default function Navbar({
 
           {/* Left Sidebar Panel */}
           <aside
-            className="slide-in-left fixed top-0 left-0 bottom-0 z-50 w-72 sm:w-80 bg-[#2E3433] dark:bg-[#1E1A29] text-white shadow-2xl flex flex-col border-r border-[#5F6650]/40 overflow-y-auto transition-colors font-navbar"
+            className="slide-in-left fixed top-0 left-0 bottom-0 z-50 w-72 sm:w-80 bg-[#2E3433] dark:bg-[#1E1A29] text-white shadow-2xl flex flex-col border-r border-[#5F6650]/40 overflow-y-auto transition-colors font-navbar sidebar-panel"
             style={{ fontFamily: "'Delius', 'Lato', 'Science Gothic', 'Space Mono', sans-serif" }}
             role="dialog"
             aria-label="Left Sidebar Menu"
