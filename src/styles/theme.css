@@ -165,19 +165,24 @@ html.theme-white [class*="border-[#3D3550]"] {
   border-color: #E2E8E8 !important;
 }
 
-/* 7. Sidebar in Plain White */
+/* 7. Glassmorphism Sidebar */
+aside.sidebar-panel {
+  backdrop-filter: blur(24px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(180%) !important;
+}
+
 html.theme-white aside.sidebar-panel {
-  background-color: #FFFFFF !important;
+  background-color: rgba(255, 255, 255, 0.72) !important;
   color: #2E3A3A !important;
-  border-right: 1px solid #E2E8E8 !important;
-  box-shadow: 8px 0 32px rgba(79, 122, 122, 0.08) !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.6) !important;
+  box-shadow: 10px 0 40px rgba(0, 0, 0, 0.1), inset -1px 0 0 rgba(255, 255, 255, 0.5) !important;
 }
 
 html.theme-white aside.sidebar-panel .border-b,
 html.theme-white aside.sidebar-panel .border-t,
 html.theme-white aside.sidebar-panel [class*="border-[#5F6650]"],
 html.theme-white aside.sidebar-panel .border-white\/10 {
-  border-color: #EAEFEF !important;
+  border-color: rgba(234, 239, 239, 0.6) !important;
 }
 
 html.theme-white aside.sidebar-panel button {
@@ -185,14 +190,16 @@ html.theme-white aside.sidebar-panel button {
 }
 
 html.theme-white aside.sidebar-panel button:hover {
-  background-color: #F7F7F7 !important;
+  background-color: rgba(255, 255, 255, 0.5) !important;
   color: #4F7A7A !important;
 }
 
 html.theme-white aside.sidebar-panel input {
-  background-color: #F7F7F7 !important;
-  border: 1px solid #E2E8E8 !important;
+  background-color: rgba(255, 255, 255, 0.65) !important;
+  border: 1px solid rgba(226, 232, 232, 0.8) !important;
   color: #2E3A3A !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
 }
 
 html.theme-white aside.sidebar-panel input::placeholder {
@@ -271,9 +278,11 @@ html.theme-white footer {
 }
 
 html.theme-white aside.sidebar-panel .search-input {
-  background-color: #F7F7F7 !important;
-  border: 1px solid #E2E8E8 !important;
+  background-color: rgba(255, 255, 255, 0.65) !important;
+  border: 1px solid rgba(226, 232, 232, 0.8) !important;
   color: #2E3A3A !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
 }
 
 html.theme-white aside.sidebar-panel .search-input::placeholder {
@@ -282,7 +291,7 @@ html.theme-white aside.sidebar-panel .search-input::placeholder {
 
 html.theme-white aside.sidebar-panel .search-input:focus {
   border-color: #4F7A7A !important;
-  background-color: #FFFFFF !important;
+  background-color: rgba(255, 255, 255, 0.9) !important;
 }
 
 html.dark aside.sidebar-panel .search-input {

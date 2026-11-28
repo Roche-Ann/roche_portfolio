@@ -132,11 +132,15 @@ export default function Navbar({
   ];
 
   // Below menu: Projects list with small colored dots
-  // UMAN, Portfolio Website, Inventory System
+  // UMAN, Portfolio Website, Inventory System, Hotel Management, etc.
   const sidebarProjects = [
     { id: 'uman', name: 'UMAN', dotColor: 'bg-[#10B981]' },
     { id: 'portfolio', name: 'Portfolio Website', dotColor: 'bg-[#F5A06A]' },
     { id: 'inventory', name: 'Inventory System', dotColor: 'bg-[#3E8E8E]' },
+    { id: 'hotel-mgmt', name: 'Hotel Management System', dotColor: 'bg-[#8B5CF6]' },
+    { id: 'student-crud', name: 'Student Information System', dotColor: 'bg-[#EC4899]' },
+    { id: 'helpdesk', name: 'IT Helpdesk & Asset Tracker', dotColor: 'bg-[#3B82F6]' },
+    { id: 'taskmaster', name: 'TaskMaster & Planner', dotColor: 'bg-[#F59E0B]' },
   ];
 
   // Logo button click handler:
@@ -226,15 +230,27 @@ export default function Navbar({
             aria-hidden="true"
           />
 
-          {/* Left Sidebar Panel */}
+          {/* Left Sidebar Panel with authentic frosted glassmorphism */}
           <aside
-            className="slide-in-left fixed top-0 left-0 bottom-0 z-50 w-72 sm:w-80 bg-white dark:bg-[#1E1A29] text-[#2E3A3A] dark:text-white shadow-2xl flex flex-col border-r border-[#E2E8E8] dark:border-[#3D3550] overflow-y-auto transition-colors font-navbar sidebar-panel"
-            style={{ fontFamily: "'Delius', 'Lato', 'Science Gothic', 'Space Mono', sans-serif" }}
+            className="slide-in-left fixed top-0 left-0 bottom-0 z-50 w-72 sm:w-80 backdrop-blur-2xl text-[#2E3A3A] dark:text-white shadow-2xl flex flex-col border-r border-white/60 dark:border-white/10 overflow-y-auto transition-all font-navbar sidebar-panel"
+            style={{
+              fontFamily: "'Delius', 'Lato', 'Science Gothic', 'Space Mono', sans-serif",
+              backgroundColor: isDark
+                ? 'rgba(30, 26, 41, 0.72)'
+                : theme === 'earthy'
+                ? 'rgba(253, 249, 243, 0.72)'
+                : 'rgba(255, 255, 255, 0.68)',
+              backdropFilter: 'blur(24px) saturate(180%)',
+              WebkitBackdropFilter: 'blur(24px) saturate(180%)',
+              boxShadow: isDark
+                ? '0 20px 50px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.1)'
+                : '0 20px 50px rgba(0, 0, 0, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.8)',
+            }}
             role="dialog"
             aria-label="Left Sidebar Menu"
           >
-            {/* 1. SEARCH BAR AT THE VERY TOP OF THE SIDEBAR (ABOVE THE PICTURE) */}
-            <div className="p-3.5 pb-2.5 border-b border-[#EAEFEF] dark:border-white/10">
+            {/* 1. SEARCH BAR AT THE VERY TOP OF THE SIDEBAR (ABOVE THE PICTURE) - Line removed */}
+            <div className="p-3.5 pb-1">
               <div className="relative flex items-center">
                 <Search className="w-3.5 h-3.5 absolute left-3 pointer-events-none text-[#5A6B6B]/60 dark:text-white/40" />
                 <input
@@ -242,8 +258,8 @@ export default function Navbar({
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search..."
-                  className="w-full pl-8 pr-7 py-1.5 text-xs rounded-lg bg-[#F7F7F7] dark:bg-white/5 border border-[#E2E8E8] dark:border-white/10 text-[#2E3A3A] dark:text-white placeholder-[#5A6B6B]/60 dark:placeholder-white/40 transition-all font-lato focus:outline-none focus:border-[#4F7A7A] search-input"
-                  style={{ fontFamily: "'Lato', sans-serif" }}
+                  className="w-full pl-8 pr-7 py-2 text-xs rounded-xl bg-white/60 dark:bg-white/10 border border-gray-200/60 dark:border-white/15 text-[#2E3A3A] dark:text-white placeholder-[#5A6B6B]/60 dark:placeholder-white/40 transition-all font-lato focus:outline-none focus:border-[#4F7A7A] focus:bg-white/80 dark:focus:bg-white/20 search-input shadow-xs"
+                  style={{ fontFamily: "'Lato', sans-serif", backdropFilter: 'blur(8px)', WebkitBackdropFilter: 'blur(8px)' }}
                 />
                 {searchQuery && (
                   <button
@@ -258,8 +274,8 @@ export default function Navbar({
               </div>
             </div>
 
-            {/* 2. PICTURE BELOW SEARCH BAR (Acts as Home button) */}
-            <div className="relative pt-4 pb-4 flex flex-col items-center justify-center border-b border-[#EAEFEF] dark:border-white/10">
+            {/* 2. PICTURE BELOW SEARCH BAR (Acts as Home button) - Line removed */}
+            <div className="relative pt-2 pb-3 flex flex-col items-center justify-center">
               {/* Subtle Close Button in Upper Corner */}
               <button
                 type="button"
@@ -517,11 +533,12 @@ export default function Navbar({
                 </nav>
 
                 {/* 4. SWITCH APPEARANCE BUTTON IN NAVBAR ONLY (Bottom of Sidebar) */}
-                <div className="p-3.5 border-t border-[#EAEFEF] dark:border-white/10">
+                <div className="p-3.5 border-t border-gray-200/50 dark:border-white/10">
                   <button
                     type="button"
                     onClick={() => setAppearanceViewOpen(true)}
-                    className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-[#F7F7F7] dark:bg-white/5 hover:bg-gray-100 dark:hover:bg-white/10 border border-[#E2E8E8] dark:border-white/10 text-[#2E3A3A] dark:text-white transition-all cursor-pointer group select-none shadow-sm"
+                    className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-white/60 dark:bg-white/10 hover:bg-white/80 dark:hover:bg-white/15 border border-white/80 dark:border-white/15 text-[#2E3A3A] dark:text-white transition-all cursor-pointer group select-none shadow-sm"
+                    style={{ backdropFilter: 'blur(10px)', WebkitBackdropFilter: 'blur(10px)' }}
                     title="Switch appearance"
                     aria-label="Switch appearance"
                   >

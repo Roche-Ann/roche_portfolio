@@ -203,6 +203,10 @@ export default function Projects({ initialFilter = 'all', onSelectFilter }) {
     { id: 'uman', label: 'UMAN' },
     { id: 'portfolio', label: 'Portfolio Website' },
     { id: 'inventory', label: 'Inventory System' },
+    { id: 'hotel-mgmt', label: 'Hotel Management' },
+    { id: 'student-crud', label: 'Student Info' },
+    { id: 'helpdesk', label: 'IT Helpdesk' },
+    { id: 'taskmaster', label: 'TaskMaster' },
     { id: 'more', label: 'More Systems' },
   ];
 
@@ -223,6 +227,10 @@ export default function Projects({ initialFilter = 'all', onSelectFilter }) {
             {filter === 'uman' && 'UMAN Public Market System'}
             {filter === 'portfolio' && 'Portfolio Website'}
             {filter === 'inventory' && 'Inventory System'}
+            {filter === 'hotel-mgmt' && 'Hotel Management System'}
+            {filter === 'student-crud' && 'Student Information System'}
+            {filter === 'helpdesk' && 'IT Helpdesk & Asset Tracker'}
+            {filter === 'taskmaster' && 'React TaskMaster & Planner'}
             {filter === 'more' && 'Core Systems & Applications'}
             {filter === 'all' && 'Featured Systems & Projects'}
           </h1>
@@ -272,6 +280,13 @@ export default function Projects({ initialFilter = 'all', onSelectFilter }) {
         {filter === 'inventory' && (
           <div className="space-y-6">
             <FeaturedSingleCard project={standaloneProjects.inventory} />
+          </div>
+        )}
+
+        {/* 3b. SPECIFIC SYSTEM (Hotel Mgmt, Student Crud, Helpdesk, Taskmaster) */}
+        {otherProjects.some((p) => p.id === filter) && (
+          <div className="space-y-6">
+            <FeaturedSingleCard project={otherProjects.find((p) => p.id === filter)} />
           </div>
         )}
 
