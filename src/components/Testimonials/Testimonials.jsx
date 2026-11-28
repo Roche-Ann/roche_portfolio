@@ -25,7 +25,7 @@ const SEED_COMMENTS = [
   {
     id: 'cmt_vince_001',
     name: 'Vince',
-    content: 'someone who is always proud of you! Keep shining, Roche! Outstanding work on your systems and portfolio.',
+    content: 'Someone who is always proud of you! Keep up the great work and keep reaching for your dreams.',
     rating: 5,
     attachment: null,
     date: 'Nov 28, 2026, 5:50 AM',
@@ -72,10 +72,14 @@ const SEED_COMMENTS = [
 export default function Testimonials() {
   const [comments, setComments] = useState(() => {
     try {
-      const saved = localStorage.getItem('roche_portfolio_comments_real_v2');
+      const saved = localStorage.getItem('roche_portfolio_comments_final');
       if (saved) {
         const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          const existingIds = new Set(parsed.map(c => c.id));
+          const missing = SEED_COMMENTS.filter(s => !existingIds.has(s.id));
+          return [...parsed, ...missing];
+        }
       }
     } catch (e) {
       console.error('Error loading comments:', e);
@@ -100,12 +104,16 @@ export default function Testimonials() {
     safeFetch('./api/comments.php').then((res) => {
       if (!mounted) return;
       if (res.ok && Array.isArray(res.data?.data) && res.data.data.length > 0) {
-        setComments(res.data.data);
+        const fetched = res.data.data;
+        const fetchedIds = new Set(fetched.map(c => c.id));
+        const missing = SEED_COMMENTS.filter(s => !fetchedIds.has(s.id));
+        const combined = [...fetched, ...missing];
+        setComments(combined);
         if (res.data.is_admin) {
           setIsAdmin(true);
         }
         try {
-          localStorage.setItem('roche_portfolio_comments_real_v2', JSON.stringify(res.data.data));
+          localStorage.setItem('roche_portfolio_comments_final', JSON.stringify(combined));
         } catch (e) {}
       }
     });
@@ -217,7 +225,7 @@ export default function Testimonials() {
         const updated = [newEntry, ...comments.filter(c => c.id !== newEntry.id)];
         setComments(updated);
         try {
-          localStorage.setItem('roche_portfolio_comments_real', JSON.stringify(updated));
+          localStorage.setItem('roche_portfolio_comments_final', JSON.stringify(updated));
         } catch (ignore) {}
       } else {
         // Fallback to local state if backend API is offline
@@ -232,7 +240,7 @@ export default function Testimonials() {
         const updated = [fallback, ...comments];
         setComments(updated);
         try {
-          localStorage.setItem('roche_portfolio_comments_real', JSON.stringify(updated));
+          localStorage.setItem('roche_portfolio_comments_final', JSON.stringify(updated));
         } catch (ignore) {}
       }
 
@@ -279,7 +287,7 @@ export default function Testimonials() {
         setComments(updated);
         if (password) setIsAdmin(true);
         try {
-          localStorage.setItem('roche_portfolio_comments_real', JSON.stringify(updated));
+          localStorage.setItem('roche_portfolio_comments_final', JSON.stringify(updated));
         } catch (ignore) {}
       } else {
         alert(res.data?.message || 'Failed to delete comment. Incorrect admin credentials.');
@@ -290,28 +298,17 @@ export default function Testimonials() {
   };
 
   return (
-    <div className="space-y-10 max-w-5xl mx-auto">
+    <div className="space-y-8 max-w-5xl mx-auto">
 
-      {/* Header */}
-      <div className="text-center max-w-3xl mx-auto space-y-2">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#5F6650]/15 dark:bg-[#3D3550] text-[#5F6650] dark:text-[#D4AFB9] text-xs font-bold uppercase tracking-wider">
-          <Sparkles className="w-3.5 h-3.5 text-[#A96A75] dark:text-[#FF8C42]" />
-          <span>Community &amp; Inquiries</span>
-        </div>
-        <h2 className="text-2xl sm:text-3xl font-black text-[#2E3433] dark:text-white tracking-tight">
-          Visitor Inquiries &amp; Feedback
-        </h2>
-        <p className="text-xs sm:text-sm text-[#5F6650] dark:text-[#D4AFB9] max-w-lg mx-auto font-medium">
-          Have a question, inquiry, or feedback? Leave a public note below!
-        </p>
-
-        {isAdmin && (
+      {/* Admin Mode Badge (Only visible when logged in as Admin) */}
+      {isAdmin && (
+        <div className="text-center">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 text-[11px] font-bold">
             <Unlock className="w-3 h-3" />
             <span>Admin Mode Active • You can delete any comment</span>
           </div>
-        )}
-      </div>
+        </div>
+      )}
 
       {/* Error Message Banner */}
       {errorMessage && (
@@ -399,7 +396,7 @@ export default function Testimonials() {
               type="text"
               value={authorName}
               onChange={(e) => setAuthorName(e.target.value)}
-              placeholder="Your name or affiliation (optional)"
+              placeholder="Your name (optional)"
               className="px-3.5 py-2 rounded-xl bg-[#F7F0EB]/60 dark:bg-[#121018] text-xs text-[#2E3433] dark:text-white placeholder:text-[#5F6650]/70 dark:placeholder:text-[#D4AFB9]/60 border border-[#D5BFAE]/60 dark:border-[#3D3550] focus:outline-none focus:border-[#A96A75] dark:focus:border-[#FF8C42] w-full max-w-xs"
             />
 
@@ -442,7 +439,7 @@ export default function Testimonials() {
         </div>
       </form>
 
-      {/* Real Data Testimonials Display */}
+      {/* Testimonials List */}
       {comments.length > 0 ? (
         <div className="space-y-4">
           <div className="flex items-center justify-between">
