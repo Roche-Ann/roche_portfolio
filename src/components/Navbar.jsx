@@ -427,22 +427,23 @@ export default function Navbar({
               </button>
             </div>
 
-            {/* Subtle, faint, barely noticeable Search Bar */}
+            {/* Subtle, barely noticeable Search Bar at top of sidebar */}
             <div className="px-4 pt-3 pb-2">
               <div className="relative flex items-center">
-                <Search className="w-3.5 h-3.5 text-white/35 absolute left-3 pointer-events-none" />
+                <Search className="w-3.5 h-3.5 absolute left-3 pointer-events-none opacity-40 text-current" />
                 <input
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search..."
-                  className="w-full pl-8 pr-3 py-1.5 text-xs bg-white/[0.04] dark:bg-black/25 border border-white/10 rounded-lg text-white/80 placeholder:text-white/30 focus:outline-none focus:border-white/25 transition-all font-lato"
+                  className="w-full pl-8 pr-7 py-1.5 text-xs rounded-lg transition-all font-lato focus:outline-none search-input"
                   style={{ fontFamily: "'Lato', sans-serif" }}
                 />
                 {searchQuery && (
                   <button
+                    type="button"
                     onClick={() => setSearchQuery('')}
-                    className="absolute right-2.5 text-white/40 hover:text-white text-xs"
+                    className="absolute right-2.5 opacity-50 hover:opacity-100 text-xs cursor-pointer p-0.5"
                     aria-label="Clear search"
                   >
                     ×
@@ -580,6 +581,7 @@ export default function Navbar({
                         key={item.label}
                         onClick={() => {
                           setMobileMenuOpen(false);
+                          setSearchQuery('');
                           if (item.id === 'testimonials') {
                             if (onOpenTestimonials) {
                               onOpenTestimonials();
@@ -619,6 +621,7 @@ export default function Navbar({
                             key={proj.name}
                             onClick={() => {
                               setMobileMenuOpen(false);
+                              setSearchQuery('');
                               if (onSelectProject) {
                                 onSelectProject(proj.id);
                               } else {
@@ -634,6 +637,15 @@ export default function Navbar({
                           </button>
                         ))}
                       </div>
+                    </div>
+                  )}
+
+                  {/* No result found notice */}
+                  {filteredMenuItems.length === 0 && filteredProjects.length === 0 && (
+                    <div className="py-8 px-4 text-center">
+                      <p className="text-xs opacity-60 font-medium font-lato">
+                        No result found
+                      </p>
                     </div>
                   )}
                 </nav>

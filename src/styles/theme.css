@@ -260,6 +260,52 @@ html.theme-white footer {
   border-top-color: #E2E8E8 !important;
 }
 
+/* Sidebar Search Bar - Subtle & Barely Noticeable across all appearances */
+.search-input {
+  background-color: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #FFFFFF;
+}
+
+.search-input::placeholder {
+  color: rgba(255, 255, 255, 0.35);
+}
+
+.search-input:focus {
+  border-color: rgba(255, 255, 255, 0.3);
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+html.theme-white aside.sidebar-panel .search-input {
+  background-color: #F7F7F7 !important;
+  border: 1px solid #E2E8E8 !important;
+  color: #2E3A3A !important;
+}
+
+html.theme-white aside.sidebar-panel .search-input::placeholder {
+  color: #8A9A9A !important;
+}
+
+html.theme-white aside.sidebar-panel .search-input:focus {
+  border-color: #4F7A7A !important;
+  background-color: #FFFFFF !important;
+}
+
+html.dark aside.sidebar-panel .search-input {
+  background-color: rgba(0, 0, 0, 0.25) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  color: #FDF9F3 !important;
+}
+
+html.dark aside.sidebar-panel .search-input::placeholder {
+  color: rgba(212, 175, 185, 0.5) !important;
+}
+
+html.dark aside.sidebar-panel .search-input:focus {
+  border-color: #FF8C42 !important;
+  background-color: rgba(0, 0, 0, 0.4) !important;
+}
+
 /* Adaptive Social Icons */
 .social-icon {
   filter: brightness(0);
