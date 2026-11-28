@@ -12,7 +12,6 @@ import Testimonials from './pages/Testimonials';
 import Contact from './pages/Contact';
 import NotFound from './pages/NotFound';
 import ResumeModal from './components/ResumeModal';
-import TestimonialsModal from './components/Testimonials/TestimonialsModal';
 import AdminModal from './components/Admin/AdminModal';
 import ErrorBoundary from './components/Common/ErrorBoundary';
 import NetworkStatus from './components/Common/NetworkStatus';
@@ -104,7 +103,6 @@ export default function App() {
 
   const [projectFilter, setProjectFilter] = useState('all');
   const [isResumeOpen, setIsResumeOpen] = useState(false);
-  const [isTestimonialsOpen, setIsTestimonialsOpen] = useState(false);
   const [isAdminOpen, setIsAdminOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -246,7 +244,6 @@ export default function App() {
           toggleTheme={toggleTheme}
           mobileMenuOpen={mobileMenuOpen}
           setMobileMenuOpen={setMobileMenuOpen}
-          onOpenTestimonials={() => setIsTestimonialsOpen(true)}
           onSelectProject={(projectId) => {
             setProjectFilter(projectId);
             handlePageChange('projects');
@@ -292,12 +289,6 @@ export default function App() {
         <ResumeModal
           isOpen={isResumeOpen}
           onClose={() => setIsResumeOpen(false)}
-        />
-
-        {/* Fullscreen Testimonials Modal */}
-        <TestimonialsModal
-          isOpen={isTestimonialsOpen}
-          onClose={() => setIsTestimonialsOpen(false)}
         />
 
         {/* Admin Security & Audit Modal */}

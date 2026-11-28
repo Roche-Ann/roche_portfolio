@@ -23,6 +23,15 @@ const ALLOWED_EXTENSIONS = ['.jpg', '.jpeg', '.png', '.webp', '.pdf'];
 
 const SEED_COMMENTS = [
   {
+    id: 'cmt_vince_001',
+    name: 'Vince',
+    content: 'someone who is always proud of you! Keep shining, Roche! Outstanding work on your systems and portfolio.',
+    rating: 5,
+    attachment: null,
+    date: 'Nov 28, 2026, 5:50 AM',
+    created_at: 1795841400
+  },
+  {
     id: 'cmt_6b0a5c4a9dd59_797',
     name: 'cheche',
     content: 'this website is so good',
@@ -39,13 +48,31 @@ const SEED_COMMENTS = [
     attachment: null,
     date: 'Nov 28, 2026, 5:44 AM',
     created_at: 1795841068
+  },
+  {
+    id: 'cmt_6b0a56bd6c6521_055',
+    name: 'John Carlo Dela Cruz',
+    content: 'Mabuhay Roche-Ann! Outstanding system architecture and database design on the UMAN Project. Very clean code and responsive UI!',
+    rating: 5,
+    attachment: null,
+    date: 'Nov 28, 2026, 5:21 AM',
+    created_at: 1795840877
+  },
+  {
+    id: 'cmt_6b0a5283675284_266',
+    name: 'Engr. Alex Rivera',
+    content: 'Great portfolio Roche-Ann! Very impressed with your database normalization, security implementation, and project management skills.',
+    rating: 5,
+    attachment: null,
+    date: 'Nov 28, 2026, 5:03 AM',
+    created_at: 1795839795
   }
 ];
 
 export default function Testimonials() {
   const [comments, setComments] = useState(() => {
     try {
-      const saved = localStorage.getItem('roche_portfolio_comments_real');
+      const saved = localStorage.getItem('roche_portfolio_comments_real_v2');
       if (saved) {
         const parsed = JSON.parse(saved);
         if (Array.isArray(parsed) && parsed.length > 0) return parsed;
@@ -60,6 +87,7 @@ export default function Testimonials() {
   const [commentText, setCommentText] = useState('');
   const [authorName, setAuthorName] = useState('');
   const [rating, setRating] = useState(5);
+  const [hoverRating, setHoverRating] = useState(0);
   const [attachedFile, setAttachedFile] = useState(null);
   const [submitted, setSubmitted] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
@@ -77,7 +105,7 @@ export default function Testimonials() {
           setIsAdmin(true);
         }
         try {
-          localStorage.setItem('roche_portfolio_comments_real', JSON.stringify(res.data.data));
+          localStorage.setItem('roche_portfolio_comments_real_v2', JSON.stringify(res.data.data));
         } catch (e) {}
       }
     });
@@ -265,16 +293,16 @@ export default function Testimonials() {
     <div className="space-y-10 max-w-5xl mx-auto">
 
       {/* Header */}
-      <div className="text-center max-w-3xl mx-auto space-y-3">
+      <div className="text-center max-w-3xl mx-auto space-y-2">
         <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#5F6650]/15 dark:bg-[#3D3550] text-[#5F6650] dark:text-[#D4AFB9] text-xs font-bold uppercase tracking-wider">
           <Sparkles className="w-3.5 h-3.5 text-[#A96A75] dark:text-[#FF8C42]" />
           <span>Community &amp; Inquiries</span>
         </div>
-        <h1 className="text-3xl sm:text-5xl font-black text-[#2E3433] dark:text-white tracking-tight">
-          Testimonials
-        </h1>
+        <h2 className="text-2xl sm:text-3xl font-black text-[#2E3433] dark:text-white tracking-tight">
+          Visitor Inquiries &amp; Feedback
+        </h2>
         <p className="text-xs sm:text-sm text-[#5F6650] dark:text-[#D4AFB9] max-w-lg mx-auto font-medium">
-          For comments, questions, inquire, collaborations.
+          Have a question, inquiry, or feedback? Leave a public note below!
         </p>
 
         {isAdmin && (
@@ -306,9 +334,37 @@ export default function Testimonials() {
               setCommentText(e.target.value);
               if (errorMessage) setErrorMessage('');
             }}
-            placeholder="what's on your mind?"
+            placeholder="what's on your mind? write your inquiry, comment or feedback..."
             className="w-full p-4 rounded-2xl bg-[#F7F0EB]/60 dark:bg-[#121018] text-xs sm:text-sm text-[#2E3433] dark:text-white placeholder:text-[#5F6650]/70 dark:placeholder:text-[#D4AFB9]/60 border border-[#D5BFAE]/60 dark:border-[#3D3550] focus:outline-none focus:border-[#A96A75] dark:focus:border-[#FF8C42] resize-none"
           />
+        </div>
+
+        {/* Rating Selector */}
+        <div className="flex items-center gap-3 pt-1">
+          <span className="text-xs font-bold text-[#5F6650] dark:text-[#D4AFB9]">Rating:</span>
+          <div className="flex items-center gap-1">
+            {[1, 2, 3, 4, 5].map((star) => (
+              <button
+                key={star}
+                type="button"
+                onClick={() => setRating(star)}
+                onMouseEnter={() => setHoverRating(star)}
+                onMouseLeave={() => setHoverRating(0)}
+                className="p-1 text-amber-400 hover:scale-110 transition-transform cursor-pointer focus:outline-none"
+                title={`${star} Star${star > 1 ? 's' : ''}`}
+                aria-label={`Rate ${star} stars`}
+              >
+                <Star
+                  className={`w-4 h-4 sm:w-5 sm:h-5 ${
+                    (hoverRating || rating) >= star ? 'fill-current text-amber-400' : 'text-gray-300 dark:text-gray-600'
+                  }`}
+                />
+              </button>
+            ))}
+          </div>
+          <span className="text-xs font-semibold text-amber-500">
+            {rating} / 5
+          </span>
         </div>
 
         {/* Attached file preview chip */}

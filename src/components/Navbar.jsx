@@ -461,11 +461,6 @@ export default function Navbar({
                         onClick={() => {
                           setMobileMenuOpen(false);
                           setSearchQuery('');
-                          if (item.id === 'testimonials') {
-                            if (onOpenTestimonials) {
-                              onOpenTestimonials();
-                            }
-                          }
                           if (item.id === 'projects' && onSelectProject) {
                             onSelectProject('all');
                           }
