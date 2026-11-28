@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import smileImg from '../assets/roche-smile.PNG';
-import seriousImg from '../assets/roche-serious.PNG';
-import smirkImg from '../assets/roche-smirk.PNG';
+import smileImg from '../assets/roche-smile.png';
+import seriousImg from '../assets/roche-serious.png';
+import smirkImg from '../assets/roche-smirk.png';
 import SocialLinks from './Common/SocialLinks';
 
 const expressionMap = {
@@ -142,6 +142,23 @@ export default function Hero({ onOpenResume, onNavigateContact }) {
                 style={{
                   background: 'transparent',
                   filter: 'none',
+                }}
+                onError={(e) => {
+                  const target = e.currentTarget;
+                  const attempts = parseInt(target.dataset.attempts || '0', 10);
+                  target.dataset.attempts = String(attempts + 1);
+                  const expName = expression === 'smile' ? 'roche-smile' : expression === 'smirk' ? 'roche-smirk' : 'roche-serious';
+                  if (attempts === 0) {
+                    target.src = target.src.endsWith('.png')
+                      ? target.src.replace(/\.png$/i, '.PNG')
+                      : target.src.replace(/\.PNG$/i, '.png');
+                  } else if (attempts === 1) {
+                    target.src = `./assets/${expName}.png`;
+                  } else if (attempts === 2) {
+                    target.src = `./assets/${expName}.PNG`;
+                  } else if (attempts === 3) {
+                    target.src = `/assets/${expName}.png`;
+                  }
                 }}
               />
             </div>
