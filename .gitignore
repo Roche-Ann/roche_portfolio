@@ -7,3 +7,8 @@ yarn-debug.log*
 yarn-error.log*
 .vscode/
 .idea/
+
+# Dynamic backend data files (managed by live server)
+data/*.json
+data/audit_log.json
+data/comments.json
