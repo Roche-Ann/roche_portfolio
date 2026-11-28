@@ -24,12 +24,12 @@ const ALLOWED_EXTENSIONS = ['.jpg', '.jpeg', '.png', '.webp', '.pdf'];
 const SEED_COMMENTS = [
   {
     id: 'cmt_vince_001',
-    name: 'Vince',
-    content: 'Someone who is always proud of you! Keep up the great work and keep reaching for your dreams.',
+    name: 'vince',
+    content: 'someone who is always proud',
     rating: 5,
     attachment: null,
-    date: 'Nov 28, 2026, 5:50 AM',
-    created_at: 1795841400
+    date: 'Nov 28, 2026, 5:48 AM',
+    created_at: 1795841300
   },
   {
     id: 'cmt_6b0a5c4a9dd59_797',
@@ -48,37 +48,17 @@ const SEED_COMMENTS = [
     attachment: null,
     date: 'Nov 28, 2026, 5:44 AM',
     created_at: 1795841068
-  },
-  {
-    id: 'cmt_6b0a56bd6c6521_055',
-    name: 'John Carlo Dela Cruz',
-    content: 'Mabuhay Roche-Ann! Outstanding system architecture and database design on the UMAN Project. Very clean code and responsive UI!',
-    rating: 5,
-    attachment: null,
-    date: 'Nov 28, 2026, 5:21 AM',
-    created_at: 1795840877
-  },
-  {
-    id: 'cmt_6b0a5283675284_266',
-    name: 'Engr. Alex Rivera',
-    content: 'Great portfolio Roche-Ann! Very impressed with your database normalization, security implementation, and project management skills.',
-    rating: 5,
-    attachment: null,
-    date: 'Nov 28, 2026, 5:03 AM',
-    created_at: 1795839795
   }
 ];
 
 export default function Testimonials() {
   const [comments, setComments] = useState(() => {
     try {
-      const saved = localStorage.getItem('roche_portfolio_comments_final');
+      const saved = localStorage.getItem('roche_portfolio_testimonials_v1');
       if (saved) {
         const parsed = JSON.parse(saved);
         if (Array.isArray(parsed) && parsed.length > 0) {
-          const existingIds = new Set(parsed.map(c => c.id));
-          const missing = SEED_COMMENTS.filter(s => !existingIds.has(s.id));
-          return [...parsed, ...missing];
+          return parsed;
         }
       }
     } catch (e) {
@@ -104,16 +84,12 @@ export default function Testimonials() {
     safeFetch('./api/comments.php').then((res) => {
       if (!mounted) return;
       if (res.ok && Array.isArray(res.data?.data) && res.data.data.length > 0) {
-        const fetched = res.data.data;
-        const fetchedIds = new Set(fetched.map(c => c.id));
-        const missing = SEED_COMMENTS.filter(s => !fetchedIds.has(s.id));
-        const combined = [...fetched, ...missing];
-        setComments(combined);
+        setComments(res.data.data);
         if (res.data.is_admin) {
           setIsAdmin(true);
         }
         try {
-          localStorage.setItem('roche_portfolio_comments_final', JSON.stringify(combined));
+          localStorage.setItem('roche_portfolio_testimonials_v1', JSON.stringify(res.data.data));
         } catch (e) {}
       }
     });
@@ -225,7 +201,7 @@ export default function Testimonials() {
         const updated = [newEntry, ...comments.filter(c => c.id !== newEntry.id)];
         setComments(updated);
         try {
-          localStorage.setItem('roche_portfolio_comments_final', JSON.stringify(updated));
+          localStorage.setItem('roche_portfolio_testimonials_v1', JSON.stringify(updated));
         } catch (ignore) {}
       } else {
         // Fallback to local state if backend API is offline
@@ -240,7 +216,7 @@ export default function Testimonials() {
         const updated = [fallback, ...comments];
         setComments(updated);
         try {
-          localStorage.setItem('roche_portfolio_comments_final', JSON.stringify(updated));
+          localStorage.setItem('roche_portfolio_testimonials_v1', JSON.stringify(updated));
         } catch (ignore) {}
       }
 
@@ -287,7 +263,7 @@ export default function Testimonials() {
         setComments(updated);
         if (password) setIsAdmin(true);
         try {
-          localStorage.setItem('roche_portfolio_comments_final', JSON.stringify(updated));
+          localStorage.setItem('roche_portfolio_testimonials_v1', JSON.stringify(updated));
         } catch (ignore) {}
       } else {
         alert(res.data?.message || 'Failed to delete comment. Incorrect admin credentials.');
