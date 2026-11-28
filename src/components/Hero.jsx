@@ -5,19 +5,19 @@ import smirkImg from '../assets/roche-smirk.png';
 import SocialLinks from './Common/SocialLinks';
 
 const expressionMap = {
-  smile: smileImg,
   serious: seriousImg,
+  smile: smileImg,
   smirk: smirkImg,
 };
 
-const CLICK_CYCLE = ['smile', 'serious', 'smirk'];
+const CLICK_CYCLE = ['serious', 'smile', 'smirk'];
 
 export default function Hero({ onOpenResume, onNavigateContact }) {
   const [typedName, setTypedName] = useState('');
   const fullName = 'Roche-Ann P. Mapait';
 
-  // Profile Expression State: starts on smile face as requested
-  const [expression, setExpression] = useState('smile');
+  // Profile Expression State: starts on serious face as requested
+  const [expression, setExpression] = useState('serious');
   const [hasScrolled, setHasScrolled] = useState(false);
 
   // Typing Animation
@@ -51,7 +51,7 @@ export default function Hero({ onOpenResume, onNavigateContact }) {
     });
   };
 
-  const currentImgSrc = expressionMap[expression] || smileImg;
+  const currentImgSrc = expressionMap[expression] || seriousImg;
 
   return (
     <section className="relative pt-12 pb-20 md:pt-16 md:pb-28 overflow-hidden bg-transparent transition-colors">
