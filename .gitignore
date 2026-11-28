@@ -10,5 +10,5 @@ yarn-error.log*
 
 # Dynamic backend data files (managed by live server)
 data/*.json
+!data/comments.json
 data/audit_log.json
-data/comments.json

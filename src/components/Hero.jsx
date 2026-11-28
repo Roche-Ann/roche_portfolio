@@ -5,19 +5,19 @@ import smirkImg from '../assets/roche-smirk.png';
 import SocialLinks from './Common/SocialLinks';
 
 const expressionMap = {
-  serious: seriousImg,
   smile: smileImg,
+  serious: seriousImg,
   smirk: smirkImg,
 };
 
-const CLICK_CYCLE = ['serious', 'smile', 'smirk'];
+const CLICK_CYCLE = ['smile', 'serious', 'smirk'];
 
 export default function Hero({ onOpenResume, onNavigateContact }) {
   const [typedName, setTypedName] = useState('');
   const fullName = 'Roche-Ann P. Mapait';
 
-  // Profile Expression State: starts on serious face as requested
-  const [expression, setExpression] = useState('serious');
+  // Profile Expression State: starts on smile face as requested
+  const [expression, setExpression] = useState('smile');
   const [hasScrolled, setHasScrolled] = useState(false);
 
   // Typing Animation
@@ -42,18 +42,6 @@ export default function Hero({ onOpenResume, onNavigateContact }) {
     });
   }, []);
 
-  // Scroll detection: When user starts scrolling, transition to serious
-  useEffect(() => {
-    const handleScroll = () => {
-      if (window.scrollY > 15 && !hasScrolled) {
-        setHasScrolled(true);
-        setExpression('serious');
-      }
-    };
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, [hasScrolled]);
-
   // Click handler: cycle through the expressions (all hands down)
   const handlePictureClick = () => {
     setExpression((prev) => {
@@ -63,7 +51,7 @@ export default function Hero({ onOpenResume, onNavigateContact }) {
     });
   };
 
-  const currentImgSrc = expressionMap[expression] || seriousImg;
+  const currentImgSrc = expressionMap[expression] || smileImg;
 
   return (
     <section className="relative pt-12 pb-20 md:pt-16 md:pb-28 overflow-hidden bg-transparent transition-colors">
@@ -136,6 +124,7 @@ export default function Hero({ onOpenResume, onNavigateContact }) {
               aria-label="Profile Picture (Click to change expression)"
             >
               <img
+                key={expression}
                 src={currentImgSrc}
                 alt="Roche-Ann P. Mapait"
                 className="w-full h-auto object-contain select-none"
@@ -147,15 +136,13 @@ export default function Hero({ onOpenResume, onNavigateContact }) {
                   const target = e.currentTarget;
                   const attempts = parseInt(target.dataset.attempts || '0', 10);
                   target.dataset.attempts = String(attempts + 1);
-                  const expName = expression === 'smile' ? 'roche-smile' : expression === 'smirk' ? 'roche-smirk' : 'roche-serious';
+                  const expName = expression === 'serious' ? 'roche-serious' : expression === 'smirk' ? 'roche-smirk' : 'roche-smile';
                   if (attempts === 0) {
-                    target.src = target.src.endsWith('.png')
-                      ? target.src.replace(/\.png$/i, '.PNG')
-                      : target.src.replace(/\.PNG$/i, '.png');
-                  } else if (attempts === 1) {
                     target.src = `./assets/${expName}.png`;
-                  } else if (attempts === 2) {
+                  } else if (attempts === 1) {
                     target.src = `./assets/${expName}.PNG`;
+                  } else if (attempts === 2) {
+                    target.src = `assets/${expName}.png`;
                   } else if (attempts === 3) {
                     target.src = `/assets/${expName}.png`;
                   }

@@ -21,6 +21,29 @@ const COMMENTS_FILE = __DIR__ . '/../data/comments.json';
 const MAX_COMMENTS = 200;
 const SESSION_TIMEOUT_SECONDS = 900;
 
+const DEFAULT_COMMENTS = [
+    [
+        'id' => 'cmt_6b0a5c4a9dd59_797',
+        'name' => 'cheche',
+        'content' => 'this website is so good',
+        'rating' => 5,
+        'attachment' => null,
+        'date' => 'Nov 28, 2026, 5:44 AM',
+        'created_at' => 1795841098,
+        'ip' => '::1'
+    ],
+    [
+        'id' => 'cmt_6b0a5c2c61fd3_121',
+        'name' => 'Anonymous',
+        'content' => 'this is great',
+        'rating' => 5,
+        'attachment' => null,
+        'date' => 'Nov 28, 2026, 5:44 AM',
+        'created_at' => 1795841068,
+        'ip' => '::1'
+    ]
+];
+
 function is_admin_session(): bool {
     if (isset($_SESSION['authenticated']) && $_SESSION['authenticated'] === true) {
         if (isset($_SESSION['last_activity'])) {
@@ -36,12 +59,20 @@ function is_admin_session(): bool {
 
 function get_comments_data(): array {
     if (!file_exists(COMMENTS_FILE)) {
-        return [];
+        save_comments_data(DEFAULT_COMMENTS);
+        return DEFAULT_COMMENTS;
     }
     $raw = @file_get_contents(COMMENTS_FILE);
-    if (!$raw) return [];
+    if (!$raw) {
+        save_comments_data(DEFAULT_COMMENTS);
+        return DEFAULT_COMMENTS;
+    }
     $data = json_decode($raw, true);
-    return is_array($data) ? $data : [];
+    if (!is_array($data) || empty($data)) {
+        save_comments_data(DEFAULT_COMMENTS);
+        return DEFAULT_COMMENTS;
+    }
+    return $data;
 }
 
 function save_comments_data(array $comments): bool {

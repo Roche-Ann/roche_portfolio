@@ -21,15 +21,39 @@ import { sanitizeInput, isValidName, safeFetch } from '../../utils/apiClient';
 const ALLOWED_MIME_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'application/pdf'];
 const ALLOWED_EXTENSIONS = ['.jpg', '.jpeg', '.png', '.webp', '.pdf'];
 
+const SEED_COMMENTS = [
+  {
+    id: 'cmt_6b0a5c4a9dd59_797',
+    name: 'cheche',
+    content: 'this website is so good',
+    rating: 5,
+    attachment: null,
+    date: 'Nov 28, 2026, 5:44 AM',
+    created_at: 1795841098
+  },
+  {
+    id: 'cmt_6b0a5c2c61fd3_121',
+    name: 'Anonymous',
+    content: 'this is great',
+    rating: 5,
+    attachment: null,
+    date: 'Nov 28, 2026, 5:44 AM',
+    created_at: 1795841068
+  }
+];
+
 export default function Testimonials() {
   const [comments, setComments] = useState(() => {
     try {
       const saved = localStorage.getItem('roche_portfolio_comments_real');
-      if (saved) return JSON.parse(saved);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+      }
     } catch (e) {
       console.error('Error loading comments:', e);
     }
-    return [];
+    return SEED_COMMENTS;
   });
 
   const [isAdmin, setIsAdmin] = useState(false);
@@ -47,7 +71,7 @@ export default function Testimonials() {
     let mounted = true;
     safeFetch('./api/comments.php').then((res) => {
       if (!mounted) return;
-      if (res.ok && Array.isArray(res.data?.data)) {
+      if (res.ok && Array.isArray(res.data?.data) && res.data.data.length > 0) {
         setComments(res.data.data);
         if (res.data.is_admin) {
           setIsAdmin(true);
