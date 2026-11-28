@@ -167,22 +167,36 @@ html.theme-white [class*="border-[#3D3550]"] {
 
 /* 7. Glassmorphism Sidebar */
 aside.sidebar-panel {
-  backdrop-filter: blur(24px) saturate(180%) !important;
-  -webkit-backdrop-filter: blur(24px) saturate(180%) !important;
+  backdrop-filter: blur(20px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
 }
 
 html.theme-white aside.sidebar-panel {
-  background-color: rgba(255, 255, 255, 0.72) !important;
+  background-color: rgba(255, 255, 255, 0.10) !important;
   color: #2E3A3A !important;
-  border-right: 1px solid rgba(255, 255, 255, 0.6) !important;
-  box-shadow: 10px 0 40px rgba(0, 0, 0, 0.1), inset -1px 0 0 rgba(255, 255, 255, 0.5) !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.35) !important;
+  box-shadow: 10px 0 40px rgba(0, 0, 0, 0.25), inset -1px 0 0 rgba(255, 255, 255, 0.4) !important;
+}
+
+html.theme-earthy aside.sidebar-panel {
+  background-color: rgba(253, 249, 243, 0.16) !important;
+  color: #2E3433 !important;
+  border-right: 1px solid rgba(213, 191, 174, 0.35) !important;
+  box-shadow: 10px 0 40px rgba(0, 0, 0, 0.25) !important;
+}
+
+html.dark aside.sidebar-panel {
+  background-color: rgba(18, 16, 24, 0.45) !important;
+  color: #FFFFFF !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.15) !important;
+  box-shadow: 10px 0 40px rgba(0, 0, 0, 0.5) !important;
 }
 
 html.theme-white aside.sidebar-panel .border-b,
 html.theme-white aside.sidebar-panel .border-t,
 html.theme-white aside.sidebar-panel [class*="border-[#5F6650]"],
 html.theme-white aside.sidebar-panel .border-white\/10 {
-  border-color: rgba(234, 239, 239, 0.6) !important;
+  border-color: rgba(255, 255, 255, 0.25) !important;
 }
 
 html.theme-white aside.sidebar-panel button {
@@ -190,13 +204,13 @@ html.theme-white aside.sidebar-panel button {
 }
 
 html.theme-white aside.sidebar-panel button:hover {
-  background-color: rgba(255, 255, 255, 0.5) !important;
+  background-color: rgba(255, 255, 255, 0.2) !important;
   color: #4F7A7A !important;
 }
 
 html.theme-white aside.sidebar-panel input {
-  background-color: rgba(255, 255, 255, 0.65) !important;
-  border: 1px solid rgba(226, 232, 232, 0.8) !important;
+  background-color: rgba(255, 255, 255, 0.3) !important;
+  border: 1px solid rgba(255, 255, 255, 0.5) !important;
   color: #2E3A3A !important;
   backdrop-filter: blur(8px) !important;
   -webkit-backdrop-filter: blur(8px) !important;
@@ -278,8 +292,8 @@ html.theme-white footer {
 }
 
 html.theme-white aside.sidebar-panel .search-input {
-  background-color: rgba(255, 255, 255, 0.65) !important;
-  border: 1px solid rgba(226, 232, 232, 0.8) !important;
+  background-color: rgba(255, 255, 255, 0.3) !important;
+  border: 1px solid rgba(255, 255, 255, 0.5) !important;
   color: #2E3A3A !important;
   backdrop-filter: blur(8px) !important;
   -webkit-backdrop-filter: blur(8px) !important;
