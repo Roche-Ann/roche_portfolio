@@ -87,11 +87,6 @@ body {
    ======================================================== */
 
 /* 1. Canvas & Backgrounds: Pure White #FFFFFF */
-body,
-.min-h-screen,
-.view-fade,
-main,
-section,
 html.theme-white body,
 html.theme-white .min-h-screen,
 html.theme-white .view-fade,

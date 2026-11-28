@@ -5,6 +5,11 @@ import {
   Search,
   X,
   Heart,
+  Sun,
+  Moon,
+  ChevronLeft,
+  ChevronRight,
+  Check,
 } from 'lucide-react';
 import logoImg from '../assets/logo-navbar.png';
 
@@ -49,12 +54,17 @@ const IconCert = ({ className = "w-4 h-4" }) => (
 export default function Navbar({
   activePage,
   setActivePage,
+  theme = 'white',
+  setTheme,
+  isDark = false,
+  toggleTheme,
   mobileMenuOpen,
   setMobileMenuOpen,
   onOpenTestimonials,
   onSelectProject,
 }) {
   const [searchQuery, setSearchQuery] = useState('');
+  const [appearanceViewOpen, setAppearanceViewOpen] = useState(false);
 
   // Left sidebar menu items in EXACT requested order:
   // Home, About, Skills, Projects, Experiences, Certifications, Hobbies, Services, Testimonials, Contact
@@ -63,61 +73,61 @@ export default function Navbar({
       id: 'home',
       label: 'Home',
       page: 'home',
-      icon: <Home className="w-4 h-4 text-[#4F7A7A]" />,
+      icon: <Home className="w-4 h-4 text-[#4F7A7A] dark:text-[#FF8C42]" />,
     },
     {
       id: 'about',
       label: 'About',
       page: 'about',
-      icon: <IconAbout className="w-4 h-4 text-[#4F7A7A]" />,
+      icon: <IconAbout className="w-4 h-4 text-[#4F7A7A] dark:text-[#FF8C42]" />,
     },
     {
       id: 'skills',
       label: 'Skills',
       page: 'skills',
-      icon: <IconComputer className="w-4 h-4 text-[#4F7A7A]" />,
+      icon: <IconComputer className="w-4 h-4 text-[#4F7A7A] dark:text-[#4E6E5D]" />,
     },
     {
       id: 'projects',
       label: 'Projects',
       page: 'projects',
-      icon: <IconProjects className="w-4 h-4 text-[#4F7A7A]" />,
+      icon: <IconProjects className="w-4 h-4 text-[#4F7A7A] dark:text-[#FF8C42]" />,
     },
     {
       id: 'experiences',
       label: 'Experiences',
       page: 'experiences',
-      icon: <Briefcase className="w-4 h-4 text-[#4F7A7A]" />,
+      icon: <Briefcase className="w-4 h-4 text-[#4F7A7A] dark:text-[#D4AFB9]" />,
     },
     {
       id: 'certifications',
       label: 'Certifications',
       page: 'certifications',
-      icon: <IconCert className="w-4 h-4 text-[#4F7A7A]" />,
+      icon: <IconCert className="w-4 h-4 text-[#4F7A7A] dark:text-[#FF8C42]" />,
     },
     {
       id: 'hobbies',
       label: 'Hobbies',
       page: 'hobbies',
-      icon: <Heart className="w-4 h-4 text-[#4F7A7A]" />,
+      icon: <Heart className="w-4 h-4 text-[#4F7A7A] dark:text-[#FF8C42]" />,
     },
     {
       id: 'services',
       label: 'Services',
       page: 'services',
-      icon: <IconComputer className="w-4 h-4 text-[#4F7A7A]" />,
+      icon: <IconComputer className="w-4 h-4 text-[#4F7A7A] dark:text-[#4E6E5D]" />,
     },
     {
       id: 'testimonials',
       label: 'Testimonials',
       page: 'testimonials',
-      icon: <IconTestimonials className="w-4 h-4 text-[#4F7A7A]" />,
+      icon: <IconTestimonials className="w-4 h-4 text-[#4F7A7A] dark:text-[#FF8C42]" />,
     },
     {
       id: 'contact',
       label: 'Contact',
       page: 'contact',
-      icon: <IconContacts className="w-4 h-4 text-[#4F7A7A]" />,
+      icon: <IconContacts className="w-4 h-4 text-[#4F7A7A] dark:text-[#FF8C42]" />,
     },
   ];
 
@@ -170,6 +180,7 @@ export default function Navbar({
       `}</style>
 
       {/* FLOATING LOGO PICTURE (Top-Left Corner) - acts as Home button & sidebar opener */}
+      {/* NO floating switch appearance in top-right! Kept strictly in navbar/sidebar */}
       <div className="fixed top-3 left-3 sm:top-5 sm:left-5 z-40">
         <button
           type="button"
@@ -215,24 +226,49 @@ export default function Navbar({
             aria-hidden="true"
           />
 
-          {/* Left Sidebar Panel - Clean White with Main Teal / Deep Teal Accents */}
+          {/* Left Sidebar Panel */}
           <aside
-            className="slide-in-left fixed top-0 left-0 bottom-0 z-50 w-72 sm:w-80 bg-white text-[#2E3A3A] shadow-2xl flex flex-col border-r border-[#E2E8E8] overflow-y-auto transition-colors font-navbar sidebar-panel"
+            className="slide-in-left fixed top-0 left-0 bottom-0 z-50 w-72 sm:w-80 bg-white dark:bg-[#1E1A29] text-[#2E3A3A] dark:text-white shadow-2xl flex flex-col border-r border-[#E2E8E8] dark:border-[#3D3550] overflow-y-auto transition-colors font-navbar sidebar-panel"
             style={{ fontFamily: "'Delius', 'Lato', 'Science Gothic', 'Space Mono', sans-serif" }}
             role="dialog"
             aria-label="Left Sidebar Menu"
           >
-            {/* Top of Sidebar: ONLY picture with circle like 3D - IS the Home button */}
-            <div className="relative pt-6 pb-4 flex flex-col items-center justify-center border-b border-[#EAEFEF]">
+            {/* 1. SEARCH BAR AT THE VERY TOP OF THE SIDEBAR (ABOVE THE PICTURE) */}
+            <div className="p-3.5 pb-2.5 border-b border-[#EAEFEF] dark:border-white/10">
+              <div className="relative flex items-center">
+                <Search className="w-3.5 h-3.5 absolute left-3 pointer-events-none text-[#5A6B6B]/60 dark:text-white/40" />
+                <input
+                  type="text"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="Search..."
+                  className="w-full pl-8 pr-7 py-1.5 text-xs rounded-lg bg-[#F7F7F7] dark:bg-white/5 border border-[#E2E8E8] dark:border-white/10 text-[#2E3A3A] dark:text-white placeholder-[#5A6B6B]/60 dark:placeholder-white/40 transition-all font-lato focus:outline-none focus:border-[#4F7A7A] search-input"
+                  style={{ fontFamily: "'Lato', sans-serif" }}
+                />
+                {searchQuery && (
+                  <button
+                    type="button"
+                    onClick={() => setSearchQuery('')}
+                    className="absolute right-2.5 text-[#5A6B6B]/60 hover:text-[#2E3A3A] dark:text-white/50 dark:hover:text-white text-xs cursor-pointer p-0.5"
+                    aria-label="Clear search"
+                  >
+                    ×
+                  </button>
+                )}
+              </div>
+            </div>
+
+            {/* 2. PICTURE BELOW SEARCH BAR (Acts as Home button) */}
+            <div className="relative pt-4 pb-4 flex flex-col items-center justify-center border-b border-[#EAEFEF] dark:border-white/10">
               {/* Subtle Close Button in Upper Corner */}
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(false)}
-                className="absolute top-3.5 right-3.5 p-1.5 rounded-lg text-[#5A6B6B]/60 hover:text-[#2E3A3A] hover:bg-[#F7F7F7] transition-colors cursor-pointer"
+                className="absolute top-2.5 right-3 p-1.5 rounded-lg text-[#5A6B6B]/60 hover:text-[#2E3A3A] dark:text-white/50 dark:hover:text-white hover:bg-[#F7F7F7] dark:hover:bg-white/10 transition-colors cursor-pointer"
                 title="Close sidebar"
                 aria-label="Close sidebar"
               >
-                <X className="w-5 h-5" />
+                <X className="w-4 h-4" />
               </button>
 
               {/* Logo Picture with circle like 3D - IS the Home button */}
@@ -274,110 +310,239 @@ export default function Navbar({
               </button>
             </div>
 
-            {/* Subtle, barely noticeable Search Bar at top of sidebar */}
-            <div className="px-4 pt-3 pb-2">
-              <div className="relative flex items-center">
-                <Search className="w-3.5 h-3.5 absolute left-3 pointer-events-none text-[#5A6B6B]/50" />
-                <input
-                  type="text"
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search..."
-                  className="w-full pl-8 pr-7 py-1.5 text-xs rounded-lg bg-[#F7F7F7] border border-[#E2E8E8] text-[#2E3A3A] placeholder-[#5A6B6B]/60 transition-all font-lato focus:outline-none focus:border-[#4F7A7A] search-input"
-                  style={{ fontFamily: "'Lato', sans-serif" }}
-                />
-                {searchQuery && (
+            {/* 3. MAIN MENU CONTENT OR SWITCH APPEARANCE VIEW (Matching uploaded image) */}
+            {appearanceViewOpen ? (
+              <div className="flex-1 flex flex-col p-4 animate-in fade-in duration-150">
+                {/* Switch appearance Card matching the user's uploaded screenshot */}
+                <div className="bg-white dark:bg-[#1E1A29] rounded-2xl border border-gray-100 dark:border-white/10 shadow-lg p-3.5 space-y-3">
+                  {/* Header: Blue boxed back button, title, and Sun/Moon icon */}
+                  <div className="flex items-center justify-between pb-3 border-b border-gray-100 dark:border-white/10">
+                    <div className="flex items-center gap-2.5">
+                      <button
+                        type="button"
+                        onClick={() => setAppearanceViewOpen(false)}
+                        className="p-1 rounded-md border border-sky-400/60 bg-sky-50 dark:bg-sky-500/10 text-sky-500 hover:bg-sky-100 transition-colors cursor-pointer flex items-center justify-center"
+                        title="Back to menu"
+                        aria-label="Back to menu"
+                      >
+                        <ChevronLeft className="w-4 h-4" />
+                      </button>
+                      <span className="font-bold text-sm tracking-tight text-gray-900 dark:text-white font-lato" style={{ fontFamily: "'Lato', sans-serif" }}>
+                        Switch appearance
+                      </span>
+                    </div>
+                    <div className="text-gray-700 dark:text-gray-300">
+                      {isDark ? <Moon className="w-4 h-4 text-[#FF8C42]" /> : <Sun className="w-4 h-4 text-gray-800" />}
+                    </div>
+                  </div>
+
+                  {/* Dark mode toggle row matching screenshot */}
+                  <div className="flex items-center justify-between py-2 px-1">
+                    <span className="text-xs font-semibold text-gray-800 dark:text-white/90">
+                      Dark mode
+                    </span>
+                    <button
+                      type="button"
+                      onClick={toggleTheme}
+                      className={`w-11 h-6 rounded-full p-0.5 transition-colors flex items-center cursor-pointer ${
+                        isDark ? 'bg-[#3E8E8E]' : 'bg-gray-300 dark:bg-gray-600'
+                      }`}
+                      aria-label="Toggle dark mode"
+                    >
+                      <div
+                        className={`w-5 h-5 rounded-full bg-white shadow-md transform transition-transform duration-200 ${
+                          isDark ? 'translate-x-5' : 'translate-x-0'
+                        }`}
+                      />
+                    </button>
+                  </div>
+
+                  {/* Theme Presets Selection */}
+                  <div className="pt-2 border-t border-gray-100 dark:border-white/10 space-y-1.5">
+                    <div className="text-[10px] font-bold uppercase tracking-wider text-[#5A6B6B] dark:text-[#D4AFB9] mb-1 font-space-mono">
+                      Appearance Modes
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => setTheme('white')}
+                      className={`w-full flex items-center justify-between p-2.5 rounded-xl text-left text-xs transition-all cursor-pointer ${
+                        theme === 'white'
+                          ? 'bg-[#3E8E8E]/10 border border-[#3E8E8E] text-[#2E3A3A] dark:text-white font-bold'
+                          : 'bg-gray-50 dark:bg-white/5 border border-transparent text-[#5A6B6B] dark:text-white/80 hover:bg-gray-100 dark:hover:bg-white/10'
+                      }`}
+                    >
+                      <div className="flex items-center gap-2.5">
+                        <span className="w-4 h-4 rounded-full bg-white border border-gray-300 shadow-inner" />
+                        <div>
+                          <div className="font-bold text-xs text-[#2E3A3A] dark:text-white">Plain White Appearance</div>
+                          <div className="text-[10px] text-[#5A6B6B] dark:text-white/50 font-normal">Clean pure white (#FFFFFF)</div>
+                        </div>
+                      </div>
+                      {theme === 'white' && <Check className="w-4 h-4 text-[#3E8E8E]" />}
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => setTheme('earthy')}
+                      className={`w-full flex items-center justify-between p-2.5 rounded-xl text-left text-xs transition-all cursor-pointer ${
+                        theme === 'earthy'
+                          ? 'bg-[#A96A75]/15 border border-[#A96A75] text-[#2E3A3A] dark:text-white font-bold'
+                          : 'bg-gray-50 dark:bg-white/5 border border-transparent text-[#5A6B6B] dark:text-white/80 hover:bg-gray-100 dark:hover:bg-white/10'
+                      }`}
+                    >
+                      <div className="flex items-center gap-2.5">
+                        <span className="w-4 h-4 rounded-full bg-[#F7F0EB] border border-gray-300 shadow-inner" />
+                        <div>
+                          <div className="font-bold text-xs text-[#2E3A3A] dark:text-white">Earthy Light Mode</div>
+                          <div className="text-[10px] text-[#5A6B6B] dark:text-white/50 font-normal">Warm natural beige (#F7F0EB)</div>
+                        </div>
+                      </div>
+                      {theme === 'earthy' && <Check className="w-4 h-4 text-[#A96A75]" />}
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => setTheme('dark')}
+                      className={`w-full flex items-center justify-between p-2.5 rounded-xl text-left text-xs transition-all cursor-pointer ${
+                        theme === 'dark'
+                          ? 'bg-[#FF8C42]/15 border border-[#FF8C42] text-[#2E3A3A] dark:text-white font-bold'
+                          : 'bg-gray-50 dark:bg-white/5 border border-transparent text-[#5A6B6B] dark:text-white/80 hover:bg-gray-100 dark:hover:bg-white/10'
+                      }`}
+                    >
+                      <div className="flex items-center gap-2.5">
+                        <span className="w-4 h-4 rounded-full bg-[#121018] border border-white/30 shadow-inner" />
+                        <div>
+                          <div className="font-bold text-xs text-[#2E3A3A] dark:text-white">Sunset Dark Mode</div>
+                          <div className="text-[10px] text-[#5A6B6B] dark:text-white/50 font-normal">Deep night &amp; sunset glow</div>
+                        </div>
+                      </div>
+                      {theme === 'dark' && <Check className="w-4 h-4 text-[#FF8C42]" />}
+                    </button>
+                  </div>
+                </div>
+
+                {/* Back to navigation button at bottom */}
+                <div className="mt-auto pt-4">
                   <button
                     type="button"
-                    onClick={() => setSearchQuery('')}
-                    className="absolute right-2.5 text-[#5A6B6B]/60 hover:text-[#2E3A3A] text-xs cursor-pointer p-0.5"
-                    aria-label="Clear search"
+                    onClick={() => setAppearanceViewOpen(false)}
+                    className="w-full py-2.5 rounded-xl bg-gray-100 dark:bg-white/5 hover:bg-gray-200 dark:hover:bg-white/10 text-xs font-bold text-[#2E3A3A] dark:text-white transition-colors cursor-pointer flex items-center justify-center gap-2"
                   >
-                    ×
+                    <ChevronLeft className="w-4 h-4" />
+                    <span>Back to Navigation</span>
                   </button>
-                )}
+                </div>
               </div>
-            </div>
-
-            {/* Navigation Menu in requested order */}
-            <nav className="flex-1 px-3 py-2 space-y-1 overflow-y-auto">
-              {filteredMenuItems.map((item) => {
-                const isActive = activePage === item.page;
-                return (
-                  <button
-                    key={item.label}
-                    onClick={() => {
-                      setMobileMenuOpen(false);
-                      setSearchQuery('');
-                      if (item.id === 'testimonials') {
-                        if (onOpenTestimonials) {
-                          onOpenTestimonials();
-                        }
-                      }
-                      if (item.id === 'projects' && onSelectProject) {
-                        onSelectProject('all');
-                      }
-                      setActivePage(item.page);
-                      window.scrollTo({ top: 0, behavior: 'smooth' });
-                    }}
-                    className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-[15px] font-semibold transition-all cursor-pointer text-left font-delius tracking-wide ${
-                      isActive
-                        ? 'bg-[#3E8E8E] text-white border-l-4 border-[#F5A06A] font-bold shadow-sm'
-                        : 'text-[#2E3A3A] hover:bg-[#F7F7F7] hover:text-[#4F7A7A]'
-                    }`}
-                    style={{ fontFamily: "'Delius', cursive" }}
-                  >
-                    <span className={isActive ? 'text-white' : 'text-[#4F7A7A]'}>
-                      {item.icon}
-                    </span>
-                    <span>{item.label}</span>
-                  </button>
-                );
-              })}
-
-              {/* Below menu: Projects list with small colored dots */}
-              {filteredProjects.length > 0 && (
-                <div className="pt-4 mt-3 border-t border-[#EAEFEF]">
-                  <div
-                    className="px-3.5 pb-2 text-[11px] font-bold uppercase tracking-widest text-[#4F7A7A] font-space-mono"
-                    style={{ fontFamily: "'Space Mono', monospace" }}
-                  >
-                    Projects
-                  </div>
-                  <div className="space-y-1">
-                    {filteredProjects.map((proj) => (
+            ) : (
+              <>
+                {/* Navigation Menu in requested order */}
+                <nav className="flex-1 px-3 py-2 space-y-1 overflow-y-auto">
+                  {filteredMenuItems.map((item) => {
+                    const isActive = activePage === item.page;
+                    return (
                       <button
-                        key={proj.name}
+                        key={item.label}
                         onClick={() => {
                           setMobileMenuOpen(false);
                           setSearchQuery('');
-                          if (onSelectProject) {
-                            onSelectProject(proj.id);
-                          } else {
-                            setActivePage('projects');
+                          if (item.id === 'testimonials') {
+                            if (onOpenTestimonials) {
+                              onOpenTestimonials();
+                            }
                           }
+                          if (item.id === 'projects' && onSelectProject) {
+                            onSelectProject('all');
+                          }
+                          setActivePage(item.page);
                           window.scrollTo({ top: 0, behavior: 'smooth' });
                         }}
-                        className="w-full flex items-center gap-2.5 px-3.5 py-2 rounded-lg text-sm font-medium text-[#5A6B6B] hover:text-[#2E3A3A] hover:bg-[#F7F7F7] transition-colors cursor-pointer text-left font-delius"
+                        className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-[15px] font-semibold transition-all cursor-pointer text-left font-delius tracking-wide ${
+                          isActive
+                            ? 'bg-[#3E8E8E] text-white border-l-4 border-[#F5A06A] font-bold shadow-sm'
+                            : 'text-[#2E3A3A] dark:text-white/90 hover:bg-[#F7F7F7] dark:hover:bg-white/5 hover:text-[#4F7A7A] dark:hover:text-[#FF8C42]'
+                        }`}
                         style={{ fontFamily: "'Delius', cursive" }}
                       >
-                        <span className={`w-2 h-2 rounded-full shrink-0 ${proj.dotColor}`}></span>
-                        <span className="truncate">{proj.name}</span>
+                        <span className={isActive ? 'text-white' : ''}>
+                          {item.icon}
+                        </span>
+                        <span>{item.label}</span>
                       </button>
-                    ))}
-                  </div>
-                </div>
-              )}
+                    );
+                  })}
 
-              {/* No result found notice */}
-              {filteredMenuItems.length === 0 && filteredProjects.length === 0 && (
-                <div className="py-8 px-4 text-center">
-                  <p className="text-xs text-[#5A6B6B]/70 font-medium font-lato">
-                    No result found
-                  </p>
+                  {/* Below menu: Projects list with small colored dots */}
+                  {filteredProjects.length > 0 && (
+                    <div className="pt-4 mt-3 border-t border-[#EAEFEF] dark:border-white/10">
+                      <div
+                        className="px-3.5 pb-2 text-[11px] font-bold uppercase tracking-widest text-[#4F7A7A] dark:text-[#D4AFB9] font-space-mono"
+                        style={{ fontFamily: "'Space Mono', monospace" }}
+                      >
+                        Projects
+                      </div>
+                      <div className="space-y-1">
+                        {filteredProjects.map((proj) => (
+                          <button
+                            key={proj.name}
+                            onClick={() => {
+                              setMobileMenuOpen(false);
+                              setSearchQuery('');
+                              if (onSelectProject) {
+                                onSelectProject(proj.id);
+                              } else {
+                                setActivePage('projects');
+                              }
+                              window.scrollTo({ top: 0, behavior: 'smooth' });
+                            }}
+                            className="w-full flex items-center gap-2.5 px-3.5 py-2 rounded-lg text-sm font-medium text-[#5A6B6B] dark:text-white/70 hover:text-[#2E3A3A] dark:hover:text-white hover:bg-[#F7F7F7] dark:hover:bg-white/5 transition-colors cursor-pointer text-left font-delius"
+                            style={{ fontFamily: "'Delius', cursive" }}
+                          >
+                            <span className={`w-2 h-2 rounded-full shrink-0 ${proj.dotColor}`}></span>
+                            <span className="truncate">{proj.name}</span>
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  {/* No result found notice */}
+                  {filteredMenuItems.length === 0 && filteredProjects.length === 0 && (
+                    <div className="py-8 px-4 text-center">
+                      <p className="text-xs text-[#5A6B6B]/70 dark:text-white/50 font-medium font-lato">
+                        No result found
+                      </p>
+                    </div>
+                  )}
+                </nav>
+
+                {/* 4. SWITCH APPEARANCE BUTTON IN NAVBAR ONLY (Bottom of Sidebar) */}
+                <div className="p-3.5 border-t border-[#EAEFEF] dark:border-white/10">
+                  <button
+                    type="button"
+                    onClick={() => setAppearanceViewOpen(true)}
+                    className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-[#F7F7F7] dark:bg-white/5 hover:bg-gray-100 dark:hover:bg-white/10 border border-[#E2E8E8] dark:border-white/10 text-[#2E3A3A] dark:text-white transition-all cursor-pointer group select-none shadow-sm"
+                    title="Switch appearance"
+                    aria-label="Switch appearance"
+                  >
+                    <div className="flex items-center gap-2.5">
+                      <div className="w-7 h-7 rounded-lg bg-sky-50 dark:bg-sky-500/10 border border-sky-400/40 flex items-center justify-center text-sky-500">
+                        {isDark ? <Moon className="w-3.5 h-3.5" /> : <Sun className="w-3.5 h-3.5" />}
+                      </div>
+                      <div className="text-left">
+                        <div className="text-xs font-bold font-lato tracking-tight" style={{ fontFamily: "'Lato', sans-serif" }}>
+                          Switch appearance
+                        </div>
+                        <div className="text-[10px] text-[#5A6B6B] dark:text-white/50 font-space-mono" style={{ fontFamily: "'Space Mono', monospace" }}>
+                          {theme === 'dark' ? 'Sunset Dark' : theme === 'earthy' ? 'Earthy Light' : 'Plain White'}
+                        </div>
+                      </div>
+                    </div>
+                    <ChevronRight className="w-4 h-4 text-[#5A6B6B] dark:text-white/40 group-hover:translate-x-0.5 transition-transform" />
+                  </button>
                 </div>
-              )}
-            </nav>
+              </>
+            )}
           </aside>
         </div>
       )}
