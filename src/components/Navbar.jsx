@@ -203,7 +203,7 @@ export default function Navbar({
         <button
           type="button"
           onClick={handleLogoClick}
-          className="relative h-9 sm:h-10 w-auto flex items-center justify-center cursor-pointer select-none transition-transform hover:scale-105 active:scale-95 focus:outline-none bg-transparent"
+          className="relative h-14 sm:h-16 md:h-18 w-auto flex items-center justify-center cursor-pointer select-none transition-transform hover:scale-110 active:scale-95 focus:outline-none bg-transparent"
           style={{ background: 'transparent' }}
           title={mobileMenuOpen ? "Close Menu / Go to Home" : "Open Menu / Go to Home"}
           aria-label="Logo Picture Menu Toggle"
@@ -211,10 +211,10 @@ export default function Navbar({
           <img
             src={logoImg}
             alt="Roche-Ann P. Mapait"
-            className="h-8 sm:h-9 w-auto object-contain select-none"
+            className="h-14 sm:h-16 md:h-18 w-auto object-contain select-none"
             style={{
               background: 'transparent',
-              filter: 'drop-shadow(0 2px 6px rgba(0, 0, 0, 0.16))',
+              filter: 'drop-shadow(0 4px 12px rgba(0, 0, 0, 0.18))',
             }}
             onError={(e) => {
               const target = e.currentTarget;
