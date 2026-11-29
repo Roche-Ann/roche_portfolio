@@ -7,13 +7,10 @@ import {
   Image as ImageIcon,
   FileText,
   MessageSquare,
-  Sparkles,
   X,
   AlertTriangle,
   ExternalLink,
-  ShieldCheck,
   Trash2,
-  Lock,
   Unlock
 } from 'lucide-react';
 import { sanitizeInput, isValidName, safeFetch } from '../../utils/apiClient';
@@ -78,6 +75,84 @@ const SEED_COMMENTS = [
   }
 ];
 
+// Single Clean Minimal Rectangular Frosted Glass Card
+function GlassCommentCard({ item, isAdmin, onDelete }) {
+  return (
+    <div
+      className="testimonial-glass-card relative w-[310px] sm:w-[350px] md:w-[380px] shrink-0 p-5 rounded-2xl flex flex-col justify-between select-none"
+    >
+      <div>
+        {/* Top Header: Author Name, Real-time Date & Time, Star Rating */}
+        <div className="flex items-start justify-between gap-3 mb-3">
+          <div className="min-w-0 pr-2">
+            <h4 className="font-bold text-xs sm:text-sm text-[#2E3433] dark:text-white truncate font-delius tracking-wide">
+              {item.name === 'Verified Visitor' ? 'Anonymous' : (item.name || 'Anonymous')}
+            </h4>
+            <p className="text-[10px] sm:text-[11px] text-[#5F6650]/80 dark:text-[#D4AFB9]/80 font-space-mono mt-0.5">
+              {item.date || 'Recent'}
+            </p>
+          </div>
+
+          <div className="flex items-center gap-1.5 shrink-0 bg-white/40 dark:bg-black/30 px-2 py-1 rounded-lg border border-white/50 dark:border-white/10">
+            <div className="flex items-center text-amber-400">
+              {Array.from({ length: item.rating || 5 }).map((_, i) => (
+                <Star key={i} className="w-3.5 h-3.5 fill-current" />
+              ))}
+            </div>
+            <span className="text-[10px] font-bold text-amber-500 font-space-mono">
+              {item.rating || 5}.0
+            </span>
+          </div>
+        </div>
+
+        {/* Comment Content enclosed in quotation marks "" */}
+        <p className="text-xs sm:text-[13px] text-[#2E3433] dark:text-[#FDF9F3] leading-relaxed break-words font-lato italic">
+          "{item.content}"
+        </p>
+      </div>
+
+      {/* Attachment Preview (if any) */}
+      {item.attachment && (
+        <div className="mt-3 pt-2.5 border-t border-white/30 dark:border-white/10">
+          {item.attachment.type && item.attachment.type.startsWith('image/') ? (
+            <img
+              src={item.attachment.url}
+              alt="Attachment"
+              className="max-h-28 rounded-lg object-contain border border-white/40 dark:border-white/10"
+            />
+          ) : (
+            <a
+              href={item.attachment.url}
+              download={item.attachment.name}
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#A96A75] dark:text-[#FF8C42] hover:underline"
+            >
+              <FileText className="w-3.5 h-3.5" />
+              <span className="truncate max-w-[200px]">{item.attachment.name}</span>
+              <ExternalLink className="w-3 h-3" />
+            </a>
+          )}
+        </div>
+      )}
+
+      {/* Admin delete button */}
+      {isAdmin && (
+        <button
+          type="button"
+          onClick={(e) => {
+            e.stopPropagation();
+            onDelete(item.id, item.name);
+          }}
+          className="absolute top-3 right-3 p-1.5 rounded-lg text-red-500/70 hover:text-red-600 hover:bg-red-500/20 transition-colors cursor-pointer"
+          title="Delete comment (Admin only)"
+          aria-label="Delete comment"
+        >
+          <Trash2 className="w-3.5 h-3.5" />
+        </button>
+      )}
+    </div>
+  );
+}
+
 export default function Testimonials() {
   const [comments, setComments] = useState(() => {
     try {
@@ -121,7 +196,6 @@ export default function Testimonials() {
       }
     });
 
-    // Also check admin session status
     safeFetch('./api/auth.php?action=check_session').then((res) => {
       if (!mounted) return;
       if (res.ok && res.data?.authenticated) {
@@ -139,14 +213,12 @@ export default function Testimonials() {
     const file = e.target.files?.[0];
     if (!file) return;
 
-    // 1. File size check (Max 5MB)
     if (file.size > 5 * 1024 * 1024) {
       setErrorMessage('File size exceeds 5MB limit. Please attach a smaller file.');
       if (fileInputRef.current) fileInputRef.current.value = '';
       return;
     }
 
-    // 2. MIME type & extension security check
     const fileName = file.name.toLowerCase();
     const hasValidExt = ALLOWED_EXTENSIONS.some((ext) => fileName.endsWith(ext));
     const hasValidMime = ALLOWED_MIME_TYPES.includes(file.type);
@@ -188,7 +260,6 @@ export default function Testimonials() {
     e.preventDefault();
     setErrorMessage('');
 
-    // Input Validation: No empty or wrong data allowed
     const cleanComment = sanitizeInput(commentText);
     const cleanName = sanitizeInput(authorName);
 
@@ -210,8 +281,19 @@ export default function Testimonials() {
     const finalName = cleanName || 'Anonymous';
     setLoading(true);
 
+    // Formatted real-time date and time
+    const now = new Date();
+    const dateFormatted = now.toLocaleDateString('en-US', {
+      month: 'short',
+      day: 'numeric',
+      year: 'numeric'
+    }) + ', ' + now.toLocaleTimeString('en-US', {
+      hour: 'numeric',
+      minute: '2-digit',
+      hour12: true
+    });
+
     try {
-      // POST to persistent backend API
       const res = await safeFetch('./api/comments.php', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -219,7 +301,8 @@ export default function Testimonials() {
           name: finalName,
           content: cleanComment,
           rating: Math.max(1, Math.min(5, Number(rating) || 5)),
-          attachment: attachedFile ? { ...attachedFile } : null
+          attachment: attachedFile ? { ...attachedFile } : null,
+          date: dateFormatted
         })
       });
 
@@ -231,14 +314,13 @@ export default function Testimonials() {
           localStorage.setItem('roche_portfolio_testimonials_v2', JSON.stringify(updated));
         } catch (ignore) {}
       } else {
-        // Fallback to local state if backend API is offline
         const fallback = {
           id: 'cmt_' + Date.now(),
           name: finalName,
           content: cleanComment,
           attachment: attachedFile ? { ...attachedFile } : null,
           rating: Math.max(1, Math.min(5, Number(rating) || 5)),
-          date: 'Just now'
+          date: dateFormatted
         };
         const updated = [fallback, ...comments];
         setComments(updated);
@@ -300,234 +382,231 @@ export default function Testimonials() {
     }
   };
 
-  return (
-    <div className="space-y-8 max-w-5xl mx-auto">
+  // Build seamless infinite marquee rows with duplicate tracks to prevent any gaps
+  const buildMarqueeRow = (offsetIndex) => {
+    const list = comments.length > 0 ? comments : SEED_COMMENTS;
+    // Shift starting position for variety across rows
+    const shifted = list.map((_, i) => list[(i + offsetIndex) % list.length]);
+    let extended = [...shifted];
+    while (extended.length < 8) {
+      extended = [...extended, ...shifted];
+    }
+    // Duplicate 2x for seamless -50% to 0% transform loop
+    return [...extended, ...extended];
+  };
 
-      {/* Admin Mode Badge (Only visible when logged in as Admin) */}
-      {isAdmin && (
-        <div className="text-center">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 text-[11px] font-bold">
-            <Unlock className="w-3 h-3" />
-            <span>Admin Mode Active • You can delete any comment</span>
+  const row1 = buildMarqueeRow(0);
+  const row2 = buildMarqueeRow(1);
+  const row3 = buildMarqueeRow(2);
+
+  return (
+    <div className="space-y-10 sm:space-y-12 w-full">
+
+      {/* Top Header matching user mockup */}
+      <div className="text-center space-y-2 max-w-2xl mx-auto px-4">
+        <p className="text-xs sm:text-sm font-medium text-[#5F6650] dark:text-[#D4AFB9] tracking-wide font-lato">
+          for comments, inquires, recommendations community.
+        </p>
+
+        {isAdmin && (
+          <div className="pt-1">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 text-[11px] font-bold">
+              <Unlock className="w-3 h-3" />
+              <span>Admin Mode Active • You can delete any comment</span>
+            </span>
           </div>
-        </div>
-      )}
+        )}
+      </div>
 
       {/* Error Message Banner */}
       {errorMessage && (
-        <div className="p-4 rounded-2xl flex items-center gap-3 text-xs font-bold border bg-red-500/10 border-red-500 text-red-600 dark:text-red-400">
-          <AlertTriangle className="w-5 h-5 shrink-0" />
-          <span>{errorMessage}</span>
+        <div className="max-w-2xl mx-auto px-4">
+          <div className="p-4 rounded-2xl flex items-center gap-3 text-xs font-bold border bg-red-500/10 border-red-500 text-red-600 dark:text-red-400">
+            <AlertTriangle className="w-5 h-5 shrink-0" />
+            <span>{errorMessage}</span>
+          </div>
         </div>
       )}
 
-      {/* Typing Comment Box */}
-      <form
-        onSubmit={handleSubmit}
-        className="bg-white dark:bg-[#1E1A29] rounded-3xl border border-[#D5BFAE]/70 dark:border-[#3D3550] p-6 shadow-sm space-y-4"
-      >
-        <div className="relative">
-          <textarea
-            rows={3}
-            value={commentText}
-            onChange={(e) => {
-              setCommentText(e.target.value);
-              if (errorMessage) setErrorMessage('');
-            }}
-            placeholder="what's on your mind? write your inquiry, comment or feedback..."
-            className="w-full p-4 rounded-2xl bg-[#F7F0EB]/60 dark:bg-[#121018] text-xs sm:text-sm text-[#2E3433] dark:text-white placeholder:text-[#5F6650]/70 dark:placeholder:text-[#D4AFB9]/60 border border-[#D5BFAE]/60 dark:border-[#3D3550] focus:outline-none focus:border-[#A96A75] dark:focus:border-[#FF8C42] resize-none"
-          />
-        </div>
-
-        {/* Rating Selector */}
-        <div className="flex items-center gap-3 pt-1">
-          <span className="text-xs font-bold text-[#5F6650] dark:text-[#D4AFB9]">Rating:</span>
-          <div className="flex items-center gap-1">
-            {[1, 2, 3, 4, 5].map((star) => (
-              <button
-                key={star}
-                type="button"
-                onClick={() => setRating(star)}
-                onMouseEnter={() => setHoverRating(star)}
-                onMouseLeave={() => setHoverRating(0)}
-                className="p-1 text-amber-400 hover:scale-110 transition-transform cursor-pointer focus:outline-none"
-                title={`${star} Star${star > 1 ? 's' : ''}`}
-                aria-label={`Rate ${star} stars`}
-              >
-                <Star
-                  className={`w-4 h-4 sm:w-5 sm:h-5 ${
-                    (hoverRating || rating) >= star ? 'fill-current text-amber-400' : 'text-gray-300 dark:text-gray-600'
-                  }`}
-                />
-              </button>
-            ))}
-          </div>
-          <span className="text-xs font-semibold text-amber-500">
-            {rating} / 5
-          </span>
-        </div>
-
-        {/* Attached file preview chip */}
-        {attachedFile && (
-          <div className="flex items-center gap-2 p-2.5 rounded-xl bg-[#F7F0EB] dark:bg-[#121018] border border-[#D5BFAE]/60 dark:border-[#3D3550] text-xs">
-            {attachedFile.type.startsWith('image/') ? (
-              <ImageIcon className="w-4 h-4 text-[#A96A75] dark:text-[#FF8C42] shrink-0" />
-            ) : (
-              <FileText className="w-4 h-4 text-[#6E8B7A] dark:text-[#4E6E5D] shrink-0" />
-            )}
-            <span className="font-semibold text-[#2E3433] dark:text-white truncate max-w-[200px]">
-              {attachedFile.name}
-            </span>
-            <span className="text-[10px] text-[#5F6650] dark:text-[#D4AFB9]">
-              ({attachedFile.size})
-            </span>
-            <button
-              type="button"
-              onClick={handleRemoveFile}
-              className="ml-auto p-1 rounded-lg hover:bg-black/10 dark:hover:bg-white/10 text-red-500 cursor-pointer"
-              title="Remove file"
-            >
-              <X className="w-3.5 h-3.5" />
-            </button>
-          </div>
-        )}
-
-        {/* Bottom row: name input, attach file, submit */}
-        <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#D5BFAE]/40 dark:border-[#3D3550]/60">
-          <div className="flex items-center gap-2 flex-1 min-w-[200px]">
-            <input
-              type="text"
-              value={authorName}
-              onChange={(e) => setAuthorName(e.target.value)}
-              placeholder="Your name (optional)"
-              className="px-3.5 py-2 rounded-xl bg-[#F7F0EB]/60 dark:bg-[#121018] text-xs text-[#2E3433] dark:text-white placeholder:text-[#5F6650]/70 dark:placeholder:text-[#D4AFB9]/60 border border-[#D5BFAE]/60 dark:border-[#3D3550] focus:outline-none focus:border-[#A96A75] dark:focus:border-[#FF8C42] w-full max-w-xs"
+      {/* Frosted Glass Submission Form matching user wireframe */}
+      <div className="max-w-2xl mx-auto px-4">
+        <form
+          onSubmit={handleSubmit}
+          className="testimonial-glass-card rounded-3xl p-5 sm:p-7 space-y-4"
+        >
+          {/* what's on your mind? */}
+          <div className="relative">
+            <textarea
+              rows={3}
+              value={commentText}
+              onChange={(e) => {
+                setCommentText(e.target.value);
+                if (errorMessage) setErrorMessage('');
+              }}
+              placeholder="what's on your mind? write your inquiry, comment or feedback..."
+              className="w-full p-3.5 sm:p-4 rounded-2xl bg-white/40 dark:bg-black/20 text-xs sm:text-sm text-[#2E3433] dark:text-white placeholder:text-[#5F6650]/70 dark:placeholder:text-[#D4AFB9]/60 border border-white/60 dark:border-white/10 focus:outline-none focus:border-[#4F7A7A] dark:focus:border-[#FF8C42] resize-none backdrop-blur-sm transition-all"
             />
-
-            {/* Hidden file input */}
-            <input
-              ref={fileInputRef}
-              type="file"
-              accept=".jpg,.jpeg,.png,.webp,.pdf"
-              onChange={handleFileChange}
-              className="hidden"
-            />
-
-            {/* Attach File Button */}
-            <button
-              type="button"
-              onClick={() => fileInputRef.current?.click()}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-[#D5BFAE] dark:border-[#3D3550] bg-white dark:bg-[#1E1A29] text-[#2E3433] dark:text-white hover:border-[#A96A75] dark:hover:border-[#FF8C42] text-xs font-semibold transition-all cursor-pointer select-none shrink-0"
-            >
-              <Paperclip className="w-3.5 h-3.5 text-[#A96A75] dark:text-[#FF8C42]" />
-              <span>Attach File</span>
-            </button>
           </div>
 
-          <div className="flex items-center gap-3">
-            {submitted && (
-              <span className="inline-flex items-center gap-1 text-xs font-bold text-[#6E8B7A] dark:text-[#4E6E5D]">
-                <CheckCircle2 className="w-4 h-4" />
-                Submitted!
+          {/* Star ratings with the number */}
+          <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+            <div className="flex items-center gap-2">
+              <span className="text-xs font-bold text-[#5F6650] dark:text-[#D4AFB9] font-lato">
+                Rating:
               </span>
-            )}
-            <button
-              type="submit"
-              disabled={loading}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#A96A75] hover:bg-[#955863] dark:bg-[#FF8C42] dark:hover:bg-[#E87A30] text-white text-xs font-bold shadow-md hover:shadow-lg transition-all cursor-pointer disabled:opacity-60"
-            >
-              <Send className="w-3.5 h-3.5" />
-              <span>{loading ? 'Posting...' : 'Submit'}</span>
-            </button>
-          </div>
-        </div>
-      </form>
-
-      {/* Testimonials List */}
-      {comments.length > 0 ? (
-        <div className="space-y-4">
-          <div className="flex items-center justify-between">
-            <h2 className="text-sm font-bold uppercase tracking-wider text-[#5F6650] dark:text-[#D4AFB9]">
-              Recent Interactions ({comments.length})
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {comments.map((item) => (
-              <div
-                key={item.id}
-                className="relative bg-white dark:bg-[#1E1A29] rounded-2xl border border-[#D5BFAE]/60 dark:border-[#3D3550] p-5 shadow-sm space-y-3 transition-all hover:border-[#A96A75]/50"
-              >
-                <div className="flex items-center justify-between">
-                  <div>
-                    <h3 className="font-bold text-xs sm:text-sm text-[#2E3433] dark:text-white">
-                      {item.name === 'Verified Visitor' ? 'Anonymous' : (item.name || 'Anonymous')}
-                    </h3>
-                    <p className="text-[10px] text-[#5F6650] dark:text-[#D4AFB9]">
-                      {item.date || 'Recent'}
-                    </p>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <div className="flex items-center gap-0.5 text-amber-400">
-                      {Array.from({ length: item.rating || 5 }).map((_, i) => (
-                        <Star key={i} className="w-3.5 h-3.5 fill-current" />
-                      ))}
-                    </div>
-
-                    {/* Admin Delete Action - ONLY visible for authenticated admin */}
-                    {isAdmin && (
-                      <button
-                        type="button"
-                        onClick={() => handleDeleteComment(item.id, item.name)}
-                        className="p-1.5 rounded-lg text-red-500/70 hover:text-red-600 hover:bg-red-500/15 transition-colors cursor-pointer"
-                        title="Delete comment (Admin only)"
-                        aria-label="Delete comment"
-                      >
-                        <Trash2 className="w-3.5 h-3.5" />
-                      </button>
-                    )}
-                  </div>
-                </div>
-
-                <p className="text-xs text-[#2E3433] dark:text-[#FDF9F3] leading-relaxed break-words">
-                  "{item.content}"
-                </p>
-
-                {item.attachment && (
-                  <div className="pt-2 border-t border-[#D5BFAE]/30 dark:border-[#3D3550]/40">
-                    {item.attachment.type && item.attachment.type.startsWith('image/') ? (
-                      <img
-                        src={item.attachment.url}
-                        alt="User attached proof"
-                        className="max-h-36 rounded-lg object-contain border border-[#D5BFAE]/40 dark:border-[#3D3550]"
-                      />
-                    ) : (
-                      <a
-                        href={item.attachment.url}
-                        download={item.attachment.name}
-                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#A96A75] dark:text-[#FF8C42] hover:underline"
-                      >
-                        <FileText className="w-3.5 h-3.5" />
-                        <span>{item.attachment.name}</span>
-                        <ExternalLink className="w-3 h-3" />
-                      </a>
-                    )}
-                  </div>
-                )}
+              <div className="flex items-center gap-0.5">
+                {[1, 2, 3, 4, 5].map((star) => (
+                  <button
+                    key={star}
+                    type="button"
+                    onClick={() => setRating(star)}
+                    onMouseEnter={() => setHoverRating(star)}
+                    onMouseLeave={() => setHoverRating(0)}
+                    className="p-1 text-amber-400 hover:scale-110 transition-transform cursor-pointer focus:outline-none"
+                    title={`${star} Star${star > 1 ? 's' : ''}`}
+                    aria-label={`Rate ${star} stars`}
+                  >
+                    <Star
+                      className={`w-4 h-4 sm:w-5 sm:h-5 ${
+                        (hoverRating || rating) >= star
+                          ? 'fill-current text-amber-400'
+                          : 'text-gray-300 dark:text-gray-600'
+                      }`}
+                    />
+                  </button>
+                ))}
               </div>
+              <span className="text-xs font-bold text-amber-500 font-space-mono ml-1">
+                {rating} / 5
+              </span>
+            </div>
+
+            {/* Attached file preview chip */}
+            {attachedFile && (
+              <div className="flex items-center gap-2 p-1.5 px-3 rounded-xl bg-white/50 dark:bg-black/30 border border-white/60 dark:border-white/10 text-xs">
+                {attachedFile.type.startsWith('image/') ? (
+                  <ImageIcon className="w-3.5 h-3.5 text-[#3E8E8E] dark:text-[#FF8C42] shrink-0" />
+                ) : (
+                  <FileText className="w-3.5 h-3.5 text-[#3E8E8E] dark:text-[#FF8C42] shrink-0" />
+                )}
+                <span className="font-semibold text-[#2E3433] dark:text-white truncate max-w-[140px]">
+                  {attachedFile.name}
+                </span>
+                <button
+                  type="button"
+                  onClick={handleRemoveFile}
+                  className="p-0.5 text-red-500 hover:text-red-700 cursor-pointer"
+                  title="Remove file"
+                >
+                  <X className="w-3 h-3" />
+                </button>
+              </div>
+            )}
+          </div>
+
+          {/* yourname(optional) and submit */}
+          <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-white/40 dark:border-white/10">
+            <div className="flex items-center gap-2 flex-1 min-w-[200px]">
+              <input
+                type="text"
+                value={authorName}
+                onChange={(e) => setAuthorName(e.target.value)}
+                placeholder="yourname(optional)"
+                className="px-3.5 py-2 rounded-xl bg-white/40 dark:bg-black/20 text-xs text-[#2E3433] dark:text-white placeholder:text-[#5F6650]/70 dark:placeholder:text-[#D4AFB9]/60 border border-white/60 dark:border-white/10 focus:outline-none focus:border-[#4F7A7A] dark:focus:border-[#FF8C42] w-full max-w-xs transition-all"
+              />
+
+              {/* Hidden file input */}
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept=".jpg,.jpeg,.png,.webp,.pdf"
+                onChange={handleFileChange}
+                className="hidden"
+              />
+
+              {/* Attach File Button */}
+              <button
+                type="button"
+                onClick={() => fileInputRef.current?.click()}
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-white/60 dark:border-white/10 bg-white/40 dark:bg-black/20 hover:bg-white/70 dark:hover:bg-white/10 text-[#2E3433] dark:text-white text-xs font-semibold transition-all cursor-pointer select-none shrink-0"
+                title="Attach an optional image or document"
+              >
+                <Paperclip className="w-3.5 h-3.5 text-[#4F7A7A] dark:text-[#FF8C42]" />
+                <span className="hidden sm:inline">Attach</span>
+              </button>
+            </div>
+
+            <div className="flex items-center gap-3">
+              {submitted && (
+                <span className="inline-flex items-center gap-1 text-xs font-bold text-emerald-600 dark:text-emerald-400">
+                  <CheckCircle2 className="w-4 h-4" />
+                  Submitted!
+                </span>
+              )}
+              <button
+                type="submit"
+                disabled={loading}
+                className="inline-flex items-center gap-2 px-5 py-2 rounded-xl bg-[#3E8E8E] hover:bg-[#347676] dark:bg-[#FF8C42] dark:hover:bg-[#E87A30] text-white text-xs font-bold shadow-md hover:shadow-lg transition-all cursor-pointer disabled:opacity-60 active:scale-95"
+              >
+                <Send className="w-3.5 h-3.5" />
+                <span>{loading ? 'Posting...' : 'submit'}</span>
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      {/* 3 Infinite Marquee Rows (Continuous Auto-scroll) */}
+      <div className="relative w-full overflow-hidden py-4 space-y-4 sm:space-y-6">
+
+        {/* Soft edge gradient fades for smooth card entry and exit */}
+        <div className="pointer-events-none absolute left-0 top-0 bottom-0 w-8 sm:w-24 bg-gradient-to-r from-[var(--bg-primary)] to-transparent z-10" />
+        <div className="pointer-events-none absolute right-0 top-0 bottom-0 w-8 sm:w-24 bg-gradient-to-l from-[var(--bg-primary)] to-transparent z-10" />
+
+        {/* Row 1: Continuously auto-scroll to the RIGHT (->) */}
+        <div className="w-full overflow-hidden">
+          <div className="marquee-track-right gap-4 sm:gap-6">
+            {row1.map((item, idx) => (
+              <GlassCommentCard
+                key={`r1-${item.id}-${idx}`}
+                item={item}
+                isAdmin={isAdmin}
+                onDelete={handleDeleteComment}
+              />
             ))}
           </div>
         </div>
-      ) : (
-        <div className="text-center py-12 bg-white/40 dark:bg-[#1E1A29]/40 rounded-3xl border border-dashed border-[#D5BFAE] dark:border-[#3D3550] p-8 space-y-2">
-          <MessageSquare className="w-8 h-8 mx-auto text-[#A96A75] dark:text-[#FF8C42] opacity-60" />
-          <p className="text-xs sm:text-sm font-bold text-[#2E3433] dark:text-white">
-            No inquiries or comments yet
-          </p>
-          <p className="text-xs text-[#5F6650] dark:text-[#D4AFB9]">
-            Be the first to share your thoughts, inquiries, or feedback above!
-          </p>
+
+        {/* Row 2: Continuously auto-scroll to the LEFT (<-) */}
+        <div className="w-full overflow-hidden">
+          <div className="marquee-track-left gap-4 sm:gap-6">
+            {row2.map((item, idx) => (
+              <GlassCommentCard
+                key={`r2-${item.id}-${idx}`}
+                item={item}
+                isAdmin={isAdmin}
+                onDelete={handleDeleteComment}
+              />
+            ))}
+          </div>
         </div>
-      )}
+
+        {/* Row 3: Continuously auto-scroll to the RIGHT (->) */}
+        <div className="w-full overflow-hidden">
+          <div className="marquee-track-right-slow gap-4 sm:gap-6">
+            {row3.map((item, idx) => (
+              <GlassCommentCard
+                key={`r3-${item.id}-${idx}`}
+                item={item}
+                isAdmin={isAdmin}
+                onDelete={handleDeleteComment}
+              />
+            ))}
+          </div>
+        </div>
+
+      </div>
+
     </div>
   );
 }

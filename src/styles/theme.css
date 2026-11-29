@@ -352,3 +352,88 @@ input, textarea {
   -ms-user-select: text !important;
   user-select: text !important;
 }
+
+/* Testimonials Infinite Marquee & Frosted Glass Cards */
+@keyframes testimonialMarqueeLeft {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+
+@keyframes testimonialMarqueeRight {
+  0% { transform: translate3d(-50%, 0, 0); }
+  100% { transform: translate3d(0, 0, 0); }
+}
+
+.marquee-track-left {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: testimonialMarqueeLeft 42s linear infinite;
+}
+
+.marquee-track-right {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: testimonialMarqueeRight 45s linear infinite;
+}
+
+.marquee-track-right-slow {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: testimonialMarqueeRight 48s linear infinite;
+}
+
+.marquee-track-left:hover,
+.marquee-track-right:hover,
+.marquee-track-right-slow:hover {
+  animation-play-state: paused;
+}
+
+.testimonial-glass-card {
+  background: rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.06), inset 0 1px 1px 0 rgba(255, 255, 255, 0.7);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.testimonial-glass-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(62, 142, 142, 0.5);
+  box-shadow: 0 12px 36px 0 rgba(0, 0, 0, 0.1), inset 0 1px 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+html.theme-white .testimonial-glass-card {
+  background: rgba(255, 255, 255, 0.65) !important;
+  border: 1px solid rgba(255, 255, 255, 0.95) !important;
+  box-shadow: 0 8px 30px rgba(79, 122, 122, 0.07), inset 0 1px 2px rgba(255, 255, 255, 0.95) !important;
+}
+
+html.theme-white .testimonial-glass-card:hover {
+  border-color: #3E8E8E !important;
+}
+
+html.theme-earthy .testimonial-glass-card {
+  background: rgba(253, 249, 243, 0.6) !important;
+  border: 1px solid rgba(213, 191, 174, 0.55) !important;
+  box-shadow: 0 8px 30px rgba(169, 106, 117, 0.08), inset 0 1px 2px rgba(255, 255, 255, 0.8) !important;
+}
+
+html.theme-earthy .testimonial-glass-card:hover {
+  border-color: #A96A75 !important;
+}
+
+html.dark .testimonial-glass-card,
+html.theme-sunset .testimonial-glass-card {
+  background: rgba(30, 26, 41, 0.6) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.15) !important;
+}
+
+html.dark .testimonial-glass-card:hover,
+html.theme-sunset .testimonial-glass-card:hover {
+  border-color: #FF8C42 !important;
+}
