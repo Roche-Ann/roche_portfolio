@@ -308,7 +308,7 @@ export default function Navbar({
                   setMobileMenuOpen(false);
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 }}
-                className="relative h-16 sm:h-20 w-auto flex items-center justify-center cursor-pointer select-none transition-transform hover:scale-105 active:scale-95 focus:outline-none bg-transparent"
+                className="relative h-24 sm:h-28 w-auto flex items-center justify-center cursor-pointer select-none transition-transform hover:scale-105 active:scale-95 focus:outline-none bg-transparent"
                 style={{ background: 'transparent' }}
                 title="Home (Click to go to Home)"
                 aria-label="Logo Picture Home Button"
@@ -316,10 +316,10 @@ export default function Navbar({
                 <img
                   src={logoImg}
                   alt="Roche-Ann P. Mapait"
-                  className="h-16 sm:h-20 w-auto object-contain select-none"
+                  className="h-24 sm:h-28 w-auto object-contain select-none"
                   style={{
                     background: 'transparent',
-                    filter: 'drop-shadow(0 3px 10px rgba(0, 0, 0, 0.12))',
+                    filter: 'drop-shadow(0 4px 14px rgba(0, 0, 0, 0.15))',
                   }}
                   onError={(e) => {
                     const target = e.currentTarget;
