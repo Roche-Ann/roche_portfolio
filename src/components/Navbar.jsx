@@ -7,9 +7,6 @@ import {
   Heart,
   Sun,
   Moon,
-  ChevronLeft,
-  ChevronRight,
-  Check,
 } from 'lucide-react';
 import logoImg from '../assets/logo-navbar.png';
 
@@ -51,6 +48,25 @@ const IconCert = ({ className = "w-4 h-4" }) => (
   </svg>
 );
 
+const IconBow = ({ className = "w-4 h-4" }) => (
+  <svg
+    viewBox="0 0 24 24"
+    className={className}
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.75"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    <ellipse cx="12" cy="11.5" rx="1.75" ry="2" fill="currentColor" />
+    <path d="M10.2 10.8C6.5 7.5 3.5 8.2 3.2 10.8C2.8 13.5 6 13.8 10.2 12.2" />
+    <path d="M13.8 10.8C17.5 7.5 20.5 8.2 20.8 10.8C21.2 13.5 18 13.8 13.8 12.2" />
+    <path d="M10.5 13.5L8 18.5" />
+    <path d="M13.5 13.5L16 18.5" />
+  </svg>
+);
+
 export default function Navbar({
   activePage,
   setActivePage,
@@ -64,7 +80,7 @@ export default function Navbar({
   onSelectProject,
 }) {
   const [searchQuery, setSearchQuery] = useState('');
-  const [appearanceViewOpen, setAppearanceViewOpen] = useState(false);
+  const [showAppearancePill, setShowAppearancePill] = useState(true);
 
   // Left sidebar menu items in EXACT requested order:
   // Home, About, Skills, Projects, Experiences, Certifications, Hobbies, Services, Testimonials, Contact
@@ -323,239 +339,162 @@ export default function Navbar({
               </button>
             </div>
 
-            {/* 3. MAIN MENU CONTENT OR SWITCH APPEARANCE VIEW (Matching uploaded image) */}
-            {appearanceViewOpen ? (
-              <div className="flex-1 flex flex-col p-4 animate-in fade-in duration-150">
-                {/* Switch appearance Card matching the user's uploaded screenshot */}
-                <div className="bg-white dark:bg-[#1E1A29] rounded-2xl border border-gray-100 dark:border-white/10 shadow-lg p-3.5 space-y-3">
-                  {/* Header: Blue boxed back button, title, and Sun/Moon icon */}
-                  <div className="flex items-center justify-between pb-3 border-b border-gray-100 dark:border-white/10">
-                    <div className="flex items-center gap-2.5">
-                      <button
-                        type="button"
-                        onClick={() => setAppearanceViewOpen(false)}
-                        className="p-1 rounded-md border border-sky-400/60 bg-sky-50 dark:bg-sky-500/10 text-sky-500 hover:bg-sky-100 transition-colors cursor-pointer flex items-center justify-center"
-                        title="Back to menu"
-                        aria-label="Back to menu"
-                      >
-                        <ChevronLeft className="w-4 h-4" />
-                      </button>
-                      <span className="font-bold text-sm tracking-tight text-gray-900 dark:text-white font-lato" style={{ fontFamily: "'Lato', sans-serif" }}>
-                        Switch appearance
-                      </span>
-                    </div>
-                    <div className="text-gray-700 dark:text-gray-300">
-                      {isDark ? <Moon className="w-4 h-4 text-[#FF8C42]" /> : <Sun className="w-4 h-4 text-gray-800" />}
-                    </div>
-                  </div>
-
-                  {/* Dark mode toggle row matching screenshot */}
-                  <div className="flex items-center justify-between py-2 px-1">
-                    <span className="text-xs font-semibold text-gray-800 dark:text-white/90">
-                      Dark mode
-                    </span>
-                    <button
-                      type="button"
-                      onClick={toggleTheme}
-                      className={`w-11 h-6 rounded-full p-0.5 transition-colors flex items-center cursor-pointer ${
-                        isDark ? 'bg-[#3E8E8E]' : 'bg-gray-300 dark:bg-gray-600'
-                      }`}
-                      aria-label="Toggle dark mode"
-                    >
-                      <div
-                        className={`w-5 h-5 rounded-full bg-white shadow-md transform transition-transform duration-200 ${
-                          isDark ? 'translate-x-5' : 'translate-x-0'
-                        }`}
-                      />
-                    </button>
-                  </div>
-
-                  {/* Theme Presets Selection */}
-                  <div className="pt-2 border-t border-gray-100 dark:border-white/10 space-y-1.5">
-                    <div className="text-[10px] font-bold uppercase tracking-wider text-[#5A6B6B] dark:text-[#D4AFB9] mb-1 font-space-mono">
-                      Appearance Modes
-                    </div>
-
-                    <button
-                      type="button"
-                      onClick={() => setTheme('white')}
-                      className={`w-full flex items-center justify-between p-2.5 rounded-xl text-left text-xs transition-all cursor-pointer ${
-                        theme === 'white'
-                          ? 'bg-[#3E8E8E]/10 border border-[#3E8E8E] text-[#2E3A3A] dark:text-white font-bold'
-                          : 'bg-gray-50 dark:bg-white/5 border border-transparent text-[#5A6B6B] dark:text-white/80 hover:bg-gray-100 dark:hover:bg-white/10'
-                      }`}
-                    >
-                      <div className="flex items-center gap-2.5">
-                        <span className="w-4 h-4 rounded-full bg-white border border-gray-300 shadow-inner" />
-                        <div>
-                          <div className="font-bold text-xs text-[#2E3A3A] dark:text-white">Plain White Appearance</div>
-                          <div className="text-[10px] text-[#5A6B6B] dark:text-white/50 font-normal">Clean pure white (#FFFFFF)</div>
-                        </div>
-                      </div>
-                      {theme === 'white' && <Check className="w-4 h-4 text-[#3E8E8E]" />}
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={() => setTheme('earthy')}
-                      className={`w-full flex items-center justify-between p-2.5 rounded-xl text-left text-xs transition-all cursor-pointer ${
-                        theme === 'earthy'
-                          ? 'bg-[#A96A75]/15 border border-[#A96A75] text-[#2E3A3A] dark:text-white font-bold'
-                          : 'bg-gray-50 dark:bg-white/5 border border-transparent text-[#5A6B6B] dark:text-white/80 hover:bg-gray-100 dark:hover:bg-white/10'
-                      }`}
-                    >
-                      <div className="flex items-center gap-2.5">
-                        <span className="w-4 h-4 rounded-full bg-[#F7F0EB] border border-gray-300 shadow-inner" />
-                        <div>
-                          <div className="font-bold text-xs text-[#2E3A3A] dark:text-white">Earthy Light Mode</div>
-                          <div className="text-[10px] text-[#5A6B6B] dark:text-white/50 font-normal">Warm natural beige (#F7F0EB)</div>
-                        </div>
-                      </div>
-                      {theme === 'earthy' && <Check className="w-4 h-4 text-[#A96A75]" />}
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={() => setTheme('dark')}
-                      className={`w-full flex items-center justify-between p-2.5 rounded-xl text-left text-xs transition-all cursor-pointer ${
-                        theme === 'dark'
-                          ? 'bg-[#FF8C42]/15 border border-[#FF8C42] text-[#2E3A3A] dark:text-white font-bold'
-                          : 'bg-gray-50 dark:bg-white/5 border border-transparent text-[#5A6B6B] dark:text-white/80 hover:bg-gray-100 dark:hover:bg-white/10'
-                      }`}
-                    >
-                      <div className="flex items-center gap-2.5">
-                        <span className="w-4 h-4 rounded-full bg-[#121018] border border-white/30 shadow-inner" />
-                        <div>
-                          <div className="font-bold text-xs text-[#2E3A3A] dark:text-white">Sunset Dark Mode</div>
-                          <div className="text-[10px] text-[#5A6B6B] dark:text-white/50 font-normal">Deep night &amp; sunset glow</div>
-                        </div>
-                      </div>
-                      {theme === 'dark' && <Check className="w-4 h-4 text-[#FF8C42]" />}
-                    </button>
-                  </div>
-                </div>
-
-                {/* Back to navigation button at bottom */}
-                <div className="mt-auto pt-4">
+            {/* 3. MAIN NAVIGATION MENU */}
+            <nav className="flex-1 px-3 py-2 space-y-1 overflow-y-auto">
+              {filteredMenuItems.map((item) => {
+                const isActive = activePage === item.page;
+                return (
                   <button
-                    type="button"
-                    onClick={() => setAppearanceViewOpen(false)}
-                    className="w-full py-2.5 rounded-xl bg-gray-100 dark:bg-white/5 hover:bg-gray-200 dark:hover:bg-white/10 text-xs font-bold text-[#2E3A3A] dark:text-white transition-colors cursor-pointer flex items-center justify-center gap-2"
+                    key={item.label}
+                    onClick={() => {
+                      setMobileMenuOpen(false);
+                      setSearchQuery('');
+                      if (item.id === 'projects' && onSelectProject) {
+                        onSelectProject('all');
+                      }
+                      setActivePage(item.page);
+                      window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }}
+                    className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-[15px] font-semibold transition-all cursor-pointer text-left font-delius tracking-wide ${
+                      isActive
+                        ? 'nav-item-active bg-[#3E8E8E] text-white border-l-4 border-[#F5A06A] font-bold shadow-sm'
+                        : 'text-[#2E3A3A] dark:text-white/90 hover:bg-white/20 dark:hover:bg-white/10 hover:text-[#4F7A7A] dark:hover:text-[#FF8C42]'
+                    }`}
+                    style={{ fontFamily: "'Delius', cursive" }}
                   >
-                    <ChevronLeft className="w-4 h-4" />
-                    <span>Back to Navigation</span>
+                    <span className={isActive ? 'text-white [&>svg]:text-white' : ''}>
+                      {item.icon}
+                    </span>
+                    <span className={isActive ? 'text-white font-bold' : ''}>{item.label}</span>
                   </button>
-                </div>
-              </div>
-            ) : (
-              <>
-                {/* Navigation Menu in requested order */}
-                <nav className="flex-1 px-3 py-2 space-y-1 overflow-y-auto">
-                  {filteredMenuItems.map((item) => {
-                    const isActive = activePage === item.page;
-                    return (
+                );
+              })}
+
+              {/* Below menu: Projects list with small colored dots */}
+              {filteredProjects.length > 0 && (
+                <div className="pt-3.5 mt-2.5 border-t border-white/55 dark:border-white/10">
+                  <div
+                    className="px-3.5 pb-2 text-[11px] font-bold uppercase tracking-widest text-[#4F7A7A] dark:text-[#D4AFB9] font-space-mono"
+                    style={{ fontFamily: "'Space Mono', monospace" }}
+                  >
+                    Projects
+                  </div>
+                  <div className="space-y-1">
+                    {filteredProjects.map((proj) => (
                       <button
-                        key={item.label}
+                        key={proj.name}
                         onClick={() => {
                           setMobileMenuOpen(false);
                           setSearchQuery('');
-                          if (item.id === 'projects' && onSelectProject) {
-                            onSelectProject('all');
+                          if (onSelectProject) {
+                            if (proj.id === 'more-systems') {
+                              onSelectProject('all');
+                            } else {
+                              onSelectProject(proj.id);
+                            }
+                          } else {
+                            setActivePage('projects');
                           }
-                          setActivePage(item.page);
                           window.scrollTo({ top: 0, behavior: 'smooth' });
                         }}
-                        className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-[15px] font-semibold transition-all cursor-pointer text-left font-delius tracking-wide ${
-                          isActive
-                            ? 'nav-item-active bg-[#3E8E8E] text-white border-l-4 border-[#F5A06A] font-bold shadow-sm'
-                            : 'text-[#2E3A3A] dark:text-white/90 hover:bg-white/20 dark:hover:bg-white/10 hover:text-[#4F7A7A] dark:hover:text-[#FF8C42]'
-                        }`}
+                        className="w-full flex items-center gap-2.5 px-3.5 py-2 rounded-lg text-sm font-medium text-[#2E3A3A] dark:text-white/80 hover:text-[#4F7A7A] dark:hover:text-white hover:bg-white/20 dark:hover:bg-white/10 transition-colors cursor-pointer text-left font-delius"
                         style={{ fontFamily: "'Delius', cursive" }}
                       >
-                        <span className={isActive ? 'text-white [&>svg]:text-white' : ''}>
-                          {item.icon}
-                        </span>
-                        <span className={isActive ? 'text-white font-bold' : ''}>{item.label}</span>
+                        <span className={`w-2 h-2 rounded-full shrink-0 ${proj.dotColor}`}></span>
+                        <span className="truncate">{proj.name}</span>
                       </button>
-                    );
-                  })}
-
-                  {/* Below menu: Projects list with small colored dots */}
-                  {filteredProjects.length > 0 && (
-                    <div className="pt-3.5 mt-2.5 border-t border-white/55 dark:border-white/10">
-                      <div
-                        className="px-3.5 pb-2 text-[11px] font-bold uppercase tracking-widest text-[#4F7A7A] dark:text-[#D4AFB9] font-space-mono"
-                        style={{ fontFamily: "'Space Mono', monospace" }}
-                      >
-                        Projects
-                      </div>
-                      <div className="space-y-1">
-                        {filteredProjects.map((proj) => (
-                          <button
-                            key={proj.name}
-                            onClick={() => {
-                              setMobileMenuOpen(false);
-                              setSearchQuery('');
-                              if (onSelectProject) {
-                                if (proj.id === 'more-systems') {
-                                  onSelectProject('all');
-                                } else {
-                                  onSelectProject(proj.id);
-                                }
-                              } else {
-                                setActivePage('projects');
-                              }
-                              window.scrollTo({ top: 0, behavior: 'smooth' });
-                            }}
-                            className="w-full flex items-center gap-2.5 px-3.5 py-2 rounded-lg text-sm font-medium text-[#2E3A3A] dark:text-white/80 hover:text-[#4F7A7A] dark:hover:text-white hover:bg-white/20 dark:hover:bg-white/10 transition-colors cursor-pointer text-left font-delius"
-                            style={{ fontFamily: "'Delius', cursive" }}
-                          >
-                            <span className={`w-2 h-2 rounded-full shrink-0 ${proj.dotColor}`}></span>
-                            <span className="truncate">{proj.name}</span>
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-                  )}
-
-                  {/* No result found notice */}
-                  {filteredMenuItems.length === 0 && filteredProjects.length === 0 && (
-                    <div className="py-8 px-4 text-center">
-                      <p className="text-xs text-[#5A6B6B]/70 dark:text-white/50 font-medium font-lato">
-                        No result found
-                      </p>
-                    </div>
-                  )}
-                </nav>
-
-                {/* 4. SWITCH APPEARANCE BUTTON IN NAVBAR ONLY (Bottom of Sidebar) matching Image 2 */}
-                <div className="p-3.5 border-t border-white/55 dark:border-white/10">
-                  <button
-                    type="button"
-                    onClick={() => setAppearanceViewOpen(true)}
-                    className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#1E1A29] hover:bg-white/95 dark:hover:bg-white/15 border border-white/80 dark:border-white/15 text-[#2E3A3A] dark:text-white transition-all cursor-pointer group select-none shadow-sm switch-appearance-btn"
-                    title="Switch appearance"
-                    aria-label="Switch appearance"
-                  >
-                    <div className="flex items-center gap-2.5">
-                      <div className="w-7 h-7 rounded-lg bg-sky-50 dark:bg-sky-500/10 border border-sky-400/40 flex items-center justify-center text-sky-500">
-                        {isDark ? <Moon className="w-3.5 h-3.5" /> : <Sun className="w-3.5 h-3.5" />}
-                      </div>
-                      <div className="text-left">
-                        <div className="text-xs font-bold font-lato tracking-tight" style={{ fontFamily: "'Lato', sans-serif" }}>
-                          Switch appearance
-                        </div>
-                        <div className="text-[10px] text-[#5A6B6B] dark:text-white/50 font-space-mono" style={{ fontFamily: "'Space Mono', monospace" }}>
-                          {theme === 'dark' ? 'Sunset Dark' : theme === 'earthy' ? 'Earthy Light' : 'Plain White'}
-                        </div>
-                      </div>
-                    </div>
-                    <ChevronRight className="w-4 h-4 text-[#5A6B6B] dark:text-white/40 group-hover:translate-x-0.5 transition-transform" />
-                  </button>
+                    ))}
+                  </div>
                 </div>
-              </>
-            )}
+              )}
+
+              {/* No result found notice */}
+              {filteredMenuItems.length === 0 && filteredProjects.length === 0 && (
+                <div className="py-8 px-4 text-center">
+                  <p className="text-xs text-[#5A6B6B]/70 dark:text-white/50 font-medium font-lato">
+                    No result found
+                  </p>
+                </div>
+              )}
+            </nav>
+
+            {/* 4. SWITCH APPEARANCE BUTTON (Matching uploaded mockup) */}
+            <div className="p-3.5 border-t border-white/55 dark:border-white/10">
+              <button
+                type="button"
+                onClick={() => setShowAppearancePill((prev) => !prev)}
+                className="w-full py-2.5 px-3 rounded-lg text-xs font-semibold text-[#2E3A3A] dark:text-white transition-all cursor-pointer shadow-xs font-lato text-center tracking-normal active:scale-[0.98]"
+                style={{
+                  backgroundColor: isDark
+                    ? '#3D3550'
+                    : '#D6C0C2',
+                  border: isDark ? '1px solid rgba(255, 255, 255, 0.15)' : '1px solid rgba(0, 0, 0, 0.06)',
+                  fontFamily: "'Lato', sans-serif",
+                }}
+                title="Toggle appearance options"
+                aria-label="Switch Appearance"
+              >
+                Switch Appearance
+              </button>
+            </div>
           </aside>
+
+          {/* 5. FLOATING VERTICAL THEME PILL (Exact match to uploaded picture) */}
+          {showAppearancePill && (
+            <div
+              className="fixed z-50 left-[calc(min(18rem,calc(100vw-54px))+10px)] sm:left-[calc(20rem+12px)] bottom-3.5 flex flex-col items-center p-1.5 bg-white dark:bg-[#1E1A29] rounded-full border border-gray-100 dark:border-white/10 select-none animate-in fade-in zoom-in-95 duration-200"
+              style={{
+                boxShadow: '0 8px 30px rgba(0, 0, 0, 0.18), 0 2px 6px rgba(0, 0, 0, 0.08)',
+              }}
+              role="group"
+              aria-label="Appearance Mode Options"
+            >
+              {/* Moon Icon (Sunset Dark Mode) */}
+              <button
+                type="button"
+                onClick={() => setTheme('dark')}
+                className={`w-8 h-8 rounded-full flex items-center justify-center transition-all cursor-pointer ${
+                  theme === 'dark'
+                    ? 'bg-[#FF8C42]/20 text-[#FF8C42] scale-110 shadow-xs'
+                    : 'text-[#5A6B6B] dark:text-white/70 hover:text-[#2E3A3A] dark:hover:text-white hover:bg-gray-100 dark:hover:bg-white/10'
+                }`}
+                title="Sunset Dark Mode"
+                aria-label="Sunset Dark Mode"
+              >
+                <Moon className="w-4 h-4" />
+              </button>
+
+              {/* Bow Icon (Earthy Light Mode) */}
+              <button
+                type="button"
+                onClick={() => setTheme('earthy')}
+                className={`w-8 h-8 rounded-full flex items-center justify-center transition-all cursor-pointer my-1 ${
+                  theme === 'earthy'
+                    ? 'bg-[#A96A75]/20 text-[#A96A75] scale-110 shadow-xs'
+                    : 'text-[#5A6B6B] dark:text-white/70 hover:text-[#2E3A3A] dark:hover:text-white hover:bg-gray-100 dark:hover:bg-white/10'
+                }`}
+                title="Earthy Light Mode"
+                aria-label="Earthy Light Mode"
+              >
+                <IconBow className="w-4 h-4" />
+              </button>
+
+              {/* Sun Icon (Plain White Mode) */}
+              <button
+                type="button"
+                onClick={() => setTheme('white')}
+                className={`w-8 h-8 rounded-full flex items-center justify-center transition-all cursor-pointer ${
+                  theme === 'white'
+                    ? 'bg-[#3E8E8E]/20 text-[#3E8E8E] scale-110 shadow-xs'
+                    : 'text-[#5A6B6B] dark:text-white/70 hover:text-[#2E3A3A] dark:hover:text-white hover:bg-gray-100 dark:hover:bg-white/10'
+                }`}
+                title="Plain White Mode"
+                aria-label="Plain White Mode"
+              >
+                <Sun className="w-4 h-4" />
+              </button>
+            </div>
+          )}
         </div>
       )}
     </>
