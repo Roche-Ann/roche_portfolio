@@ -246,23 +246,23 @@ export default function Navbar({
             role="dialog"
             aria-label="Left Sidebar Menu"
           >
-            {/* 1. SEARCH BAR AT THE VERY TOP OF THE SIDEBAR (ABOVE THE PICTURE) - Frosted Glass */}
+            {/* 1. SEARCH BAR AT THE VERY TOP OF THE SIDEBAR (ABOVE THE PICTURE) - Card Removed (Clean & Seamless) */}
             <div className="p-3.5 pb-1">
               <div className="relative flex items-center">
-                <Search className="w-3.5 h-3.5 absolute left-3 pointer-events-none text-[#5A6B6B] dark:text-white/60" />
+                <Search className="w-3.5 h-3.5 absolute left-2 pointer-events-none text-[#5A6B6B] dark:text-white/60" />
                 <input
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search..."
-                  className="w-full pl-8 pr-7 py-2.5 text-xs rounded-xl bg-white/25 dark:bg-white/10 border border-white/50 dark:border-white/20 text-[#2E3A3A] dark:text-white placeholder-[#5A6B6B] dark:placeholder-white/40 transition-all font-lato focus:outline-none focus:border-[#4F7A7A] focus:ring-1 focus:ring-[#4F7A7A] search-input shadow-sm backdrop-blur-md"
+                  className="w-full pl-7 pr-7 py-2 text-xs bg-transparent border-0 text-[#2E3A3A] dark:text-white placeholder-[#5A6B6B] dark:placeholder-white/40 transition-all font-lato focus:outline-none search-input shadow-none"
                   style={{ fontFamily: "'Lato', sans-serif" }}
                 />
                 {searchQuery && (
                   <button
                     type="button"
                     onClick={() => setSearchQuery('')}
-                    className="absolute right-2.5 text-[#5A6B6B]/60 hover:text-[#2E3A3A] dark:text-white/50 dark:hover:text-white text-xs cursor-pointer p-0.5"
+                    className="absolute right-2 text-[#5A6B6B]/60 hover:text-[#2E3A3A] dark:text-white/50 dark:hover:text-white text-xs cursor-pointer p-0.5"
                     aria-label="Clear search"
                   >
                     ×
