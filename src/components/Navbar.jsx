@@ -80,7 +80,12 @@ export default function Navbar({
   onSelectProject,
 }) {
   const [searchQuery, setSearchQuery] = useState('');
-  const [showAppearancePill, setShowAppearancePill] = useState(true);
+  const [showAppearancePill, setShowAppearancePill] = useState(false);
+
+  const closeSidebar = () => {
+    setMobileMenuOpen(false);
+    setShowAppearancePill(false);
+  };
 
   // Left sidebar menu items in EXACT requested order:
   // Home, About, Skills, Projects, Experiences, Certifications, Hobbies, Services, Testimonials, Contact
@@ -162,10 +167,11 @@ export default function Navbar({
   // - When clicked again: closes menu / goes to Home
   const handleLogoClick = () => {
     if (mobileMenuOpen) {
-      setMobileMenuOpen(false);
+      closeSidebar();
       setActivePage('home');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } else {
+      setShowAppearancePill(false);
       setMobileMenuOpen(true);
     }
   };
@@ -239,7 +245,7 @@ export default function Navbar({
         <div className="fixed inset-0 z-50 overflow-hidden">
           {/* Backdrop Overlay matching Image 2 */}
           <div
-            onClick={() => setMobileMenuOpen(false)}
+            onClick={closeSidebar}
             className="fixed inset-0 bg-black/40 backdrop-blur-sm transition-opacity cursor-pointer"
             aria-hidden="true"
           />
@@ -292,7 +298,7 @@ export default function Navbar({
               {/* Subtle Close Button in Upper Corner */}
               <button
                 type="button"
-                onClick={() => setMobileMenuOpen(false)}
+                onClick={closeSidebar}
                 className="absolute top-1.5 right-3 p-1.5 rounded-lg text-[#5A6B6B]/70 hover:text-[#2E3A3A] dark:text-white/50 dark:hover:text-white hover:bg-white/20 dark:hover:bg-white/10 transition-colors cursor-pointer"
                 title="Close sidebar"
                 aria-label="Close sidebar"
@@ -305,7 +311,7 @@ export default function Navbar({
                 type="button"
                 onClick={() => {
                   setActivePage('home');
-                  setMobileMenuOpen(false);
+                  closeSidebar();
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 }}
                 className="relative h-24 sm:h-28 w-auto flex items-center justify-center cursor-pointer select-none transition-transform hover:scale-105 active:scale-95 focus:outline-none bg-transparent"
@@ -348,7 +354,7 @@ export default function Navbar({
                     key={item.label}
                     type="button"
                     onClick={() => {
-                      setMobileMenuOpen(false);
+                      closeSidebar();
                       setSearchQuery('');
                       if (item.id === 'projects' && onSelectProject) {
                         onSelectProject('all');
@@ -386,7 +392,7 @@ export default function Navbar({
                         key={proj.name}
                         type="button"
                         onClick={() => {
-                          setMobileMenuOpen(false);
+                          closeSidebar();
                           setSearchQuery('');
                           if (onSelectProject) {
                             if (proj.id === 'more-systems') {
