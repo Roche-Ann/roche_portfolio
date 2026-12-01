@@ -1,7 +1,7 @@
 import React from 'react';
 import { X, Download, Printer, FileText } from 'lucide-react';
 import resumePdf from '../assets/resume.pdf';
-import profileImg from '../assets/profile.jpg';
+import profileImg from '../assets/profile.webp';
 
 export default function ResumeModal({ isOpen, onClose }) {
   if (!isOpen) return null;

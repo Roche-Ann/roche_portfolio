@@ -114,11 +114,22 @@
   }
   </script>
 
-  <!-- Google Fonts: Merienda, Noto Sans, Delius, Lato, Science Gothic, Space Mono -->
+  <!-- Resource Hints & Non-Blocking Google Fonts -->
+  <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Merienda:wght@300..900&family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Delius&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Science+Gothic:wght@300;400;700;900&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Delius&family=JetBrains+Mono:wght@400;500;600&family=Lato:wght@300;400;700;900&family=Merienda:wght@400;700;900&family=Noto+Sans:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap"
+    rel="stylesheet"
+    media="print"
+    onload="this.media='all'"
+  >
+  <noscript>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Delius&family=JetBrains+Mono:wght@400;500;600&family=Lato:wght@300;400;700;900&family=Merienda:wght@400;700;900&family=Noto+Sans:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    >
+  </noscript>
 
   <!-- Immediate Theme Initializer (Default: Plain White) -->
   <script>
@@ -140,17 +151,6 @@
     })();
   </script>
 
-  <!-- Clean URLs Dynamic Base Tag -->
-  <script>
-    (function () {
-      var path = window.location.pathname;
-      var baseHref = path.startsWith('/roche_portfolio') ? '/roche_portfolio/' : '/';
-      var base = document.createElement('base');
-      base.href = baseHref;
-      document.head.appendChild(base);
-    })();
-  </script>
-
   <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -158,8 +158,9 @@
       darkMode: 'class',
     };
   </script>
-  <script type="module" crossorigin src="./assets/index-DOUGj3k8.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-CAhONV1r.css">
+  <script type="module" crossorigin src="./assets/index-D7zY6YXs.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/jsx-runtime-Bki-Lnrc.js">
+  <link rel="stylesheet" crossorigin href="./assets/index-D_sc8Ny7.css">
 </head>
 <body class="bg-white text-[#5A6B6B] transition-colors">
   <div id="root"></div>

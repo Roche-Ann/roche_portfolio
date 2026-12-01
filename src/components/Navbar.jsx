@@ -8,7 +8,7 @@ import {
   Sun,
   Moon,
 } from 'lucide-react';
-import logoImg from '../assets/logo-navbar.png';
+import logoImg from '../assets/logo-navbar.webp';
 
 // Icons sourced directly from the project icons folder (/icons/)
 const IconAbout = ({ className = "w-4 h-4" }) => (
@@ -217,6 +217,9 @@ export default function Navbar({
           <img
             src={logoImg}
             alt="Roche-Ann P. Mapait"
+            width={137}
+            height={300}
+            decoding="async"
             className="h-14 sm:h-16 md:h-18 w-auto object-contain select-none"
             style={{
               background: 'transparent',
@@ -322,6 +325,9 @@ export default function Navbar({
                 <img
                   src={logoImg}
                   alt="Roche-Ann P. Mapait"
+                  width={137}
+                  height={300}
+                  decoding="async"
                   className="h-24 sm:h-28 w-auto object-contain select-none"
                   style={{
                     background: 'transparent',
@@ -362,11 +368,10 @@ export default function Navbar({
                       setActivePage(item.page);
                       window.scrollTo({ top: 0, behavior: 'smooth' });
                     }}
-                    className={`w-full flex items-center gap-3 px-3.5 py-3 sm:py-2.5 rounded-xl text-[15px] font-semibold transition-all cursor-pointer text-left font-delius tracking-wide touch-manipulation ${
-                      isActive
-                        ? 'nav-item-active bg-[#3E8E8E] text-white border-l-4 border-[#F5A06A] font-bold shadow-sm'
-                        : 'text-[#2E3A3A] dark:text-white/90 hover:bg-white/20 dark:hover:bg-white/10 hover:text-[#4F7A7A] dark:hover:text-[#FF8C42]'
-                    }`}
+                    className={`w-full flex items-center gap-3 px-3.5 py-3 sm:py-2.5 rounded-xl text-[15px] font-semibold transition-all cursor-pointer text-left font-delius tracking-wide touch-manipulation ${isActive
+                      ? 'nav-item-active bg-[#3E8E8E] text-white border-l-4 border-[#F5A06A] font-bold shadow-sm'
+                      : 'text-[#2E3A3A] dark:text-white/90 hover:bg-white/20 dark:hover:bg-white/10 hover:text-[#4F7A7A] dark:hover:text-[#FF8C42]'
+                      }`}
                     style={{ fontFamily: "'Delius', cursive" }}
                   >
                     <span className={isActive ? 'text-white [&>svg]:text-white' : ''}>
@@ -461,11 +466,10 @@ export default function Navbar({
               <button
                 type="button"
                 onClick={() => setTheme('dark')}
-                className={`w-9 h-9 sm:w-8 sm:h-8 rounded-full flex items-center justify-center transition-all cursor-pointer touch-manipulation ${
-                  theme === 'dark'
-                    ? 'bg-[#FF8C42]/20 text-[#FF8C42] scale-110 shadow-xs'
-                    : 'text-[#5A6B6B] dark:text-white/70 hover:text-[#2E3A3A] dark:hover:text-white hover:bg-gray-100 dark:hover:bg-white/10'
-                }`}
+                className={`w-9 h-9 sm:w-8 sm:h-8 rounded-full flex items-center justify-center transition-all cursor-pointer touch-manipulation ${theme === 'dark'
+                  ? 'bg-[#FF8C42]/20 text-[#FF8C42] scale-110 shadow-xs'
+                  : 'text-[#5A6B6B] dark:text-white/70 hover:text-[#2E3A3A] dark:hover:text-white hover:bg-gray-100 dark:hover:bg-white/10'
+                  }`}
                 title="Sunset Dark Mode"
                 aria-label="Sunset Dark Mode"
               >
@@ -476,11 +480,10 @@ export default function Navbar({
               <button
                 type="button"
                 onClick={() => setTheme('earthy')}
-                className={`w-9 h-9 sm:w-8 sm:h-8 rounded-full flex items-center justify-center transition-all cursor-pointer my-1 touch-manipulation ${
-                  theme === 'earthy'
-                    ? 'bg-[#A96A75]/20 text-[#A96A75] scale-110 shadow-xs'
-                    : 'text-[#5A6B6B] dark:text-white/70 hover:text-[#2E3A3A] dark:hover:text-white hover:bg-gray-100 dark:hover:bg-white/10'
-                }`}
+                className={`w-9 h-9 sm:w-8 sm:h-8 rounded-full flex items-center justify-center transition-all cursor-pointer my-1 touch-manipulation ${theme === 'earthy'
+                  ? 'bg-[#A96A75]/20 text-[#A96A75] scale-110 shadow-xs'
+                  : 'text-[#5A6B6B] dark:text-white/70 hover:text-[#2E3A3A] dark:hover:text-white hover:bg-gray-100 dark:hover:bg-white/10'
+                  }`}
                 title="Earthy Light Mode"
                 aria-label="Earthy Light Mode"
               >
@@ -491,11 +494,10 @@ export default function Navbar({
               <button
                 type="button"
                 onClick={() => setTheme('white')}
-                className={`w-9 h-9 sm:w-8 sm:h-8 rounded-full flex items-center justify-center transition-all cursor-pointer touch-manipulation ${
-                  theme === 'white'
-                    ? 'bg-[#3E8E8E]/20 text-[#3E8E8E] scale-110 shadow-xs'
-                    : 'text-[#5A6B6B] dark:text-white/70 hover:text-[#2E3A3A] dark:hover:text-white hover:bg-gray-100 dark:hover:bg-white/10'
-                }`}
+                className={`w-9 h-9 sm:w-8 sm:h-8 rounded-full flex items-center justify-center transition-all cursor-pointer touch-manipulation ${theme === 'white'
+                  ? 'bg-[#3E8E8E]/20 text-[#3E8E8E] scale-110 shadow-xs'
+                  : 'text-[#5A6B6B] dark:text-white/70 hover:text-[#2E3A3A] dark:hover:text-white hover:bg-gray-100 dark:hover:bg-white/10'
+                  }`}
                 title="Plain White Mode"
                 aria-label="Plain White Mode"
               >

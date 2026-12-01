@@ -368,6 +368,7 @@ input, textarea {
   display: flex;
   width: max-content;
   will-change: transform;
+  contain: layout style;
   animation: testimonialMarqueeLeft 42s linear infinite;
 }
 
@@ -375,6 +376,7 @@ input, textarea {
   display: flex;
   width: max-content;
   will-change: transform;
+  contain: layout style;
   animation: testimonialMarqueeRight 45s linear infinite;
 }
 
@@ -382,6 +384,7 @@ input, textarea {
   display: flex;
   width: max-content;
   will-change: transform;
+  contain: layout style;
   animation: testimonialMarqueeRight 48s linear infinite;
 }
 
@@ -436,6 +439,12 @@ html.theme-sunset .testimonial-glass-card {
 html.dark .testimonial-glass-card:hover,
 html.theme-sunset .testimonial-glass-card:hover {
   border-color: #FF8C42 !important;
+}
+
+/* Skip layout/paint work for off-screen Home sections until scrolled near */
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 420px;
 }
 
 /* Mobile-safe Hero Quick Badges (prevents PHP/MySQL overflow on all devices) */

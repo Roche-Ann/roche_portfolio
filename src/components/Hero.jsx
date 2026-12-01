@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import smileImg from '../assets/roche-smile.png';
-import seriousImg from '../assets/roche-serious.png';
-import smirkImg from '../assets/roche-smirk.png';
+import smileImg from '../assets/roche-smile.webp';
+import seriousImg from '../assets/roche-serious.webp';
+import smirkImg from '../assets/roche-smirk.webp';
 import SocialLinks from './Common/SocialLinks';
 
 const expressionMap = {
@@ -33,12 +33,22 @@ export default function Hero({ onOpenResume, onNavigateContact }) {
     return () => clearInterval(timer);
   }, []);
 
-  // Preload expression images for zero-lag switching
+  // Preload alternate expression images cleanly during idle time so initial load is instant
   useEffect(() => {
-    Object.values(expressionMap).forEach((src) => {
-      const img = new Image();
-      img.src = src;
-    });
+    const preloadOthers = () => {
+      [smileImg, smirkImg].forEach((src) => {
+        const img = new Image();
+        img.decoding = 'async';
+        img.src = src;
+      });
+    };
+
+    if (typeof window !== 'undefined' && 'requestIdleCallback' in window) {
+      const id = window.requestIdleCallback(preloadOthers, { timeout: 1500 });
+      return () => window.cancelIdleCallback(id);
+    }
+    const timer = setTimeout(preloadOthers, 700);
+    return () => clearTimeout(timer);
   }, []);
 
   // Click handler: cycle through the expressions (all hands down)
@@ -54,10 +64,10 @@ export default function Hero({ onOpenResume, onNavigateContact }) {
 
   return (
     <section className="relative pt-16 pb-16 md:pt-16 md:pb-28 overflow-hidden bg-transparent transition-colors">
-      {/* Ambient Earthy Blobs */}
-      <div className="ambient-blobs absolute -top-32 -left-32 w-96 h-96 bg-[#D5BFAE]/30 dark:bg-[#3D3550]/20 rounded-full blur-3xl pointer-events-none"></div>
-      <div className="ambient-blobs absolute top-1/2 -right-32 w-96 h-96 bg-[#A96A75]/15 dark:bg-[#FF8C42]/10 rounded-full blur-3xl pointer-events-none"></div>
-      <div className="ambient-blobs absolute bottom-0 left-1/3 w-80 h-80 bg-[#6E8B7A]/20 dark:bg-[#4E6E5D]/15 rounded-full blur-3xl pointer-events-none"></div>
+      {/* Ambient Earthy Blobs (hidden on small phones to keep mobile GPU scrolling silky smooth) */}
+      <div className="ambient-blobs hidden sm:block absolute -top-32 -left-32 w-96 h-96 bg-[#D5BFAE]/30 dark:bg-[#3D3550]/20 rounded-full blur-3xl pointer-events-none"></div>
+      <div className="ambient-blobs hidden sm:block absolute top-1/2 -right-32 w-96 h-96 bg-[#A96A75]/15 dark:bg-[#FF8C42]/10 rounded-full blur-3xl pointer-events-none"></div>
+      <div className="ambient-blobs hidden sm:block absolute bottom-0 left-1/3 w-80 h-80 bg-[#6E8B7A]/20 dark:bg-[#4E6E5D]/15 rounded-full blur-3xl pointer-events-none"></div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
@@ -134,6 +144,10 @@ export default function Hero({ onOpenResume, onNavigateContact }) {
                 key={expression}
                 src={currentImgSrc}
                 alt="Roche-Ann P. Mapait"
+                width={720}
+                height={1572}
+                decoding="async"
+                fetchPriority="high"
                 className="w-full h-auto object-contain select-none"
                 style={{
                   background: 'transparent',
@@ -145,13 +159,13 @@ export default function Hero({ onOpenResume, onNavigateContact }) {
                   target.dataset.attempts = String(attempts + 1);
                   const expName = expression === 'serious' ? 'roche-serious' : expression === 'smirk' ? 'roche-smirk' : 'roche-smile';
                   if (attempts === 0) {
-                    target.src = `./assets/${expName}.png`;
+                    target.src = `./assets/${expName}.webp`;
                   } else if (attempts === 1) {
-                    target.src = `./assets/${expName}.PNG`;
+                    target.src = `./assets/${expName}.png`;
                   } else if (attempts === 2) {
-                    target.src = `assets/${expName}.png`;
+                    target.src = `./assets/${expName}.PNG`;
                   } else if (attempts === 3) {
-                    target.src = `/assets/${expName}.png`;
+                    target.src = `/assets/${expName}.webp`;
                   }
                 }}
               />

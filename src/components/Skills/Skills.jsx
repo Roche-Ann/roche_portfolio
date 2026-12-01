@@ -1,17 +1,17 @@
 import React, { useState } from 'react';
-import htmlLogo from '../../assets/skills-logos/html.PNG';
-import cssLogo from '../../assets/skills-logos/css.PNG';
-import jsLogo from '../../assets/skills-logos/javascript.PNG';
-import reactLogo from '../../assets/skills-logos/react.js.PNG';
-import phpLogo from '../../assets/skills-logos/php.PNG';
-import mysqlLogo from '../../assets/skills-logos/mysql.PNG';
-import phpmyadminLogo from '../../assets/skills-logos/phymyadmin.PNG';
-import xamppLogo from '../../assets/skills-logos/xampp.PNG';
-import gitLogo from '../../assets/skills-logos/git.PNG';
-import githubLogo from '../../assets/skills-logos/github.PNG';
-import figmaLogo from '../../assets/skills-logos/figma.PNG';
-import wordLogo from '../../assets/skills-logos/word.PNG';
-import excelLogo from '../../assets/skills-logos/excel.PNG';
+import htmlLogo from '../../assets/skills-logos/html.webp';
+import cssLogo from '../../assets/skills-logos/css.webp';
+import jsLogo from '../../assets/skills-logos/javascript.webp';
+import reactLogo from '../../assets/skills-logos/react.js.webp';
+import phpLogo from '../../assets/skills-logos/php.webp';
+import mysqlLogo from '../../assets/skills-logos/mysql.webp';
+import phpmyadminLogo from '../../assets/skills-logos/phymyadmin.webp';
+import xamppLogo from '../../assets/skills-logos/xampp.webp';
+import gitLogo from '../../assets/skills-logos/git.webp';
+import githubLogo from '../../assets/skills-logos/github.webp';
+import figmaLogo from '../../assets/skills-logos/figma.webp';
+import wordLogo from '../../assets/skills-logos/word.webp';
+import excelLogo from '../../assets/skills-logos/excel.webp';
 
 const skillsList = [
   { id: 'html', name: 'HTML5', logo: htmlLogo, category: 'Frontend', group: 'frontend' },
@@ -93,6 +93,9 @@ export default function Skills() {
               <img
                 src={skill.logo}
                 alt={skill.name}
+                width={64}
+                height={64}
+                decoding="async"
                 className="max-w-full max-h-full object-contain filter drop-shadow-sm group-hover:scale-110 transition-transform duration-300"
                 loading="lazy"
               />

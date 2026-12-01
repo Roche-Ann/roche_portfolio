@@ -1,24 +1,26 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, Suspense, lazy } from 'react';
 import Navbar from './components/Navbar';
 import Home from './pages/Home';
-import About from './pages/About';
-import SkillsPage from './pages/SkillsPage';
-import ExperiencesPage from './pages/ExperiencesPage';
-import HobbiesPage from './pages/HobbiesPage';
-import Services from './pages/Services';
-import Projects from './pages/Projects';
-import Certifications from './pages/Certifications';
-import Testimonials from './pages/Testimonials';
-import Contact from './pages/Contact';
-import NotFound from './pages/NotFound';
-import ResumeModal from './components/ResumeModal';
-import AdminModal from './components/Admin/AdminModal';
 import ErrorBoundary from './components/Common/ErrorBoundary';
 import NetworkStatus from './components/Common/NetworkStatus';
 import { initCodeProtection } from './utils/codeProtection';
 import { safeFetch } from './utils/apiClient';
 import './styles/theme.css';
 import './styles/animations.css';
+
+// Lazy-load secondary pages and modals so initial page open is lightweight and instant
+const About = lazy(() => import('./pages/About'));
+const SkillsPage = lazy(() => import('./pages/SkillsPage'));
+const ExperiencesPage = lazy(() => import('./pages/ExperiencesPage'));
+const HobbiesPage = lazy(() => import('./pages/HobbiesPage'));
+const Services = lazy(() => import('./pages/Services'));
+const Projects = lazy(() => import('./pages/Projects'));
+const Certifications = lazy(() => import('./pages/Certifications'));
+const Testimonials = lazy(() => import('./pages/Testimonials'));
+const Contact = lazy(() => import('./pages/Contact'));
+const NotFound = lazy(() => import('./pages/NotFound'));
+const ResumeModal = lazy(() => import('./components/ResumeModal'));
+const AdminModal = lazy(() => import('./components/Admin/AdminModal'));
 
 const VALID_PAGES = [
   'home',
@@ -137,22 +139,38 @@ export default function App() {
     };
     window.addEventListener('keydown', handleAdminShortcut);
 
-    // Initial audit log for page access
-    try {
-      safeFetch('./api/audit.php', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          action: 'PAGE_VIEW',
-          user: 'Visitor',
-          details: `Loaded clean route: ${window.location.pathname}`
-        })
-      }, 4000).catch(() => { });
-    } catch (ignore) { }
+    // Defer initial audit log until browser is idle so it never slows first paint
+    const logAudit = () => {
+      try {
+        safeFetch('./api/audit.php', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'PAGE_VIEW',
+            user: 'Visitor',
+            details: `Loaded clean route: ${window.location.pathname}`
+          })
+        }, 4000).catch(() => { });
+      } catch (ignore) { }
+    };
+
+    let idleId = null;
+    let auditTimer = null;
+    if ('requestIdleCallback' in window) {
+      idleId = window.requestIdleCallback(logAudit, { timeout: 2500 });
+    } else {
+      auditTimer = setTimeout(logAudit, 1200);
+    }
 
     return () => {
       cleanupProtection();
       window.removeEventListener('keydown', handleAdminShortcut);
+      if (idleId !== null && 'cancelIdleCallback' in window) {
+        window.cancelIdleCallback(idleId);
+      }
+      if (auditTimer !== null) {
+        clearTimeout(auditTimer);
+      }
     };
   }, []);
 
@@ -252,50 +270,60 @@ export default function App() {
 
         {/* Main Page View */}
         <main className="flex-1">
-          {activePage === 'home' && (
-            <Home
-              onOpenResume={() => setIsResumeOpen(true)}
-              onNavigateContact={() => handlePageChange('contact')}
-              onNavigatePage={(page) => handlePageChange(page)}
-            />
-          )}
-          {activePage === 'about' && (
-            <About
-              onOpenResume={() => setIsResumeOpen(true)}
-              onNavigateContact={() => handlePageChange('contact')}
-            />
-          )}
-          {activePage === 'skills' && <SkillsPage />}
-          {activePage === 'experiences' && <ExperiencesPage />}
-          {activePage === 'hobbies' && <HobbiesPage />}
-          {activePage === 'services' && (
-            <Services onNavigateContact={() => handlePageChange('contact')} />
-          )}
-          {activePage === 'projects' && (
-            <Projects
-              initialFilter={projectFilter}
-              onSelectFilter={(f) => setProjectFilter(f)}
-            />
-          )}
-          {activePage === 'certifications' && <Certifications />}
-          {activePage === 'testimonials' && <Testimonials />}
-          {activePage === 'contact' && <Contact />}
-          {activePage === 'not-found' && (
-            <NotFound onNavigateHome={() => handlePageChange('home')} />
-          )}
+          <Suspense fallback={<div className="min-h-[60vh]" />}>
+            {activePage === 'home' && (
+              <Home
+                onOpenResume={() => setIsResumeOpen(true)}
+                onNavigateContact={() => handlePageChange('contact')}
+                onNavigatePage={(page) => handlePageChange(page)}
+              />
+            )}
+            {activePage === 'about' && (
+              <About
+                onOpenResume={() => setIsResumeOpen(true)}
+                onNavigateContact={() => handlePageChange('contact')}
+              />
+            )}
+            {activePage === 'skills' && <SkillsPage />}
+            {activePage === 'experiences' && <ExperiencesPage />}
+            {activePage === 'hobbies' && <HobbiesPage />}
+            {activePage === 'services' && (
+              <Services onNavigateContact={() => handlePageChange('contact')} />
+            )}
+            {activePage === 'projects' && (
+              <Projects
+                initialFilter={projectFilter}
+                onSelectFilter={(f) => setProjectFilter(f)}
+              />
+            )}
+            {activePage === 'certifications' && <Certifications />}
+            {activePage === 'testimonials' && <Testimonials />}
+            {activePage === 'contact' && <Contact />}
+            {activePage === 'not-found' && (
+              <NotFound onNavigateHome={() => handlePageChange('home')} />
+            )}
+          </Suspense>
         </main>
 
         {/* Resume Pop-up Modal */}
-        <ResumeModal
-          isOpen={isResumeOpen}
-          onClose={() => setIsResumeOpen(false)}
-        />
+        {isResumeOpen && (
+          <Suspense fallback={null}>
+            <ResumeModal
+              isOpen={isResumeOpen}
+              onClose={() => setIsResumeOpen(false)}
+            />
+          </Suspense>
+        )}
 
         {/* Admin Security & Audit Modal */}
-        <AdminModal
-          isOpen={isAdminOpen}
-          onClose={() => setIsAdminOpen(false)}
-        />
+        {isAdminOpen && (
+          <Suspense fallback={null}>
+            <AdminModal
+              isOpen={isAdminOpen}
+              onClose={() => setIsAdminOpen(false)}
+            />
+          </Suspense>
+        )}
 
         {/* Footer: Centered copyright, no public admin button */}
         {activePage !== 'home' && (

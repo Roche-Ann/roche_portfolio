@@ -1,18 +1,18 @@
 /* Animations: Book Flip, Typing, Soft View Fade, Popups */
 
-/* Soft 400ms Fade Transition for Views */
+/* Snappy GPU-composited Fade Transition for Views */
 .view-fade {
-  animation: fadeIn 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  animation: fadeIn 0.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 @keyframes fadeIn {
   from {
-    opacity: 0;
-    transform: translateY(8px);
+    opacity: 0.01;
+    transform: translate3d(0, 4px, 0);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translate3d(0, 0, 0);
   }
 }
 

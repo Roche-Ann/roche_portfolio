@@ -14,7 +14,7 @@ import Skills from '../components/Skills/Skills';
 import ProjectCard from '../components/Projects/ProjectCard';
 import ContactForm from '../components/Contact/ContactForm';
 import SocialLinks from '../components/Common/SocialLinks';
-import certImg from '../assets/cloudtech-certificate.png';
+import certImg from '../assets/cloudtech-certificate.webp';
 
 const summaryProjects = [
   {
@@ -159,7 +159,7 @@ export default function Home({
       </section>
 
       {/* 4. FEATURED PROJECTS SUMMARY SECTION */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      <section className="cv-auto max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
           <div className="space-y-1">
             <h2 className="text-2xl sm:text-3xl font-black text-[#2E3433] dark:text-white">
@@ -185,7 +185,7 @@ export default function Home({
       </section>
 
       {/* 5. CERTIFICATIONS SUMMARY SECTION */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      <section className="cv-auto max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
           <div className="space-y-1">
             <h2 className="text-2xl sm:text-3xl font-black text-[#2E3433] dark:text-white">
@@ -211,6 +211,8 @@ export default function Home({
                 <img
                   src={certImg}
                   alt="CloudTech Certificate"
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-auto object-cover"
                 />
               </div>
@@ -233,7 +235,7 @@ export default function Home({
       </section>
 
       {/* 6. CONTACT SUMMARY SECTION */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      <section className="cv-auto max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         <div className="text-center max-w-2xl mx-auto space-y-2">
           <span className="text-[11px] font-bold uppercase tracking-wider text-[#A96A75] dark:text-[#FF8C42]">
             Get In Touch

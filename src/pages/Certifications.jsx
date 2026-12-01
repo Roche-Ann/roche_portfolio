@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { Award, CheckCircle2, Calendar, BookOpen, Sparkles, MapPin, ShieldCheck, X, ExternalLink } from 'lucide-react';
-import cloudtechImg from '../assets/cloudtech-certificate.png';
-import bitzImg from '../assets/bitz-certificate.png';
-import simpImg from '../assets/simp-certificate.png';
+import cloudtechImg from '../assets/cloudtech-certificate.webp';
+import bitzImg from '../assets/bitz-certificate.webp';
+import simpImg from '../assets/simp-certificate.webp';
 
 const certificates = [
   {
