@@ -97,17 +97,17 @@ export default function Hero({ onOpenResume, onNavigateContact }) {
             </div>
 
             {/* Quick Badges */}
-            <div className="pt-4 grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-4 max-w-lg mx-auto lg:mx-0">
-              <div className="bg-white dark:bg-[#1E1A29] p-3 rounded-xl border border-[#D5BFAE] dark:border-[#3D3550] text-center shadow-sm">
+            <div className="hero-badges-grid pt-4 grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-4 max-w-xl mx-auto lg:mx-0">
+              <div className="bg-white dark:bg-[#1E1A29] p-3 rounded-xl border border-[#D5BFAE] dark:border-[#3D3550] text-center shadow-sm min-w-0 overflow-hidden flex flex-col justify-center">
                 <div className="text-xl sm:text-2xl font-black text-[#2E3433] dark:text-white">BS IT</div>
                 <div className="text-[11px] sm:text-xs text-[#5F6650] dark:text-[#D4AFB9] font-medium">Graduate Degree</div>
               </div>
-              <div className="bg-white dark:bg-[#1E1A29] p-3 rounded-xl border border-[#D5BFAE] dark:border-[#3D3550] text-center shadow-sm">
+              <div className="bg-white dark:bg-[#1E1A29] p-3 rounded-xl border border-[#D5BFAE] dark:border-[#3D3550] text-center shadow-sm min-w-0 overflow-hidden flex flex-col justify-center">
                 <div className="text-xl sm:text-2xl font-black text-[#A96A75] dark:text-[#FF8C42]">6+</div>
                 <div className="text-[11px] sm:text-xs text-[#5F6650] dark:text-[#D4AFB9] font-medium">Core Projects</div>
               </div>
-              <div className="col-span-2 sm:col-span-1 bg-white dark:bg-[#1E1A29] p-3 rounded-xl border border-[#D5BFAE] dark:border-[#3D3550] text-center shadow-sm">
-                <div className="text-xl sm:text-[20px] font-black text-[#6E8B7A] dark:text-[#4E6E5D] whitespace-nowrap">PHP/MySQL</div>
+              <div className="hero-badge-php col-span-2 sm:col-span-1 bg-white dark:bg-[#1E1A29] p-3 rounded-xl border border-[#D5BFAE] dark:border-[#3D3550] text-center shadow-sm min-w-0 overflow-hidden flex flex-col justify-center">
+                <div className="hero-badge-php-title text-lg sm:text-base md:text-lg xl:text-xl font-black text-[#6E8B7A] dark:text-[#4E6E5D] break-words leading-snug">PHP/MySQL</div>
                 <div className="text-[11px] text-[#5F6650] dark:text-[#D4AFB9] font-medium leading-tight mt-0.5">Adaptable for new technologies</div>
               </div>
             </div>
