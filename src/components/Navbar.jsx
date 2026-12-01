@@ -13,31 +13,31 @@ import logoImg from '../assets/logo-navbar.png';
 // Icons sourced directly from the project icons folder (/icons/)
 const IconAbout = ({ className = "w-4 h-4" }) => (
   <svg viewBox="0 0 40 40" className={className} fill="currentColor" aria-hidden="true">
-    <path d="M9.42,29.08q2.46-1.76 5.06-2.73T20,25.39t5.54,0.97t5.07,2.73q1.71-2.07 2.49-4.32T33.89,20q0-5.88-4.01-9.88T20,6.11t-9.88,4.01T6.11,20q0,2.51 0.8,4.76t2.51,4.32Zm6.49-9.35q-1.66-1.66-1.66-4.09t1.66-4.09T20,9.89t4.09,1.66t1.66,4.09t-1.66,4.09T20,21.39t-4.09-1.66ZM20,36.67q-3.43,0-6.47-1.31T8.22,31.78T4.65,26.47T3.33,20q0-3.46 1.31-6.49T8.22,8.22t5.31-3.58T20,3.33q3.46,0 6.49,1.31t5.29,3.58t3.58,5.29T36.67,20q0,3.43-1.31,6.47t-3.58,5.31t-5.29,3.58T20,36.67Zm4.38-3.44q2.11-0.66 4.07-2.17q-1.96-1.4-4.08-2.15T20,28.17t-4.36,0.74t-4.08,2.15q1.96,1.51 4.07,2.17T20,33.89t4.38-0.66ZM22.14,17.78q0.83-0.83 0.83-2.14T22.14,13.5T20,12.67T17.86,13.5t-0.83,2.14t0.83,2.14T20,18.61t2.14-0.83ZM20,15.64Zm0,15.39Z"/>
+    <path d="M9.42,29.08q2.46-1.76 5.06-2.73T20,25.39t5.54,0.97t5.07,2.73q1.71-2.07 2.49-4.32T33.89,20q0-5.88-4.01-9.88T20,6.11t-9.88,4.01T6.11,20q0,2.51 0.8,4.76t2.51,4.32Zm6.49-9.35q-1.66-1.66-1.66-4.09t1.66-4.09T20,9.89t4.09,1.66t1.66,4.09t-1.66,4.09T20,21.39t-4.09-1.66ZM20,36.67q-3.43,0-6.47-1.31T8.22,31.78T4.65,26.47T3.33,20q0-3.46 1.31-6.49T8.22,8.22t5.31-3.58T20,3.33q3.46,0 6.49,1.31t5.29,3.58t3.58,5.29T36.67,20q0,3.43-1.31,6.47t-3.58,5.31t-5.29,3.58T20,36.67Zm4.38-3.44q2.11-0.66 4.07-2.17q-1.96-1.4-4.08-2.15T20,28.17t-4.36,0.74t-4.08,2.15q1.96,1.51 4.07,2.17T20,33.89t4.38-0.66ZM22.14,17.78q0.83-0.83 0.83-2.14T22.14,13.5T20,12.67T17.86,13.5t-0.83,2.14t0.83,2.14T20,18.61t2.14-0.83ZM20,15.64Zm0,15.39Z" />
   </svg>
 );
 
 const IconComputer = ({ className = "w-4 h-4" }) => (
   <svg viewBox="0 0 40 40" className={className} fill="currentColor" aria-hidden="true">
-    <path d="M1.67,35V32.22H38.33V35H1.67Zm4.44-5q-1.12,0-1.95-0.83T3.33,27.22V7.78q0-1.12 0.83-1.95T6.11,5H33.89q1.12,0 1.95,0.83t0.83,1.95V27.22q0,1.12-0.83,1.95T33.89,30H6.11Zm0-2.78H33.89V7.78H6.11V27.22Zm0,0V7.78V27.22Z"/>
+    <path d="M1.67,35V32.22H38.33V35H1.67Zm4.44-5q-1.12,0-1.95-0.83T3.33,27.22V7.78q0-1.12 0.83-1.95T6.11,5H33.89q1.12,0 1.95,0.83t0.83,1.95V27.22q0,1.12-0.83,1.95T33.89,30H6.11Zm0-2.78H33.89V7.78H6.11V27.22Zm0,0V7.78V27.22Z" />
   </svg>
 );
 
 const IconProjects = ({ className = "w-4 h-4" }) => (
   <svg viewBox="0 0 40 40" className={className} fill="currentColor" aria-hidden="true">
-    <path d="M6.11,30.56V9.44v2.78V23.36q0,0 0,2.5t0,6.08V30.56Zm0,2.78q-1.12,0-1.95-0.84T3.33,30.56V9.44q0-1.1 0.83-1.94T6.11,6.67H17.25l2.78,2.78H33.89q1.1,0 1.94,0.84t0.84,1.94V23.36H33.89V12.22H18.88L16.1,9.44H6.11V30.56H17.08v2.78H6.11Zm19.36,4.19l-5.61-5.58l5.61-5.58l1.94,1.96l-3.63,3.63l3.63,3.62l-1.94,1.96Zm7.22,0l-1.94-1.96l3.63-3.62l-3.63-3.63l1.94-1.96l5.61,5.58l-5.61,5.58Z"/>
+    <path d="M6.11,30.56V9.44v2.78V23.36q0,0 0,2.5t0,6.08V30.56Zm0,2.78q-1.12,0-1.95-0.84T3.33,30.56V9.44q0-1.1 0.83-1.94T6.11,6.67H17.25l2.78,2.78H33.89q1.1,0 1.94,0.84t0.84,1.94V23.36H33.89V12.22H18.88L16.1,9.44H6.11V30.56H17.08v2.78H6.11Zm19.36,4.19l-5.61-5.58l5.61-5.58l1.94,1.96l-3.63,3.63l3.63,3.62l-1.94,1.96Zm7.22,0l-1.94-1.96l3.63-3.62l-3.63-3.63l1.94-1.96l5.61,5.58l-5.61,5.58Z" />
   </svg>
 );
 
 const IconTestimonials = ({ className = "w-4 h-4" }) => (
   <svg viewBox="0 0 40 40" className={className} fill="currentColor" aria-hidden="true">
-    <path d="M15.13,23.75L20,20.79l4.88,2.96l-1.29-5.54l4.33-3.75L22.21,14L20,8.75L17.79,14l-5.71,0.46l4.33,3.75l-1.29,5.54ZM3.33,36.67V6.11q0-1.12 0.83-1.95T6.11,3.33H33.89q1.12,0 1.95,0.83t0.83,1.95V27.22q0,1.12-0.83,1.95T33.89,30H10L3.33,36.67Zm5.47-9.44H33.89V6.11H6.11V30.07l2.69-2.85Zm-2.69,0V6.11V27.22Z"/>
+    <path d="M15.13,23.75L20,20.79l4.88,2.96l-1.29-5.54l4.33-3.75L22.21,14L20,8.75L17.79,14l-5.71,0.46l4.33,3.75l-1.29,5.54ZM3.33,36.67V6.11q0-1.12 0.83-1.95T6.11,3.33H33.89q1.12,0 1.95,0.83t0.83,1.95V27.22q0,1.12-0.83,1.95T33.89,30H10L3.33,36.67Zm5.47-9.44H33.89V6.11H6.11V30.07l2.69-2.85Zm-2.69,0V6.11V27.22Z" />
   </svg>
 );
 
 const IconContacts = ({ className = "w-4 h-4" }) => (
   <svg viewBox="0 0 40 40" className={className} fill="currentColor" aria-hidden="true">
-    <path d="M6.11,33.33q-1.12,0-1.95-0.83T3.33,30.56V9.44q0-1.12 0.83-1.95T6.11,6.67H33.89q1.12,0 1.95,0.83t0.83,1.95V30.56q0,1.12-0.83,1.95t-1.95,0.83H6.11ZM20,21.06L6.11,12.08V30.56H33.89V12.08L20,21.06Zm0-2.78L33.78,9.44H6.25L20,18.28ZM6.11,12.08V9.44v2.64V30.56V12.08Z"/>
+    <path d="M6.11,33.33q-1.12,0-1.95-0.83T3.33,30.56V9.44q0-1.12 0.83-1.95T6.11,6.67H33.89q1.12,0 1.95,0.83t0.83,1.95V30.56q0,1.12-0.83,1.95t-1.95,0.83H6.11ZM20,21.06L6.11,12.08V30.56H33.89V12.08L20,21.06Zm0-2.78L33.78,9.44H6.25L20,18.28ZM6.11,12.08V9.44v2.64V30.56V12.08Z" />
   </svg>
 );
 
@@ -203,8 +203,8 @@ export default function Navbar({
         <button
           type="button"
           onClick={handleLogoClick}
-          className="relative h-14 sm:h-16 md:h-18 w-auto flex items-center justify-center cursor-pointer select-none transition-transform hover:scale-110 active:scale-95 focus:outline-none bg-transparent"
-          style={{ background: 'transparent' }}
+          className="relative h-14 sm:h-16 md:h-18 min-w-[44px] min-h-[44px] w-auto flex items-center justify-center cursor-pointer select-none transition-transform hover:scale-110 active:scale-95 focus:outline-none bg-transparent touch-manipulation"
+          style={{ background: 'transparent', touchAction: 'manipulation' }}
           title={mobileMenuOpen ? "Close Menu / Go to Home" : "Open Menu / Go to Home"}
           aria-label="Logo Picture Menu Toggle"
         >
@@ -246,14 +246,14 @@ export default function Navbar({
 
           {/* Left Sidebar Panel with authentic frosted glassmorphism matching Image 2 */}
           <aside
-            className="slide-in-left fixed top-0 left-0 bottom-0 z-50 w-72 sm:w-80 backdrop-blur-md text-[#2E3A3A] dark:text-white shadow-2xl flex flex-col border-r border-white/60 dark:border-white/10 overflow-y-auto transition-all font-navbar sidebar-panel"
+            className="slide-in-left fixed top-0 left-0 bottom-0 z-50 w-72 max-w-[calc(100vw-64px)] sm:w-80 sm:max-w-none backdrop-blur-md text-[#2E3A3A] dark:text-white shadow-2xl flex flex-col border-r border-white/60 dark:border-white/10 overflow-y-auto overscroll-contain transition-all font-navbar sidebar-panel"
             style={{
               fontFamily: "'Delius', 'Lato', 'Science Gothic', 'Space Mono', sans-serif",
               backgroundColor: isDark
                 ? 'rgba(18, 16, 24, 0.45)'
                 : theme === 'earthy'
-                ? 'rgba(253, 249, 243, 0.12)'
-                : 'rgba(255, 255, 255, 0.08)',
+                  ? 'rgba(253, 249, 243, 0.12)'
+                  : 'rgba(255, 255, 255, 0.08)',
               backdropFilter: 'blur(16px) saturate(180%)',
               WebkitBackdropFilter: 'blur(16px) saturate(180%)',
               borderRight: '1px solid rgba(255, 255, 255, 0.55)',
@@ -340,12 +340,13 @@ export default function Navbar({
             </div>
 
             {/* 3. MAIN NAVIGATION MENU */}
-            <nav className="flex-1 px-3 py-2 space-y-1 overflow-y-auto">
+            <nav className="flex-1 px-3 py-2 space-y-1.5 sm:space-y-1 overflow-y-auto">
               {filteredMenuItems.map((item) => {
                 const isActive = activePage === item.page;
                 return (
                   <button
                     key={item.label}
+                    type="button"
                     onClick={() => {
                       setMobileMenuOpen(false);
                       setSearchQuery('');
@@ -355,7 +356,7 @@ export default function Navbar({
                       setActivePage(item.page);
                       window.scrollTo({ top: 0, behavior: 'smooth' });
                     }}
-                    className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-[15px] font-semibold transition-all cursor-pointer text-left font-delius tracking-wide ${
+                    className={`w-full flex items-center gap-3 px-3.5 py-3 sm:py-2.5 rounded-xl text-[15px] font-semibold transition-all cursor-pointer text-left font-delius tracking-wide touch-manipulation ${
                       isActive
                         ? 'nav-item-active bg-[#3E8E8E] text-white border-l-4 border-[#F5A06A] font-bold shadow-sm'
                         : 'text-[#2E3A3A] dark:text-white/90 hover:bg-white/20 dark:hover:bg-white/10 hover:text-[#4F7A7A] dark:hover:text-[#FF8C42]'
@@ -383,6 +384,7 @@ export default function Navbar({
                     {filteredProjects.map((proj) => (
                       <button
                         key={proj.name}
+                        type="button"
                         onClick={() => {
                           setMobileMenuOpen(false);
                           setSearchQuery('');
@@ -397,7 +399,7 @@ export default function Navbar({
                           }
                           window.scrollTo({ top: 0, behavior: 'smooth' });
                         }}
-                        className="w-full flex items-center gap-2.5 px-3.5 py-2 rounded-lg text-sm font-medium text-[#2E3A3A] dark:text-white/80 hover:text-[#4F7A7A] dark:hover:text-white hover:bg-white/20 dark:hover:bg-white/10 transition-colors cursor-pointer text-left font-delius"
+                        className="w-full flex items-center gap-2.5 px-3.5 py-2.5 sm:py-2 rounded-lg text-sm font-medium text-[#2E3A3A] dark:text-white/80 hover:text-[#4F7A7A] dark:hover:text-white hover:bg-white/20 dark:hover:bg-white/10 transition-colors cursor-pointer text-left font-delius touch-manipulation"
                         style={{ fontFamily: "'Delius', cursive" }}
                       >
                         <span className={`w-2 h-2 rounded-full shrink-0 ${proj.dotColor}`}></span>
@@ -423,7 +425,7 @@ export default function Navbar({
               <button
                 type="button"
                 onClick={() => setShowAppearancePill((prev) => !prev)}
-                className="w-full py-2.5 px-3 rounded-lg text-xs font-semibold text-[#2E3A3A] dark:text-white transition-all cursor-pointer shadow-xs font-lato text-center tracking-normal active:scale-[0.98]"
+                className="w-full py-3 sm:py-2.5 px-3 rounded-lg text-xs font-semibold text-[#2E3A3A] dark:text-white transition-all cursor-pointer shadow-xs font-lato text-center tracking-normal active:scale-[0.98] touch-manipulation"
                 style={{
                   backgroundColor: isDark
                     ? '#3D3550'
@@ -442,7 +444,7 @@ export default function Navbar({
           {/* 5. FLOATING VERTICAL THEME PILL (Exact match to uploaded picture) */}
           {showAppearancePill && (
             <div
-              className="fixed z-50 left-[calc(min(18rem,calc(100vw-54px))+10px)] sm:left-[calc(20rem+12px)] bottom-3.5 flex flex-col items-center p-1.5 bg-white dark:bg-[#1E1A29] rounded-full border border-gray-100 dark:border-white/10 select-none animate-in fade-in zoom-in-95 duration-200"
+              className="fixed z-50 left-[calc(min(18rem,calc(100vw-64px))+10px)] sm:left-[calc(20rem+12px)] bottom-3.5 flex flex-col items-center p-1.5 bg-white dark:bg-[#1E1A29] rounded-full border border-gray-100 dark:border-white/10 select-none animate-in fade-in zoom-in-95 duration-200"
               style={{
                 boxShadow: '0 8px 30px rgba(0, 0, 0, 0.18), 0 2px 6px rgba(0, 0, 0, 0.08)',
               }}
@@ -453,7 +455,7 @@ export default function Navbar({
               <button
                 type="button"
                 onClick={() => setTheme('dark')}
-                className={`w-8 h-8 rounded-full flex items-center justify-center transition-all cursor-pointer ${
+                className={`w-9 h-9 sm:w-8 sm:h-8 rounded-full flex items-center justify-center transition-all cursor-pointer touch-manipulation ${
                   theme === 'dark'
                     ? 'bg-[#FF8C42]/20 text-[#FF8C42] scale-110 shadow-xs'
                     : 'text-[#5A6B6B] dark:text-white/70 hover:text-[#2E3A3A] dark:hover:text-white hover:bg-gray-100 dark:hover:bg-white/10'
@@ -468,7 +470,7 @@ export default function Navbar({
               <button
                 type="button"
                 onClick={() => setTheme('earthy')}
-                className={`w-8 h-8 rounded-full flex items-center justify-center transition-all cursor-pointer my-1 ${
+                className={`w-9 h-9 sm:w-8 sm:h-8 rounded-full flex items-center justify-center transition-all cursor-pointer my-1 touch-manipulation ${
                   theme === 'earthy'
                     ? 'bg-[#A96A75]/20 text-[#A96A75] scale-110 shadow-xs'
                     : 'text-[#5A6B6B] dark:text-white/70 hover:text-[#2E3A3A] dark:hover:text-white hover:bg-gray-100 dark:hover:bg-white/10'
@@ -483,7 +485,7 @@ export default function Navbar({
               <button
                 type="button"
                 onClick={() => setTheme('white')}
-                className={`w-8 h-8 rounded-full flex items-center justify-center transition-all cursor-pointer ${
+                className={`w-9 h-9 sm:w-8 sm:h-8 rounded-full flex items-center justify-center transition-all cursor-pointer touch-manipulation ${
                   theme === 'white'
                     ? 'bg-[#3E8E8E]/20 text-[#3E8E8E] scale-110 shadow-xs'
                     : 'text-[#5A6B6B] dark:text-white/70 hover:text-[#2E3A3A] dark:hover:text-white hover:bg-gray-100 dark:hover:bg-white/10'

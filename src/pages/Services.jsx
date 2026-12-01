@@ -117,14 +117,14 @@ export default function Services({ onNavigateContact }) {
                 </div>
 
                 {/* Bottom Inquire Action */}
-                <div className="mt-6 pt-4 border-t border-[#D5BFAE]/40 dark:border-[#3D3550] flex items-center justify-between">
-                  <span className="text-xs text-[#5F6650] dark:text-[#D4AFB9] font-medium">
+                <div className="mt-6 pt-4 border-t border-[#D5BFAE]/40 dark:border-[#3D3550] flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+                  <span className="text-xs text-[#5F6650] dark:text-[#D4AFB9] font-medium text-center sm:text-left">
                     Ready to build?
                   </span>
                   <button
                     type="button"
                     onClick={onNavigateContact}
-                    className="text-xs font-bold text-[#A96A75] dark:text-[#FF8C42] hover:underline inline-flex items-center gap-1.5 cursor-pointer group-hover:translate-x-0.5 transition-transform"
+                    className="w-full sm:w-auto justify-center py-3 sm:py-0 px-4 sm:px-0 rounded-xl sm:rounded-none border border-[#D5BFAE] dark:border-[#3D3550] sm:border-0 bg-[#F7F0EB]/60 dark:bg-[#121018] sm:bg-transparent text-xs font-bold text-[#A96A75] dark:text-[#FF8C42] hover:underline inline-flex items-center gap-1.5 cursor-pointer group-hover:translate-x-0.5 transition-transform touch-manipulation"
                   >
                     <span>Inquire About This Service</span>
                     <ArrowRight className="w-3.5 h-3.5" />

@@ -51,11 +51,11 @@ export default function About({ onNavigateContact }) {
             </div>
 
             {/* CTA: Send Inquiries */}
-            <div className="pt-4 flex flex-wrap items-center gap-4 border-t border-[#D5BFAE]/50 dark:border-[#3D3550]">
+            <div className="pt-4 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-4 border-t border-[#D5BFAE]/50 dark:border-[#3D3550]">
               <button
                 type="button"
                 onClick={onNavigateContact}
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#2E3433] hover:bg-[#3D4544] dark:bg-[#3D3550] dark:hover:bg-[#4E4366] text-white font-bold text-sm shadow-md transition-all cursor-pointer"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#2E3433] hover:bg-[#3D4544] dark:bg-[#3D3550] dark:hover:bg-[#4E4366] text-white font-bold text-sm shadow-md transition-all cursor-pointer touch-manipulation"
               >
                 <Send className="w-4 h-4 text-[#A96A75] dark:text-[#FF8C42]" />
                 <span>Send Inquiries</span>

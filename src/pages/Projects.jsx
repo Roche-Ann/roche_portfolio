@@ -242,7 +242,7 @@ export default function Projects({ initialFilter = 'all', onSelectFilter }) {
         </div>
 
         {/* Filter Navigation Tabs */}
-        <div className="flex flex-wrap items-center justify-center gap-2 pt-2">
+        <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-center gap-2 pt-2">
           {filterTabs.map((tab) => {
             const isActive = filter === tab.id;
             return (
@@ -250,7 +250,7 @@ export default function Projects({ initialFilter = 'all', onSelectFilter }) {
                 key={tab.id}
                 type="button"
                 onClick={() => handleFilterClick(tab.id)}
-                className={`px-4 py-2 rounded-full text-xs font-bold transition-all cursor-pointer select-none ${
+                className={`w-full sm:w-auto px-4 py-2.5 sm:py-2 rounded-full text-xs font-bold transition-all cursor-pointer select-none text-center touch-manipulation ${
                   isActive
                     ? 'bg-[#A96A75] text-white dark:bg-[#FF8C42] dark:text-[#121018] shadow-sm'
                     : 'bg-white dark:bg-[#1E1A29] text-[#5F6650] dark:text-[#D4AFB9] border border-[#D5BFAE]/60 dark:border-[#3D3550] hover:border-[#A96A75] dark:hover:border-[#FF8C42]'

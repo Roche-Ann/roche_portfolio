@@ -70,8 +70,9 @@ export default function SkillsPopup({ skill, onClose }) {
 
         <div className="mt-6 pt-4 border-t border-[#D5BFAE]/60 dark:border-[#3D3550] flex justify-end">
           <button
+            type="button"
             onClick={onClose}
-            className="px-5 py-2 rounded-xl bg-[#2E3433] dark:bg-[#3D3550] hover:bg-[#3D4544] text-white text-xs font-bold transition-colors cursor-pointer"
+            className="w-full sm:w-auto px-5 py-3 sm:py-2 rounded-xl bg-[#2E3433] dark:bg-[#3D3550] hover:bg-[#3D4544] text-white text-xs font-bold transition-colors cursor-pointer touch-manipulation"
           >
             Close
           </button>

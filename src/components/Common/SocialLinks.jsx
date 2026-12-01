@@ -33,14 +33,14 @@ const SOCIAL_ITEMS = [
 
 export default function SocialLinks({ className = '' }) {
   return (
-    <div className={`flex items-center gap-3 ${className}`}>
+    <div className={`flex flex-wrap items-center gap-3 ${className}`}>
       {SOCIAL_ITEMS.map((item) => (
         <a
           key={item.name}
           href={item.url}
           target="_blank"
           rel="noopener noreferrer"
-          className="w-10 h-10 rounded-full bg-white dark:bg-[#1E1A29] border border-[#D5BFAE] dark:border-[#3D3550] shadow-sm hover:shadow-md hover:scale-110 flex items-center justify-center transition-all cursor-pointer p-2 hover:border-[#A96A75] dark:hover:border-[#FF8C42]"
+          className="w-11 h-11 sm:w-10 sm:h-10 rounded-full bg-white dark:bg-[#1E1A29] border border-[#D5BFAE] dark:border-[#3D3550] shadow-sm hover:shadow-md hover:scale-110 flex items-center justify-center transition-all cursor-pointer p-2.5 sm:p-2 hover:border-[#A96A75] dark:hover:border-[#FF8C42] touch-manipulation"
           title={item.title}
         >
           <img

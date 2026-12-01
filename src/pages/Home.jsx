@@ -80,15 +80,16 @@ export default function Home({
 
       {/* 2. ABOUT SUMMARY SECTION */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
           <div className="space-y-1">
             <h2 className="text-2xl sm:text-3xl font-black text-[#2E3433] dark:text-white">
               About Roche-Ann P. Mapait
             </h2>
           </div>
           <button
+            type="button"
             onClick={() => onNavigatePage('about')}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white dark:bg-[#1E1A29] text-xs font-bold text-[#2E3433] dark:text-white border border-[#D5BFAE] dark:border-[#3D3550] hover:border-[#A96A75] transition-colors cursor-pointer group shrink-0"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-3 sm:py-2 rounded-xl bg-white dark:bg-[#1E1A29] text-xs font-bold text-[#2E3433] dark:text-white border border-[#D5BFAE] dark:border-[#3D3550] hover:border-[#A96A75] transition-colors cursor-pointer group shrink-0 touch-manipulation"
           >
             <span>View Full Story</span>
             <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
@@ -136,7 +137,7 @@ export default function Home({
 
       {/* 3. SKILLS SUMMARY SECTION */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
           <div className="space-y-1">
             <span className="text-[11px] font-bold uppercase tracking-wider text-[#6E8B7A] dark:text-[#4E6E5D]">
               Technical Stack
@@ -146,8 +147,9 @@ export default function Home({
             </h2>
           </div>
           <button
+            type="button"
             onClick={() => onNavigatePage('skills')}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white dark:bg-[#1E1A29] text-xs font-bold text-[#2E3433] dark:text-white border border-[#D5BFAE] dark:border-[#3D3550] hover:border-[#A96A75] transition-colors cursor-pointer group shrink-0"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-3 sm:py-2 rounded-xl bg-white dark:bg-[#1E1A29] text-xs font-bold text-[#2E3433] dark:text-white border border-[#D5BFAE] dark:border-[#3D3550] hover:border-[#A96A75] transition-colors cursor-pointer group shrink-0 touch-manipulation"
           >
             <span>View All Skills</span>
             <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
@@ -158,15 +160,16 @@ export default function Home({
 
       {/* 4. FEATURED PROJECTS SUMMARY SECTION */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
           <div className="space-y-1">
             <h2 className="text-2xl sm:text-3xl font-black text-[#2E3433] dark:text-white">
               Projects
             </h2>
           </div>
           <button
+            type="button"
             onClick={() => onNavigatePage('projects')}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white dark:bg-[#1E1A29] text-xs font-bold text-[#2E3433] dark:text-white border border-[#D5BFAE] dark:border-[#3D3550] hover:border-[#A96A75] transition-colors cursor-pointer group shrink-0"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-3 sm:py-2 rounded-xl bg-white dark:bg-[#1E1A29] text-xs font-bold text-[#2E3433] dark:text-white border border-[#D5BFAE] dark:border-[#3D3550] hover:border-[#A96A75] transition-colors cursor-pointer group shrink-0 touch-manipulation"
           >
             <span>View All Projects</span>
             <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
@@ -183,15 +186,16 @@ export default function Home({
 
       {/* 5. CERTIFICATIONS SUMMARY SECTION */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
           <div className="space-y-1">
             <h2 className="text-2xl sm:text-3xl font-black text-[#2E3433] dark:text-white">
               Certifications
             </h2>
           </div>
           <button
+            type="button"
             onClick={() => onNavigatePage('certifications')}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white dark:bg-[#1E1A29] text-xs font-bold text-[#2E3433] dark:text-white border border-[#D5BFAE] dark:border-[#3D3550] hover:border-[#A96A75] transition-colors cursor-pointer group shrink-0"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-3 sm:py-2 rounded-xl bg-white dark:bg-[#1E1A29] text-xs font-bold text-[#2E3433] dark:text-white border border-[#D5BFAE] dark:border-[#3D3550] hover:border-[#A96A75] transition-colors cursor-pointer group shrink-0 touch-manipulation"
           >
             <span>View All Certificates</span>
             <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
@@ -298,11 +302,11 @@ export default function Home({
       </section>
 
       {/* 7. "BACK TO THE TOP" ONLY (NO FOOTER ON HOME/SUMMARY PAGE) */}
-      <div className="pt-4 pb-16 text-center">
+      <div className="pt-4 pb-16 px-4 sm:px-0 text-center">
         <button
           type="button"
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-          className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white dark:bg-[#1E1A29] text-[#2E3433] dark:text-white border-2 border-[#D5BFAE] dark:border-[#3D3550] shadow-md hover:shadow-lg hover:border-[#A96A75] dark:hover:border-[#FF8C42] transition-all text-xs sm:text-sm font-bold cursor-pointer group select-none"
+          className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 sm:py-3 rounded-full bg-white dark:bg-[#1E1A29] text-[#2E3433] dark:text-white border-2 border-[#D5BFAE] dark:border-[#3D3550] shadow-md hover:shadow-lg hover:border-[#A96A75] dark:hover:border-[#FF8C42] transition-all text-xs sm:text-sm font-bold cursor-pointer group select-none touch-manipulation"
           title="Scroll back to the top"
         >
           <ArrowUp className="w-4 h-4 text-[#A96A75] dark:text-[#FF8C42] group-hover:-translate-y-1 transition-transform" />

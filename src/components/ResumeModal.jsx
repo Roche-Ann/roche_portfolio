@@ -168,22 +168,23 @@ export default function ResumeModal({ isOpen, onClose }) {
         </div>
 
         {/* Footer */}
-        <div className="p-4 px-6 border-t border-[#D5BFAE]/40 dark:border-[#3D3550] bg-[#F7F0EB] dark:bg-[#121018] flex items-center justify-between">
-          <span className="text-xs text-[#5F6650] dark:text-[#D4AFB9]">
+        <div className="p-4 px-6 border-t border-[#D5BFAE]/40 dark:border-[#3D3550] bg-[#F7F0EB] dark:bg-[#121018] flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+          <span className="text-xs text-[#5F6650] dark:text-[#D4AFB9] text-center sm:text-left">
             roche.mapait@gmail.com | +63 934 6264 296
           </span>
-          <div className="flex items-center gap-3">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 sm:gap-3">
             <a
               href={resumePdf}
               download="Roche-Ann_Mapait_Full_Stack_Developer.pdf"
-              className="px-4 py-2 rounded-xl bg-[#A96A75] hover:bg-[#955863] text-white text-xs font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer shadow-sm"
+              className="w-full sm:w-auto px-4 py-3 sm:py-2 rounded-xl bg-[#A96A75] hover:bg-[#955863] text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer shadow-sm touch-manipulation"
             >
               <Download className="w-3.5 h-3.5" />
               <span>Download PDF</span>
             </a>
             <button
+              type="button"
               onClick={onClose}
-              className="px-5 py-2.5 rounded-xl bg-[#2E3433] dark:bg-[#3D3550] hover:bg-[#3D4544] text-white text-xs font-bold transition-colors cursor-pointer"
+              className="w-full sm:w-auto px-5 py-3 sm:py-2.5 rounded-xl bg-[#2E3433] dark:bg-[#3D3550] hover:bg-[#3D4544] text-white text-xs font-bold transition-colors cursor-pointer touch-manipulation"
             >
               Close
             </button>

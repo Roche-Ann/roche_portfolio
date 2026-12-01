@@ -219,10 +219,11 @@ export default function SkillsPage() {
           </div>
 
           {/* Category Filter Pills */}
-          <div className="flex flex-wrap items-center justify-center gap-2">
+          <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-center gap-2">
             <button
+              type="button"
               onClick={() => setSelectedDomain('all')}
-              className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer select-none ${
+              className={`w-full sm:w-auto px-3.5 py-2.5 sm:py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer select-none text-center touch-manipulation ${
                 selectedDomain === 'all'
                   ? 'bg-[#A96A75] text-white dark:bg-[#FF8C42] dark:text-[#121018] shadow-sm'
                   : 'bg-white dark:bg-[#1E1A29] text-[#5F6650] dark:text-[#D4AFB9] border border-[#D5BFAE]/60 dark:border-[#3D3550] hover:border-[#A96A75]'
@@ -233,8 +234,9 @@ export default function SkillsPage() {
             {skillDomains.map((d) => (
               <button
                 key={d.id}
+                type="button"
                 onClick={() => setSelectedDomain(d.id)}
-                className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer select-none ${
+                className={`w-full sm:w-auto px-3.5 py-2.5 sm:py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer select-none text-center touch-manipulation ${
                   selectedDomain === d.id
                     ? 'bg-[#A96A75] text-white dark:bg-[#FF8C42] dark:text-[#121018] shadow-sm'
                     : 'bg-white dark:bg-[#1E1A29] text-[#5F6650] dark:text-[#D4AFB9] border border-[#D5BFAE]/60 dark:border-[#3D3550] hover:border-[#A96A75]'
@@ -319,8 +321,9 @@ export default function SkillsPage() {
                 No skills matched your search for "{searchQuery}".
               </p>
               <button
+                type="button"
                 onClick={() => setSearchQuery('')}
-                className="mt-3 text-xs font-bold text-[#A96A75] dark:text-[#FF8C42] hover:underline"
+                className="mt-3 w-full sm:w-auto py-2.5 sm:py-0 px-4 sm:px-0 rounded-xl sm:rounded-none border border-[#D5BFAE] dark:border-[#3D3550] sm:border-0 text-xs font-bold text-[#A96A75] dark:text-[#FF8C42] hover:underline cursor-pointer touch-manipulation"
               >
                 Clear Search Query
               </button>

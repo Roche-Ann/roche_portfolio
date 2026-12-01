@@ -170,7 +170,7 @@ export default function Certifications() {
                     <button
                       type="button"
                       onClick={() => setSelectedCert(cert)}
-                      className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white dark:bg-[#121018] text-[#2E3433] dark:text-white border border-[#D5BFAE] dark:border-[#3D3550] hover:border-[#A96A75] dark:hover:border-[#FF8C42] font-bold text-xs shadow-xs hover:shadow-sm transition-all cursor-pointer"
+                      className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-3 sm:py-2 rounded-xl bg-white dark:bg-[#121018] text-[#2E3433] dark:text-white border border-[#D5BFAE] dark:border-[#3D3550] hover:border-[#A96A75] dark:hover:border-[#FF8C42] font-bold text-xs shadow-xs hover:shadow-sm transition-all cursor-pointer touch-manipulation"
                     >
                       <BookOpen className="w-4 h-4 text-[#5F6650] dark:text-[#D4AFB9]" />
                       <span>Quick Preview</span>
@@ -217,12 +217,12 @@ export default function Certifications() {
               />
             </div>
 
-            <div className="flex items-center justify-between pt-1 text-xs text-[#5F6650] dark:text-[#D4AFB9]">
-              <span className="truncate pr-4">{selectedCert.issuer}</span>
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-1 text-xs text-[#5F6650] dark:text-[#D4AFB9]">
+              <span className="truncate pr-4 text-center sm:text-left">{selectedCert.issuer}</span>
               <button
                 type="button"
                 onClick={() => setSelectedCert(null)}
-                className="px-4 py-1.5 rounded-xl bg-[#2E3433] hover:bg-[#3D4544] dark:bg-[#3D3550] dark:hover:bg-[#4E4366] text-white font-bold cursor-pointer transition-colors shrink-0"
+                className="w-full sm:w-auto px-4 py-2.5 sm:py-1.5 rounded-xl bg-[#2E3433] hover:bg-[#3D4544] dark:bg-[#3D3550] dark:hover:bg-[#4E4366] text-white font-bold cursor-pointer transition-colors shrink-0 touch-manipulation text-center"
               >
                 Close
               </button>

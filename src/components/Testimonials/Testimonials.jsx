@@ -462,7 +462,7 @@ export default function Testimonials() {
                     onClick={() => setRating(star)}
                     onMouseEnter={() => setHoverRating(star)}
                     onMouseLeave={() => setHoverRating(0)}
-                    className="p-1 text-amber-400 hover:scale-110 transition-transform cursor-pointer focus:outline-none"
+                    className="p-1.5 sm:p-1 min-w-[36px] min-h-[36px] sm:min-w-0 sm:min-h-0 flex items-center justify-center text-amber-400 hover:scale-110 transition-transform cursor-pointer focus:outline-none touch-manipulation"
                     title={`${star} Star${star > 1 ? 's' : ''}`}
                     aria-label={`Rate ${star} stars`}
                   >
@@ -505,14 +505,14 @@ export default function Testimonials() {
           </div>
 
           {/* yourname(optional) and submit */}
-          <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-white/40 dark:border-white/10">
-            <div className="flex items-center gap-2 flex-1 min-w-[200px]">
+          <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-between gap-3 pt-3 border-t border-white/40 dark:border-white/10">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full sm:flex-1 sm:min-w-[200px]">
               <input
                 type="text"
                 value={authorName}
                 onChange={(e) => setAuthorName(e.target.value)}
                 placeholder="yourname(optional)"
-                className="px-3.5 py-2 rounded-xl bg-white/40 dark:bg-black/20 text-xs text-[#2E3433] dark:text-white placeholder:text-[#5F6650]/70 dark:placeholder:text-[#D4AFB9]/60 border border-white/60 dark:border-white/10 focus:outline-none focus:border-[#4F7A7A] dark:focus:border-[#FF8C42] w-full max-w-xs transition-all"
+                className="px-3.5 py-2.5 sm:py-2 rounded-xl bg-white/40 dark:bg-black/20 text-xs text-[#2E3433] dark:text-white placeholder:text-[#5F6650]/70 dark:placeholder:text-[#D4AFB9]/60 border border-white/60 dark:border-white/10 focus:outline-none focus:border-[#4F7A7A] dark:focus:border-[#FF8C42] w-full sm:max-w-xs transition-all"
               />
 
               {/* Hidden file input */}
@@ -528,17 +528,17 @@ export default function Testimonials() {
               <button
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
-                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-white/60 dark:border-white/10 bg-white/40 dark:bg-black/20 hover:bg-white/70 dark:hover:bg-white/10 text-[#2E3433] dark:text-white text-xs font-semibold transition-all cursor-pointer select-none shrink-0"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-3 py-2.5 sm:py-2 rounded-xl border border-white/60 dark:border-white/10 bg-white/40 dark:bg-black/20 hover:bg-white/70 dark:hover:bg-white/10 text-[#2E3433] dark:text-white text-xs font-semibold transition-all cursor-pointer select-none shrink-0 touch-manipulation"
                 title="Attach an optional image or document"
               >
                 <Paperclip className="w-3.5 h-3.5 text-[#4F7A7A] dark:text-[#FF8C42]" />
-                <span className="hidden sm:inline">Attach</span>
+                <span>Attach</span>
               </button>
             </div>
 
-            <div className="flex items-center gap-3">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full sm:w-auto">
               {submitted && (
-                <span className="inline-flex items-center gap-1 text-xs font-bold text-emerald-600 dark:text-emerald-400">
+                <span className="inline-flex items-center justify-center gap-1 text-xs font-bold text-emerald-600 dark:text-emerald-400">
                   <CheckCircle2 className="w-4 h-4" />
                   Submitted!
                 </span>
@@ -546,7 +546,7 @@ export default function Testimonials() {
               <button
                 type="submit"
                 disabled={loading}
-                className="inline-flex items-center gap-2 px-5 py-2 rounded-xl bg-[#3E8E8E] hover:bg-[#347676] dark:bg-[#FF8C42] dark:hover:bg-[#E87A30] text-white text-xs font-bold shadow-md hover:shadow-lg transition-all cursor-pointer disabled:opacity-60 active:scale-95"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 sm:py-2 rounded-xl bg-[#3E8E8E] hover:bg-[#347676] dark:bg-[#FF8C42] dark:hover:bg-[#E87A30] text-white text-xs font-bold shadow-md hover:shadow-lg transition-all cursor-pointer disabled:opacity-60 active:scale-95 touch-manipulation"
               >
                 <Send className="w-3.5 h-3.5" />
                 <span>{loading ? 'Posting...' : 'submit'}</span>

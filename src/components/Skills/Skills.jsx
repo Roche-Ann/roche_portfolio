@@ -47,7 +47,7 @@ export default function Skills() {
   return (
     <div className="space-y-6">
       {/* Category Filter Pills */}
-      <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+      <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-center sm:justify-start gap-2">
         {categoryTabs.map((tab) => {
           const isActive = activeTab === tab.id;
           return (
@@ -55,7 +55,7 @@ export default function Skills() {
               key={tab.id}
               type="button"
               onClick={() => setActiveTab(tab.id)}
-              className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 select-none ${
+              className={`w-full sm:w-auto px-3.5 py-2.5 sm:py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-1.5 select-none touch-manipulation ${
                 isActive
                   ? 'bg-[#A96A75] text-white dark:bg-[#FF8C42] dark:text-[#121018] shadow-sm'
                   : 'bg-white dark:bg-[#1E1A29] text-[#5F6650] dark:text-[#D4AFB9] border border-[#D5BFAE]/60 dark:border-[#3D3550] hover:border-[#A96A75] dark:hover:border-[#FF8C42]'

@@ -63,8 +63,9 @@ export default function ContactPopup({ isOpen, onClose }) {
 
         <div className="pt-2 flex justify-end">
           <button
+            type="button"
             onClick={onClose}
-            className="px-5 py-2.5 rounded-xl bg-[#2E3433] dark:bg-[#3D3550] hover:bg-[#3D4544] text-white text-xs font-bold transition-colors cursor-pointer"
+            className="w-full sm:w-auto px-5 py-3 sm:py-2.5 rounded-xl bg-[#2E3433] dark:bg-[#3D3550] hover:bg-[#3D4544] text-white text-xs font-bold transition-colors cursor-pointer touch-manipulation"
           >
             Close Window
           </button>

@@ -50,7 +50,7 @@ export default class ErrorBoundary extends React.Component {
               <button
                 type="button"
                 onClick={this.handleReset}
-                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#A96A75] hover:bg-[#955863] dark:bg-[#FF8C42] dark:hover:bg-[#E87A30] text-white text-xs font-bold shadow-md transition-all cursor-pointer"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#A96A75] hover:bg-[#955863] dark:bg-[#FF8C42] dark:hover:bg-[#E87A30] text-white text-xs font-bold shadow-md transition-all cursor-pointer touch-manipulation"
               >
                 <RefreshCw className="w-4 h-4" />
                 <span>Reload Page</span>
@@ -65,7 +65,7 @@ export default class ErrorBoundary extends React.Component {
                     window.location.reload();
                   }
                 }}
-                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-transparent border border-[#D5BFAE] dark:border-[#3D3550] hover:bg-[#F7F0EB] dark:hover:bg-[#121018] text-[#2E3433] dark:text-white text-xs font-bold transition-all cursor-pointer"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-transparent border border-[#D5BFAE] dark:border-[#3D3550] hover:bg-[#F7F0EB] dark:hover:bg-[#121018] text-[#2E3433] dark:text-white text-xs font-bold transition-all cursor-pointer touch-manipulation"
               >
                 <Home className="w-4 h-4" />
                 <span>Go to Home</span>
