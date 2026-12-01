@@ -145,7 +145,7 @@ export default function HobbiesPage() {
         {/* 4 Clickable Hobby Category Cards (No flipping — clicking opens that hobby's photo cards) */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
           {hobbies.map((h) => {
-            const isSelected = selectedCategory === h.category;
+            const isSelected = activeHobbyModal?.category === h.category;
             const categoryCount = photos.filter((p) => p.category === h.category).length;
             return (
               <button
@@ -194,51 +194,52 @@ export default function HobbiesPage() {
           })}
         </div>
 
-        {/* Photo Gallery Section */}
-        <section className="space-y-6 pt-2">
-          <div className="text-center space-y-3">
-            <h2 className="text-2xl sm:text-3xl font-black text-[#2E3433] dark:text-white">
-              Hobbies
-            </h2>
+        {/* Photo Gallery Section (Admin ONLY — viewers click a hobby card above to see its photos) */}
+        {isAdmin && (
+          <section className="space-y-6 pt-2">
+            <div className="text-center space-y-3">
+              <h2 className="text-2xl sm:text-3xl font-black text-[#2E3433] dark:text-white">
+                Hobbies
+              </h2>
 
-            {/* Category Filter Pills */}
-            <div className="flex flex-wrap items-center justify-center gap-2">
-              {['All', ...HOBBY_CATEGORIES].map((cat) => {
-                const active = selectedCategory === cat;
-                return (
-                  <button
-                    key={cat}
-                    type="button"
-                    onClick={() => setSelectedCategory(cat)}
-                    className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer touch-manipulation ${
-                      active
+              {/* Category Filter Pills */}
+              <div className="flex flex-wrap items-center justify-center gap-2">
+                {['All', ...HOBBY_CATEGORIES].map((cat) => {
+                  const active = selectedCategory === cat;
+                  return (
+                    <button
+                      key={cat}
+                      type="button"
+                      onClick={() => setSelectedCategory(cat)}
+                      className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer touch-manipulation ${active
                         ? 'bg-[#A96A75] text-white dark:bg-[#FF8C42] dark:text-[#121018] shadow-sm'
                         : 'bg-white dark:bg-[#1E1A29] text-[#5F6650] dark:text-[#D4AFB9] border border-[#D5BFAE]/60 dark:border-[#3D3550] hover:border-[#A96A75] dark:hover:border-[#FF8C42]'
-                    }`}
-                  >
-                    {cat}
-                  </button>
-                );
-              })}
+                        }`}
+                    >
+                      {cat}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
-          </div>
 
-          <HobbyPhotoGrid
-            items={filteredPhotos}
-            isAdmin={isAdmin}
-            loading={loading}
-            emptyLabel={
-              selectedCategory === 'All'
-                ? 'No hobby photos added yet.'
-                : `No photos in ${selectedCategory} yet.`
-            }
-            onOpenAdd={() =>
-              handleOpenAdd(selectedCategory !== 'All' ? selectedCategory : 'Cooking')
-            }
-            onDelete={handleDeletePhoto}
-            onPreview={(item) => setPreviewItem(item)}
-          />
-        </section>
+            <HobbyPhotoGrid
+              items={filteredPhotos}
+              isAdmin={isAdmin}
+              loading={loading}
+              emptyLabel={
+                selectedCategory === 'All'
+                  ? 'No hobby photos added yet.'
+                  : `No photos in ${selectedCategory} yet.`
+              }
+              onOpenAdd={() =>
+                handleOpenAdd(selectedCategory !== 'All' ? selectedCategory : 'Cooking')
+              }
+              onDelete={handleDeletePhoto}
+              onPreview={(item) => setPreviewItem(item)}
+            />
+          </section>
+        )}
       </div>
 
       {/* Category Gallery Popup Modal (opens immediately when clicking Gym & Fitness, Cooking, Hiking, Traveling) */}
@@ -349,9 +350,8 @@ export default function HobbiesPage() {
             <div className="flex items-start justify-between gap-3">
               <div className="space-y-1 min-w-0">
                 <span
-                  className={`inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full ${
-                    CATEGORY_BADGE_STYLES[previewItem.category] || CATEGORY_BADGE_STYLES.Cooking
-                  }`}
+                  className={`inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full ${CATEGORY_BADGE_STYLES[previewItem.category] || CATEGORY_BADGE_STYLES.Cooking
+                    }`}
                 >
                   {previewItem.category}
                 </span>
