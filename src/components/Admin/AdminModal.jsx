@@ -15,9 +15,12 @@ import {
   Trash2,
   Star,
   ExternalLink,
-  FileText
+  FileText,
+  Camera
 } from 'lucide-react';
 import { safeFetch, sanitizeInput } from '../../utils/apiClient';
+import HobbyAddForm from '../Hobbies/HobbyAddForm';
+import { fetchHobbiesGallery, deleteHobbyPost } from '../../utils/hobbyService';
 
 export default function AdminModal({ isOpen, onClose }) {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
@@ -28,11 +31,12 @@ export default function AdminModal({ isOpen, onClose }) {
   const [errorMessage, setErrorMessage] = useState('');
   const [loading, setLoading] = useState(false);
 
-  // Active admin tab: 'audit' | 'messages' | 'comments'
+  // Active admin tab: 'audit' | 'messages' | 'comments' | 'hobbies'
   const [activeTab, setActiveTab] = useState('audit');
   const [auditLogs, setAuditLogs] = useState([]);
   const [messages, setMessages] = useState([]);
   const [comments, setComments] = useState([]);
+  const [hobbyPhotos, setHobbyPhotos] = useState([]);
   const [filterQuery, setFilterQuery] = useState('');
   const [sessionSeconds, setSessionSeconds] = useState(900); // 15 mins
 
@@ -96,6 +100,12 @@ export default function AdminModal({ isOpen, onClose }) {
       if (commentsRes.ok && Array.isArray(commentsRes.data?.data)) {
         setComments(commentsRes.data.data);
       }
+
+      // 4. Fetch hobbies photo gallery
+      const hobbiesRes = await fetchHobbiesGallery();
+      if (hobbiesRes.ok) {
+        setHobbyPhotos(hobbiesRes.data);
+      }
     } catch (e) {
       console.error('Failed to load admin data:', e);
     } finally {
@@ -124,6 +134,7 @@ export default function AdminModal({ isOpen, onClose }) {
         setRemainingAttempts(null);
         setIsLocked(false);
         setSessionSeconds(res.data.timeout_seconds || 900);
+        window.dispatchEvent(new Event('admin-auth-changed'));
         fetchAdminData();
       } else {
         setErrorMessage(res.data?.message || 'Authentication failed.');
@@ -148,6 +159,25 @@ export default function AdminModal({ isOpen, onClose }) {
     setAuditLogs([]);
     setMessages([]);
     setComments([]);
+    setHobbyPhotos([]);
+    window.dispatchEvent(new Event('admin-auth-changed'));
+  };
+
+  const handleDeleteHobby = async (id, title) => {
+    if (!window.confirm(`Permanently delete hobby photo "${title}"?`)) {
+      return;
+    }
+    setLoading(true);
+    try {
+      const res = await deleteHobbyPost(id);
+      if (res.ok) {
+        setHobbyPhotos(res.data);
+      } else {
+        alert(res.message || 'Failed to delete hobby photo.');
+      }
+    } finally {
+      setLoading(false);
+    }
   };
 
   const handleDeleteComment = async (id, author) => {
@@ -338,7 +368,7 @@ export default function AdminModal({ isOpen, onClose }) {
 
             {/* Navigation Tabs */}
             <div className="flex items-center justify-between flex-wrap gap-3">
-              <div className="flex items-center gap-2 bg-[#F7F0EB] dark:bg-[#121018] p-1.5 rounded-2xl border border-[#D5BFAE]/60 dark:border-[#3D3550]">
+              <div className="flex flex-wrap items-center gap-2 bg-[#F7F0EB] dark:bg-[#121018] p-1.5 rounded-2xl border border-[#D5BFAE]/60 dark:border-[#3D3550]">
                 <button
                   type="button"
                   onClick={() => setActiveTab('audit')}
@@ -374,6 +404,18 @@ export default function AdminModal({ isOpen, onClose }) {
                 >
                   <MessageSquare className="w-3.5 h-3.5" />
                   <span>Comments ({comments.length})</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setActiveTab('hobbies')}
+                  className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                    activeTab === 'hobbies'
+                      ? 'bg-[#A96A75] dark:bg-[#FF8C42] text-white shadow-sm'
+                      : 'text-[#5F6650] dark:text-[#D4AFB9] hover:text-[#2E3433] dark:hover:text-white'
+                  }`}
+                >
+                  <Camera className="w-3.5 h-3.5" />
+                  <span>Hobbies ({hobbyPhotos.length})</span>
                 </button>
               </div>
 
@@ -561,6 +603,68 @@ export default function AdminModal({ isOpen, onClose }) {
                 ) : (
                   <div className="p-8 text-center text-xs text-[#5F6650] dark:text-[#D4AFB9] border border-dashed border-[#D5BFAE] dark:border-[#3D3550] rounded-2xl">
                     No comments found matching your filter.
+                  </div>
+                )}
+              </div>
+            )}
+
+            {/* Tab 4: Hobbies Photo Gallery Management */}
+            {activeTab === 'hobbies' && (
+              <div className="space-y-5 max-h-[56vh] overflow-y-auto pr-1">
+                <div className="p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#121018] border border-[#D5BFAE]/60 dark:border-[#3D3550] shadow-sm space-y-3">
+                  <div className="font-bold text-xs sm:text-sm text-[#2E3433] dark:text-white">
+                    Add New Hobby Activity Photo
+                  </div>
+                  <HobbyAddForm
+                    onSuccess={(updatedList) => {
+                      setHobbyPhotos(updatedList);
+                    }}
+                  />
+                </div>
+
+                {hobbyPhotos.length > 0 ? (
+                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                    {hobbyPhotos.map((item) => (
+                      <div
+                        key={item.id}
+                        className="p-3 rounded-2xl bg-white dark:bg-[#121018] border border-[#D5BFAE]/60 dark:border-[#3D3550] shadow-sm flex flex-col justify-between gap-2 min-w-0"
+                      >
+                        <div className="space-y-1 min-w-0">
+                          <div className="flex items-center justify-between gap-1">
+                            <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#A96A75]/15 text-[#A96A75] dark:bg-[#FF8C42]/20 dark:text-[#FF8C42]">
+                              {item.category}
+                            </span>
+                            <button
+                              type="button"
+                              onClick={() => handleDeleteHobby(item.id, item.title)}
+                              className="p-1 rounded-lg bg-red-500/10 hover:bg-red-500/20 text-red-600 dark:text-red-400 cursor-pointer shrink-0"
+                              title="Delete photo"
+                              aria-label={`Delete ${item.title}`}
+                            >
+                              <Trash2 className="w-3.5 h-3.5" />
+                            </button>
+                          </div>
+                          <div className="font-bold text-xs text-[#2E3433] dark:text-white truncate">
+                            {item.title}
+                          </div>
+                          <div className="text-[10px] text-[#5F6650] dark:text-[#D4AFB9] font-mono truncate">
+                            {item.date}
+                          </div>
+                        </div>
+                        <div className="rounded-xl overflow-hidden aspect-[4/3] bg-[#F7F0EB] dark:bg-[#1E1A29]">
+                          <img
+                            src={item.image}
+                            alt={item.title}
+                            className="w-full h-full object-cover"
+                            loading="lazy"
+                          />
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <div className="p-6 text-center text-xs text-[#5F6650] dark:text-[#D4AFB9] border border-dashed border-[#D5BFAE] dark:border-[#3D3550] rounded-2xl">
+                    No hobby photos uploaded yet. Use the form above to add one.
                   </div>
                 )}
               </div>
