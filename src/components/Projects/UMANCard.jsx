@@ -29,7 +29,7 @@ export default function UMANCard() {
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                 loading="lazy"
               />
-              <div className="absolute top-3 left-3 right-3 flex items-center justify-between">
+              <div className="absolute top-3 left-3 right-3 flex flex-wrap items-center justify-between gap-1.5">
                 <span className="px-3 py-1 rounded-full bg-[#A96A75] dark:bg-[#FF8C42] text-white text-xs font-bold uppercase tracking-wider shadow-sm">
                   Featured Capstone
                 </span>
@@ -42,7 +42,7 @@ export default function UMANCard() {
               <div className="text-xs font-semibold text-[#D5BFAE] dark:text-[#D4AFB9]">
                 Quezon City Public Market Management &amp; Stall System
               </div>
-              <div className="pt-2 flex items-center justify-between text-xs text-[#F7F0EB]/80 border-t border-white/10">
+              <div className="pt-2 flex flex-wrap items-center justify-between gap-2 text-xs text-[#F7F0EB]/80 border-t border-white/10">
                 <span className="flex items-center gap-1.5 font-bold text-[#6E8B7A] dark:text-[#4E6E5D]">
                   <ShieldCheck className="w-4 h-4" /> Bestlink Capstone
                 </span>
@@ -51,7 +51,7 @@ export default function UMANCard() {
             </div>
           </div>
 
-          <div className="mt-4 p-3 rounded-xl bg-[#F7F0EB] dark:bg-[#121018] border border-[#D5BFAE]/60 dark:border-[#3D3550] flex items-center justify-between text-xs">
+          <div className="mt-4 p-3 rounded-xl bg-[#F7F0EB] dark:bg-[#121018] border border-[#D5BFAE]/60 dark:border-[#3D3550] flex flex-wrap items-center justify-between gap-2 text-xs">
             <span className="text-[#5F6650] dark:text-[#D4AFB9] font-medium">Production Domain:</span>
             <span className="font-mono font-bold text-[#2E3433] dark:text-white truncate max-w-[200px]">
               uman.infragovservices.com
