@@ -181,18 +181,13 @@ export default function SkillsPage() {
   }, [searchQuery, selectedDomain]);
 
   return (
-    <div className="view-fade py-12 md:py-16 bg-transparent min-h-[calc(100vh-140px)] transition-colors">
+    <div className="view-fade pt-16 pb-12 md:py-16 bg-transparent min-h-[calc(100vh-140px)] transition-colors">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
 
         {/* Clean Header */}
         <div className="text-center space-y-3">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#5F6650]/15 dark:bg-[#3D3550] text-[#5F6650] dark:text-[#D4AFB9] text-xs font-bold uppercase tracking-wider">
-            <Sparkles className="w-3.5 h-3.5 text-[#A96A75] dark:text-[#FF8C42]" />
-            <span>Technical Stack</span>
-          </div>
-
           <h1 className="text-3xl sm:text-5xl font-black text-[#2E3433] dark:text-white tracking-tight">
-            Skills
+            Technical Stack
           </h1>
         </div>
 
