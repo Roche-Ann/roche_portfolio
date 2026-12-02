@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import htmlLogo from '../../assets/skills-logos/html.webp';
 import cssLogo from '../../assets/skills-logos/css.webp';
 import jsLogo from '../../assets/skills-logos/javascript.webp';
@@ -29,56 +29,12 @@ const skillsList = [
   { id: 'excel', name: 'Microsoft Excel', logo: excelLogo, category: 'Data Analysis', group: 'office' },
 ];
 
-const categoryTabs = [
-  { id: 'all', label: 'All Stack', count: 13 },
-  { id: 'frontend', label: 'Frontend', count: 4 },
-  { id: 'backend', label: 'Backend & DB', count: 4 },
-  { id: 'tools', label: 'Tools & Design', count: 3 },
-  { id: 'office', label: 'Productivity', count: 2 },
-];
-
 export default function Skills() {
-  const [activeTab, setActiveTab] = useState('all');
-
-  const filteredSkills = activeTab === 'all'
-    ? skillsList
-    : skillsList.filter((s) => s.group === activeTab);
-
   return (
     <div className="space-y-6">
-      {/* Category Filter Pills */}
-      <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-center sm:justify-start gap-2">
-        {categoryTabs.map((tab) => {
-          const isActive = activeTab === tab.id;
-          return (
-            <button
-              key={tab.id}
-              type="button"
-              onClick={() => setActiveTab(tab.id)}
-              className={`w-full sm:w-auto px-3.5 py-2.5 sm:py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-1.5 select-none touch-manipulation ${
-                isActive
-                  ? 'bg-[#A96A75] text-white dark:bg-[#FF8C42] dark:text-[#121018] shadow-sm'
-                  : 'bg-white dark:bg-[#1E1A29] text-[#5F6650] dark:text-[#D4AFB9] border border-[#D5BFAE]/60 dark:border-[#3D3550] hover:border-[#A96A75] dark:hover:border-[#FF8C42]'
-              }`}
-            >
-              <span>{tab.label}</span>
-              <span
-                className={`text-[10px] px-1.5 py-0.2 rounded-full ${
-                  isActive
-                    ? 'bg-white/20 text-white dark:bg-black/20 dark:text-[#121018]'
-                    : 'bg-[#F7F0EB] dark:bg-[#121018] text-[#5F6650] dark:text-[#D4AFB9]'
-                }`}
-              >
-                {tab.count}
-              </span>
-            </button>
-          );
-        })}
-      </div>
-
       {/* Grid of Skill Cards: Only the 13 logos from skills logo folder */}
       <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 xl:grid-cols-7 gap-3.5 sm:gap-4">
-        {filteredSkills.map((skill) => (
+        {skillsList.map((skill) => (
           <div
             key={skill.id}
             className="group relative bg-white dark:bg-[#1E1A29] rounded-2xl border border-[#D5BFAE]/60 dark:border-[#3D3550] p-4 flex flex-col items-center justify-between text-center shadow-sm hover:shadow-md hover:border-[#A96A75] dark:hover:border-[#FF8C42] hover:-translate-y-1 transition-all duration-300 select-none cursor-default"

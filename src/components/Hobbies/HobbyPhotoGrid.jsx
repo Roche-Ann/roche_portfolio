@@ -24,17 +24,17 @@ export default function HobbyPhotoGrid({
 }) {
   return (
     <div className="space-y-4">
-      <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
+      <div className="grid grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-6">
         {/* Hidden Admin "+" Card at the start */}
         {isAdmin && (
           <button
             type="button"
             onClick={onOpenAdd}
-            className="min-w-0 rounded-2xl border-2 border-dashed border-[#A96A75]/60 dark:border-[#FF8C42]/60 bg-white/70 dark:bg-[#1E1A29]/70 hover:bg-white dark:hover:bg-[#1E1A29] shadow-sm hover:shadow-md p-4 flex flex-col items-center justify-center gap-2.5 text-center transition-all cursor-pointer min-h-[210px] sm:min-h-[260px] touch-manipulation"
+            className="min-w-0 rounded-2xl border-2 border-dashed border-[#A96A75]/60 dark:border-[#FF8C42]/60 bg-white/70 dark:bg-[#1E1A29]/70 hover:bg-white dark:hover:bg-[#1E1A29] shadow-sm hover:shadow-md p-3 sm:p-4 flex flex-col items-center justify-center gap-2 text-center transition-all cursor-pointer min-h-[200px] sm:min-h-[260px] touch-manipulation"
             aria-label="Add Hobby Photo"
           >
-            <div className="w-12 h-12 rounded-2xl bg-[#A96A75]/15 dark:bg-[#FF8C42]/15 text-[#A96A75] dark:text-[#FF8C42] flex items-center justify-center">
-              <Plus className="w-6 h-6" />
+            <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-[#A96A75]/15 dark:bg-[#FF8C42]/15 text-[#A96A75] dark:text-[#FF8C42] flex items-center justify-center">
+              <Plus className="w-5 h-5 sm:w-6 sm:h-6" />
             </div>
             <span className="text-xs sm:text-sm font-bold text-[#2E3433] dark:text-white">
               Add Photo
@@ -52,7 +52,7 @@ export default function HobbyPhotoGrid({
             <article
               key={item.id}
               onClick={() => onPreview && onPreview(item)}
-              className="relative min-w-0 overflow-hidden bg-white dark:bg-[#1E1A29] rounded-2xl border border-[#D5BFAE]/70 dark:border-[#3D3550] shadow-md hover:shadow-lg transition-all p-3 sm:p-4 flex flex-col justify-between cursor-pointer group"
+              className="relative min-w-0 overflow-hidden bg-white dark:bg-[#1E1A29] rounded-2xl border border-[#D5BFAE]/70 dark:border-[#3D3550] shadow-md hover:shadow-lg transition-all p-2.5 sm:p-4 flex flex-col justify-between cursor-pointer group"
             >
               {/* Top Text Section */}
               <div className="space-y-1.5 min-w-0">

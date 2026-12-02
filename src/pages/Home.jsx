@@ -139,9 +139,6 @@ export default function Home({
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
           <div className="space-y-1">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-[#6E8B7A] dark:text-[#4E6E5D]">
-              Technical Stack
-            </span>
             <h2 className="text-2xl sm:text-3xl font-black text-[#2E3433] dark:text-white">
               Skills
             </h2>

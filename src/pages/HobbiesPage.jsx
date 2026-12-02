@@ -126,12 +126,12 @@ export default function HobbiesPage() {
     : [];
 
   return (
-    <div className="view-fade py-14 md:py-20 bg-transparent min-h-[calc(100vh-140px)] transition-colors w-full overflow-x-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+    <div className="view-fade pt-20 pb-14 md:py-20 bg-transparent min-h-[calc(100vh-140px)] transition-colors w-full overflow-x-hidden">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 sm:space-y-12">
         {/* Page Header */}
         <div className="text-center max-w-2xl mx-auto space-y-3">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#A96A75]/15 dark:bg-[#FF8C42]/20 text-[#A96A75] dark:text-[#FF8C42] text-xs font-bold uppercase tracking-wider">
-            <Heart className="w-3.5 h-3.5 fill-current" />
+          <div className="inline-flex max-w-full flex-wrap items-center justify-center gap-2 px-3.5 py-1.5 rounded-full bg-[#A96A75]/15 dark:bg-[#FF8C42]/20 text-[#A96A75] dark:text-[#FF8C42] text-[11px] sm:text-xs font-bold uppercase tracking-wider">
+            <Heart className="w-3.5 h-3.5 fill-current shrink-0" />
             <span>Beyond the Screen • Lifestyle &amp; Passions</span>
           </div>
           <h1 className="text-3xl sm:text-5xl font-black text-[#2E3433] dark:text-white">
@@ -152,11 +152,10 @@ export default function HobbiesPage() {
                 key={h.id}
                 type="button"
                 onClick={() => handleHobbyCardClick(h)}
-                className={`bg-white dark:bg-[#1E1A29] p-5 sm:p-6 rounded-2xl border shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all space-y-3 cursor-pointer select-none text-left min-w-0 flex flex-col justify-between touch-manipulation ${
-                  isSelected
-                    ? 'border-[#A96A75] dark:border-[#FF8C42] ring-2 ring-[#A96A75]/20 dark:ring-[#FF8C42]/20'
-                    : 'border-[#D5BFAE] dark:border-[#3D3550]'
-                }`}
+                className={`bg-white dark:bg-[#1E1A29] p-5 sm:p-6 rounded-2xl border shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all space-y-3 cursor-pointer select-none text-left min-w-0 flex flex-col justify-between touch-manipulation ${isSelected
+                  ? 'border-[#A96A75] dark:border-[#FF8C42] ring-2 ring-[#A96A75]/20 dark:ring-[#FF8C42]/20'
+                  : 'border-[#D5BFAE] dark:border-[#3D3550]'
+                  }`}
                 title={`Click to view ${h.title} photos`}
               >
                 <div className="space-y-3">
@@ -246,14 +245,14 @@ export default function HobbiesPage() {
       {activeHobbyModal && (
         <div
           onClick={() => setActiveHobbyModal(null)}
-          className="fixed inset-0 z-40 overflow-y-auto bg-black/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6"
+          className="fixed inset-0 z-50 overflow-y-auto overscroll-contain bg-black/75 backdrop-blur-sm flex items-start sm:items-center justify-center p-2.5 sm:p-6"
           role="dialog"
           aria-modal="true"
           aria-label={`${activeHobbyModal.title} Photo Gallery`}
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="modal-enter relative w-full max-w-5xl bg-[#F7F0EB] dark:bg-[#181522] rounded-3xl border border-[#D5BFAE] dark:border-[#3D3550] shadow-2xl p-4 sm:p-7 space-y-5 my-6 max-h-[90vh] overflow-y-auto"
+            className="modal-enter relative w-full max-w-5xl bg-[#F7F0EB] dark:bg-[#181522] rounded-3xl border border-[#D5BFAE] dark:border-[#3D3550] shadow-2xl p-3.5 sm:p-7 space-y-4 sm:space-y-5 my-auto max-h-[90dvh] overflow-y-auto overscroll-contain"
           >
             <div className="flex items-center justify-between gap-3 pb-3 border-b border-[#D5BFAE]/50 dark:border-[#3D3550]">
               <div className="flex items-center gap-3 min-w-0">
@@ -299,14 +298,14 @@ export default function HobbiesPage() {
       {isAdmin && isAddModalOpen && (
         <div
           onClick={() => setIsAddModalOpen(false)}
-          className="fixed inset-0 z-50 overflow-y-auto bg-black/75 backdrop-blur-sm flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 overflow-y-auto overscroll-contain bg-black/75 backdrop-blur-sm flex items-start sm:items-center justify-center p-3 sm:p-4"
           role="dialog"
           aria-modal="true"
           aria-label="Add Hobby Photo"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="modal-enter relative w-full max-w-lg bg-white dark:bg-[#1E1A29] rounded-3xl border border-[#D5BFAE] dark:border-[#3D3550] shadow-2xl p-5 sm:p-7 space-y-4 my-6"
+            className="modal-enter relative w-full max-w-lg bg-white dark:bg-[#1E1A29] rounded-3xl border border-[#D5BFAE] dark:border-[#3D3550] shadow-2xl p-4 sm:p-7 space-y-4 my-auto max-h-[92dvh] overflow-y-auto overscroll-contain"
           >
             <div className="flex items-center justify-between pb-3 border-b border-[#D5BFAE]/40 dark:border-[#3D3550]">
               <h3 className="font-black text-base sm:text-lg text-[#2E3433] dark:text-white">
@@ -338,14 +337,14 @@ export default function HobbiesPage() {
       {previewItem && (
         <div
           onClick={() => setPreviewItem(null)}
-          className="fixed inset-0 z-50 overflow-y-auto bg-black/80 backdrop-blur-sm flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 overflow-y-auto overscroll-contain bg-black/80 backdrop-blur-sm flex items-start sm:items-center justify-center p-3 sm:p-4"
           role="dialog"
           aria-modal="true"
           aria-label={previewItem.title}
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="modal-enter relative w-full max-w-xl bg-white dark:bg-[#1E1A29] rounded-3xl border border-[#D5BFAE] dark:border-[#3D3550] shadow-2xl p-5 sm:p-6 space-y-4 my-6"
+            className="modal-enter relative w-full max-w-xl bg-white dark:bg-[#1E1A29] rounded-3xl border border-[#D5BFAE] dark:border-[#3D3550] shadow-2xl p-4 sm:p-6 space-y-4 my-auto max-h-[92dvh] overflow-y-auto overscroll-contain"
           >
             <div className="flex items-start justify-between gap-3">
               <div className="space-y-1 min-w-0">
@@ -372,7 +371,7 @@ export default function HobbiesPage() {
               </button>
             </div>
 
-            <p className="text-xs sm:text-sm text-[#2E3433]/85 dark:text-[#FDF9F3]/85 leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#2E3433]/85 dark:text-[#FDF9F3]/85 leading-relaxed break-words">
               {previewItem.description}
             </p>
 
