@@ -1,5 +1,5 @@
 import React, { useState, useRef } from 'react';
-import { Upload, AlertCircle, Plus, X, MapPin, Navigation } from 'lucide-react';
+import { Upload, AlertCircle, Plus, X, MapPin, Navigation, ChevronDown } from 'lucide-react';
 import LiveMapEmbed from './LiveMapEmbed';
 import {
   HOBBY_CATEGORIES,
@@ -132,17 +132,20 @@ export default function HobbyAddForm({ onSuccess, onCancel, initialCategory = 'C
           <label className="block text-xs font-bold text-[#2E3433] dark:text-[#FDF9F3]">
             Category
           </label>
-          <select
-            value={category}
-            onChange={(e) => setCategory(e.target.value)}
-            className="w-full px-3.5 py-2.5 rounded-xl border border-[#D5BFAE] dark:border-[#3D3550] bg-[#F7F0EB]/60 dark:bg-[#121018] text-xs text-[#2E3433] dark:text-white outline-none focus:border-[#A96A75] dark:focus:border-[#FF8C42]"
-          >
-            {HOBBY_CATEGORIES.map((cat) => (
-              <option key={cat} value={cat}>
-                {cat}
-              </option>
-            ))}
-          </select>
+          <div className="relative">
+            <select
+              value={category}
+              onChange={(e) => setCategory(e.target.value)}
+              className="w-full appearance-none pl-3.5 pr-9 py-2.5 rounded-xl border border-[#D5BFAE] dark:border-[#3D3550] bg-[#F7F0EB]/60 dark:bg-[#121018] text-xs text-[#2E3433] dark:text-white outline-none focus:border-[#A96A75] dark:focus:border-[#FF8C42]"
+            >
+              {HOBBY_CATEGORIES.map((cat) => (
+                <option key={cat} value={cat}>
+                  {cat}
+                </option>
+              ))}
+            </select>
+            <ChevronDown className="w-4 h-4 text-[#5F6650] dark:text-[#D4AFB9] pointer-events-none absolute right-3 top-1/2 -translate-y-1/2" />
+          </div>
         </div>
       </div>
 

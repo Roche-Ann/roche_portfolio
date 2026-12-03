@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import {
   Dumbbell,
   UtensilsCrossed,
@@ -271,203 +272,206 @@ export default function HobbiesPage() {
       </div>
 
       {/* Category Gallery Popup Modal (opens immediately when clicking Gym & Fitness, Cooking, Hiking, Traveling) */}
-      {activeHobbyModal && (
+      {activeHobbyModal && createPortal(
         <div
           onClick={() => setActiveHobbyModal(null)}
-          className="fixed inset-0 z-50 overflow-hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-6"
+          className="fixed inset-0 z-50 overflow-y-auto overscroll-contain bg-black/75 backdrop-blur-sm p-2.5 sm:p-6"
+          style={{ WebkitOverflowScrolling: 'touch' }}
           role="dialog"
           aria-modal="true"
           aria-label={`${activeHobbyModal.title} Photo Gallery`}
         >
-          <div
-            onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-5xl bg-[#F7F0EB] dark:bg-[#181522] rounded-3xl border border-[#D5BFAE] dark:border-[#3D3550] shadow-2xl flex flex-col max-h-[90dvh] overflow-hidden"
-          >
-            {/* Fixed Modal Header */}
-            <div className="shrink-0 flex items-center justify-between gap-3 px-4 py-3.5 sm:px-7 sm:py-5 border-b border-[#D5BFAE]/50 dark:border-[#3D3550]">
-              <div className="flex items-center gap-3 min-w-0">
-                <div
-                  className="w-10 h-10 rounded-xl flex items-center justify-center text-white shadow-sm shrink-0"
-                  style={{ backgroundColor: activeHobbyModal.color }}
-                >
-                  {activeHobbyModal.icon}
-                </div>
-                <div className="min-w-0">
-                  <h3 className="font-black text-base sm:text-xl text-[#2E3433] dark:text-white truncate">
-                    {activeHobbyModal.title}
-                  </h3>
-                  <p className="text-[11px] sm:text-xs text-[#5F6650] dark:text-[#D4AFB9]">
-                    {modalPhotos.length} {modalPhotos.length === 1 ? 'photo' : 'photos'}
-                  </p>
-                </div>
-              </div>
-              <button
-                type="button"
-                onClick={() => setActiveHobbyModal(null)}
-                className="p-2 rounded-xl bg-white/80 dark:bg-[#1E1A29] text-[#2E3433] dark:text-white border border-[#D5BFAE]/60 dark:border-[#3D3550] hover:bg-white cursor-pointer shrink-0 touch-manipulation"
-                aria-label="Close gallery"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-
-            {/* Single Smooth Scrollable Content Area */}
+          <div className="min-h-full flex items-start sm:items-center justify-center">
             <div
-              className="flex-1 min-h-0 overflow-y-auto overscroll-contain p-3.5 sm:p-7 space-y-4 sm:space-y-5"
-              style={{ WebkitOverflowScrolling: 'touch' }}
+              onClick={(e) => e.stopPropagation()}
+              className="relative w-full max-w-5xl bg-[#F7F0EB] dark:bg-[#181522] rounded-3xl border border-[#D5BFAE] dark:border-[#3D3550] shadow-2xl my-2 sm:my-6 overflow-hidden"
             >
-              {/* Live Map for Traveling category when any uploaded photo has a location */}
-              {activeHobbyModal.category === 'Traveling' && displayedMapLocation && (
-                <div className="space-y-2.5">
-                  {travelLocations.length > 1 && (
-                    <div className="flex flex-wrap items-center gap-1.5">
-                      {travelLocations.map((locItem) => {
-                        const isCurrent = displayedMapLocation === locItem.location;
-                        return (
-                          <button
-                            key={locItem.id}
-                            type="button"
-                            onClick={() => setActiveMapLocation(locItem.location)}
-                            className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold transition-all cursor-pointer touch-manipulation ${
-                              isCurrent
-                                ? 'bg-[#A96A75] text-white dark:bg-[#FF8C42] dark:text-[#121018] shadow-xs'
-                                : 'bg-white dark:bg-[#1E1A29] text-[#5F6650] dark:text-[#D4AFB9] border border-[#D5BFAE]/60 dark:border-[#3D3550]'
-                            }`}
-                          >
-                            <MapPin className="w-3 h-3 shrink-0" />
-                            <span className="truncate max-w-[160px]">{locItem.location}</span>
-                          </button>
-                        );
-                      })}
-                    </div>
-                  )}
-                  <LiveMapEmbed location={displayedMapLocation} heightClass="h-40 sm:h-56" />
+              {/* Modal Header */}
+              <div className="flex items-center justify-between gap-3 px-4 py-3.5 sm:px-7 sm:py-5 border-b border-[#D5BFAE]/50 dark:border-[#3D3550]">
+                <div className="flex items-center gap-3 min-w-0">
+                  <div
+                    className="w-10 h-10 rounded-xl flex items-center justify-center text-white shadow-sm shrink-0"
+                    style={{ backgroundColor: activeHobbyModal.color }}
+                  >
+                    {activeHobbyModal.icon}
+                  </div>
+                  <div className="min-w-0">
+                    <h3 className="font-black text-base sm:text-xl text-[#2E3433] dark:text-white truncate">
+                      {activeHobbyModal.title}
+                    </h3>
+                    <p className="text-[11px] sm:text-xs text-[#5F6650] dark:text-[#D4AFB9]">
+                      {modalPhotos.length} {modalPhotos.length === 1 ? 'photo' : 'photos'}
+                    </p>
+                  </div>
                 </div>
-              )}
+                <button
+                  type="button"
+                  onClick={() => setActiveHobbyModal(null)}
+                  className="p-2 rounded-xl bg-white/80 dark:bg-[#1E1A29] text-[#2E3433] dark:text-white border border-[#D5BFAE]/60 dark:border-[#3D3550] hover:bg-white cursor-pointer shrink-0 touch-manipulation"
+                  aria-label="Close gallery"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
 
-              <HobbyPhotoGrid
-                items={modalPhotos}
-                isAdmin={isAdmin}
-                loading={loading}
-                emptyLabel={`No ${activeHobbyModal.title} photos added yet.`}
-                onOpenAdd={() => handleOpenAdd(activeHobbyModal.category)}
-                onDelete={handleDeletePhoto}
-                onPreview={(item) => setPreviewItem(item)}
-              />
+              {/* Modal Body */}
+              <div className="p-3.5 sm:p-7 space-y-4 sm:space-y-5">
+                {/* Live Map for Traveling category when any uploaded photo has a location */}
+                {activeHobbyModal.category === 'Traveling' && displayedMapLocation && (
+                  <div className="space-y-2.5">
+                    {travelLocations.length > 1 && (
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        {travelLocations.map((locItem) => {
+                          const isCurrent = displayedMapLocation === locItem.location;
+                          return (
+                            <button
+                              key={locItem.id}
+                              type="button"
+                              onClick={() => setActiveMapLocation(locItem.location)}
+                              className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold transition-all cursor-pointer touch-manipulation ${
+                                isCurrent
+                                  ? 'bg-[#A96A75] text-white dark:bg-[#FF8C42] dark:text-[#121018] shadow-xs'
+                                  : 'bg-white dark:bg-[#1E1A29] text-[#5F6650] dark:text-[#D4AFB9] border border-[#D5BFAE]/60 dark:border-[#3D3550]'
+                              }`}
+                            >
+                              <MapPin className="w-3 h-3 shrink-0" />
+                              <span className="truncate max-w-[160px]">{locItem.location}</span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    )}
+                    <LiveMapEmbed location={displayedMapLocation} heightClass="h-40 sm:h-56" />
+                  </div>
+                )}
+
+                <HobbyPhotoGrid
+                  items={modalPhotos}
+                  isAdmin={isAdmin}
+                  loading={loading}
+                  emptyLabel={`No ${activeHobbyModal.title} photos added yet.`}
+                  onOpenAdd={() => handleOpenAdd(activeHobbyModal.category)}
+                  onDelete={handleDeletePhoto}
+                  onPreview={(item) => setPreviewItem(item)}
+                />
+              </div>
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
 
       {/* Admin Add Hobby Photo Modal (only reachable when isAdmin is true) */}
-      {isAdmin && isAddModalOpen && (
+      {isAdmin && isAddModalOpen && createPortal(
         <div
           onClick={() => setIsAddModalOpen(false)}
-          className="fixed inset-0 z-50 overflow-hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-4"
+          className="fixed inset-0 z-[60] overflow-y-auto overscroll-contain bg-black/75 backdrop-blur-sm p-2.5 sm:p-6"
+          style={{ WebkitOverflowScrolling: 'touch' }}
           role="dialog"
           aria-modal="true"
           aria-label="Add Hobby Photo"
         >
-          <div
-            onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-lg bg-white dark:bg-[#1E1A29] rounded-3xl border border-[#D5BFAE] dark:border-[#3D3550] shadow-2xl flex flex-col max-h-[92dvh] overflow-hidden"
-          >
-            <div className="shrink-0 flex items-center justify-between px-4 py-3.5 sm:px-7 sm:py-5 border-b border-[#D5BFAE]/40 dark:border-[#3D3550]">
-              <h3 className="font-black text-base sm:text-lg text-[#2E3433] dark:text-white">
-                Add Hobby Photo
-              </h3>
-              <button
-                type="button"
-                onClick={() => setIsAddModalOpen(false)}
-                className="p-1.5 rounded-xl text-[#5F6650] dark:text-[#D4AFB9] hover:bg-black/5 dark:hover:bg-white/10 cursor-pointer touch-manipulation"
-                aria-label="Close modal"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-
+          <div className="min-h-full flex items-start sm:items-center justify-center">
             <div
-              className="flex-1 min-h-0 overflow-y-auto overscroll-contain p-4 sm:p-7"
-              style={{ WebkitOverflowScrolling: 'touch' }}
+              onClick={(e) => e.stopPropagation()}
+              className="relative w-full max-w-lg bg-white dark:bg-[#1E1A29] rounded-3xl border border-[#D5BFAE] dark:border-[#3D3550] shadow-2xl my-2 sm:my-6 overflow-hidden"
             >
-              <HobbyAddForm
-                initialCategory={addInitialCategory}
-                onCancel={() => setIsAddModalOpen(false)}
-                onSuccess={(updatedList) => {
-                  setPhotos(updatedList);
-                  if (updatedList[0]?.category === 'Traveling' && updatedList[0]?.location) {
-                    setActiveMapLocation(updatedList[0].location);
-                  }
-                  setIsAddModalOpen(false);
-                }}
-              />
+              <div className="flex items-center justify-between px-4 py-3.5 sm:px-7 sm:py-5 border-b border-[#D5BFAE]/40 dark:border-[#3D3550]">
+                <h3 className="font-black text-base sm:text-lg text-[#2E3433] dark:text-white">
+                  Add Hobby Photo
+                </h3>
+                <button
+                  type="button"
+                  onClick={() => setIsAddModalOpen(false)}
+                  className="p-1.5 rounded-xl text-[#5F6650] dark:text-[#D4AFB9] hover:bg-black/5 dark:hover:bg-white/10 cursor-pointer touch-manipulation"
+                  aria-label="Close modal"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
+
+              <div className="p-4 sm:p-7">
+                <HobbyAddForm
+                  initialCategory={addInitialCategory}
+                  onCancel={() => setIsAddModalOpen(false)}
+                  onSuccess={(updatedList) => {
+                    setPhotos(updatedList);
+                    if (updatedList[0]?.category === 'Traveling' && updatedList[0]?.location) {
+                      setActiveMapLocation(updatedList[0].location);
+                    }
+                    setIsAddModalOpen(false);
+                  }}
+                />
+              </div>
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
 
       {/* Clean Viewer Lightbox Modal */}
-      {previewItem && (
+      {previewItem && createPortal(
         <div
           onClick={() => setPreviewItem(null)}
-          className="fixed inset-0 z-50 overflow-hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-4"
+          className="fixed inset-0 z-[60] overflow-y-auto overscroll-contain bg-black/80 backdrop-blur-sm p-2.5 sm:p-6"
+          style={{ WebkitOverflowScrolling: 'touch' }}
           role="dialog"
           aria-modal="true"
           aria-label={previewItem.title}
         >
-          <div
-            onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-xl bg-white dark:bg-[#1E1A29] rounded-3xl border border-[#D5BFAE] dark:border-[#3D3550] shadow-2xl flex flex-col max-h-[92dvh] overflow-hidden"
-          >
-            <div className="shrink-0 flex items-start justify-between gap-3 px-4 py-3.5 sm:px-6 sm:py-5 border-b border-[#D5BFAE]/40 dark:border-[#3D3550]">
-              <div className="space-y-1 min-w-0">
-                <span
-                  className={`inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full ${CATEGORY_BADGE_STYLES[previewItem.category] || CATEGORY_BADGE_STYLES.Cooking
-                    }`}
-                >
-                  {previewItem.category}
-                </span>
-                <h3 className="font-black text-lg sm:text-xl text-[#2E3433] dark:text-white break-words">
-                  {previewItem.title}
-                </h3>
-                <p className="text-xs text-[#5F6650] dark:text-[#D4AFB9] font-space-mono">
-                  {previewItem.date}
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={() => setPreviewItem(null)}
-                className="p-1.5 rounded-xl text-[#5F6650] dark:text-[#D4AFB9] hover:bg-black/5 dark:hover:bg-white/10 cursor-pointer shrink-0 touch-manipulation"
-                aria-label="Close photo preview"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-
+          <div className="min-h-full flex items-start sm:items-center justify-center">
             <div
-              className="flex-1 min-h-0 overflow-y-auto overscroll-contain p-4 sm:p-6 space-y-4"
-              style={{ WebkitOverflowScrolling: 'touch' }}
+              onClick={(e) => e.stopPropagation()}
+              className="relative w-full max-w-xl bg-white dark:bg-[#1E1A29] rounded-3xl border border-[#D5BFAE] dark:border-[#3D3550] shadow-2xl my-2 sm:my-6 overflow-hidden"
             >
-              {previewItem.description && (
-                <p className="text-xs sm:text-sm text-[#2E3433]/85 dark:text-[#FDF9F3]/85 leading-relaxed break-words">
-                  {previewItem.description}
-                </p>
-              )}
-
-              <div className="rounded-2xl overflow-hidden bg-[#F7F0EB] dark:bg-[#121018]">
-                <img
-                  src={previewItem.image}
-                  alt={previewItem.title}
-                  className="w-full max-h-[55vh] object-contain mx-auto"
-                />
+              <div className="flex items-start justify-between gap-3 px-4 py-3.5 sm:px-6 sm:py-5 border-b border-[#D5BFAE]/40 dark:border-[#3D3550]">
+                <div className="space-y-1 min-w-0">
+                  <span
+                    className={`inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full ${CATEGORY_BADGE_STYLES[previewItem.category] || CATEGORY_BADGE_STYLES.Cooking
+                      }`}
+                  >
+                    {previewItem.category}
+                  </span>
+                  <h3 className="font-black text-lg sm:text-xl text-[#2E3433] dark:text-white break-words">
+                    {previewItem.title}
+                  </h3>
+                  <p className="text-xs text-[#5F6650] dark:text-[#D4AFB9] font-space-mono">
+                    {previewItem.date}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setPreviewItem(null)}
+                  className="p-1.5 rounded-xl text-[#5F6650] dark:text-[#D4AFB9] hover:bg-black/5 dark:hover:bg-white/10 cursor-pointer shrink-0 touch-manipulation"
+                  aria-label="Close photo preview"
+                >
+                  <X className="w-5 h-5" />
+                </button>
               </div>
 
-              {previewItem.location && (
-                <LiveMapEmbed location={previewItem.location} heightClass="h-44 sm:h-52" />
-              )}
+              <div className="p-4 sm:p-6 space-y-4">
+                {previewItem.description && (
+                  <p className="text-xs sm:text-sm text-[#2E3433]/85 dark:text-[#FDF9F3]/85 leading-relaxed break-words">
+                    {previewItem.description}
+                  </p>
+                )}
+
+                <div className="rounded-2xl overflow-hidden bg-[#F7F0EB] dark:bg-[#121018]">
+                  <img
+                    src={previewItem.image}
+                    alt={previewItem.title}
+                    className="w-full max-h-[55vh] object-contain mx-auto"
+                  />
+                </div>
+
+                {previewItem.location && (
+                  <LiveMapEmbed location={previewItem.location} heightClass="h-44 sm:h-52" />
+                )}
+              </div>
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </div>
   );
