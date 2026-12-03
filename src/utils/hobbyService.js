@@ -3,6 +3,43 @@ import { safeFetch } from './apiClient';
 export const HOBBY_CATEGORIES = ['Cooking', 'Traveling', 'Gym', 'Hiking'];
 
 /**
+ * Extracts a clean place name or coordinate string from user input or a pasted Google Maps URL.
+ */
+export function normalizeMapQuery(rawLocation) {
+  const value = String(rawLocation || '').trim();
+  if (!value) return '';
+
+  const atMatch = value.match(/@(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/);
+  if (atMatch) {
+    return `${atMatch[1]}, ${atMatch[2]}`;
+  }
+
+  if (/^https?:\/\//i.test(value)) {
+    try {
+      const parsed = new URL(value);
+      const q = parsed.searchParams.get('q') || parsed.searchParams.get('query');
+      if (q) return q.trim();
+    } catch {
+      // Fall through to raw string
+    }
+  }
+
+  return value;
+}
+
+export function buildLiveMapEmbedUrl(location) {
+  const q = normalizeMapQuery(location);
+  if (!q) return '';
+  return `https://maps.google.com/maps?q=${encodeURIComponent(q)}&z=13&output=embed`;
+}
+
+export function buildLiveMapExternalUrl(location) {
+  const q = normalizeMapQuery(location);
+  if (!q) return '';
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
+}
+
+/**
  * Formats the current local date and time as "Dec 1, 2026 • 7:45 PM".
  */
 export function formatNowDateTime(dateObj = new Date()) {

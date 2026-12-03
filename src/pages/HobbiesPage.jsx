@@ -6,9 +6,11 @@ import {
   Plane,
   Heart,
   X,
+  MapPin,
 } from 'lucide-react';
 import HobbyAddForm from '../components/Hobbies/HobbyAddForm';
 import HobbyPhotoGrid, { CATEGORY_BADGE_STYLES } from '../components/Hobbies/HobbyPhotoGrid';
+import LiveMapEmbed from '../components/Hobbies/LiveMapEmbed';
 import {
   HOBBY_CATEGORIES,
   fetchHobbiesGallery,
@@ -24,6 +26,7 @@ export default function HobbiesPage() {
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
   const [addInitialCategory, setAddInitialCategory] = useState('Cooking');
   const [previewItem, setPreviewItem] = useState(null);
+  const [activeMapLocation, setActiveMapLocation] = useState('');
 
   const hobbies = [
     {
@@ -93,6 +96,12 @@ export default function HobbiesPage() {
   const handleHobbyCardClick = (hobby) => {
     setSelectedCategory(hobby.category);
     setActiveHobbyModal(hobby);
+    if (hobby.category === 'Traveling') {
+      const firstLoc = photos.find((p) => p.category === 'Traveling' && p.location)?.location || '';
+      setActiveMapLocation(firstLoc);
+    } else {
+      setActiveMapLocation('');
+    }
   };
 
   const handleOpenAdd = (categoryHint = 'Cooking') => {
@@ -124,6 +133,14 @@ export default function HobbiesPage() {
   const modalPhotos = activeHobbyModal
     ? photos.filter((p) => p.category === activeHobbyModal.category)
     : [];
+
+  const travelLocations =
+    activeHobbyModal?.category === 'Traveling'
+      ? modalPhotos.filter((p) => p.location && p.location.trim() !== '')
+      : [];
+
+  const displayedMapLocation =
+    activeMapLocation || (travelLocations[0]?.location || '');
 
   return (
     <div className="view-fade pt-20 pb-14 md:py-20 bg-transparent min-h-[calc(100vh-140px)] transition-colors w-full overflow-x-hidden">
@@ -281,6 +298,35 @@ export default function HobbiesPage() {
               </button>
             </div>
 
+            {/* Live Map for Traveling category when any uploaded photo has a location */}
+            {activeHobbyModal.category === 'Traveling' && displayedMapLocation && (
+              <div className="space-y-2.5">
+                {travelLocations.length > 1 && (
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    {travelLocations.map((locItem) => {
+                      const isCurrent = displayedMapLocation === locItem.location;
+                      return (
+                        <button
+                          key={locItem.id}
+                          type="button"
+                          onClick={() => setActiveMapLocation(locItem.location)}
+                          className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold transition-all cursor-pointer touch-manipulation ${
+                            isCurrent
+                              ? 'bg-[#A96A75] text-white dark:bg-[#FF8C42] dark:text-[#121018] shadow-xs'
+                              : 'bg-white dark:bg-[#1E1A29] text-[#5F6650] dark:text-[#D4AFB9] border border-[#D5BFAE]/60 dark:border-[#3D3550]'
+                          }`}
+                        >
+                          <MapPin className="w-3 h-3 shrink-0" />
+                          <span className="truncate max-w-[160px]">{locItem.location}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+                <LiveMapEmbed location={displayedMapLocation} heightClass="h-48 sm:h-60" />
+              </div>
+            )}
+
             <HobbyPhotoGrid
               items={modalPhotos}
               isAdmin={isAdmin}
@@ -326,6 +372,9 @@ export default function HobbiesPage() {
               onCancel={() => setIsAddModalOpen(false)}
               onSuccess={(updatedList) => {
                 setPhotos(updatedList);
+                if (updatedList[0]?.category === 'Traveling' && updatedList[0]?.location) {
+                  setActiveMapLocation(updatedList[0].location);
+                }
                 setIsAddModalOpen(false);
               }}
             />
@@ -371,17 +420,23 @@ export default function HobbiesPage() {
               </button>
             </div>
 
-            <p className="text-xs sm:text-sm text-[#2E3433]/85 dark:text-[#FDF9F3]/85 leading-relaxed break-words">
-              {previewItem.description}
-            </p>
+            {previewItem.description && (
+              <p className="text-xs sm:text-sm text-[#2E3433]/85 dark:text-[#FDF9F3]/85 leading-relaxed break-words">
+                {previewItem.description}
+              </p>
+            )}
 
             <div className="rounded-2xl overflow-hidden bg-[#F7F0EB] dark:bg-[#121018]">
               <img
                 src={previewItem.image}
                 alt={previewItem.title}
-                className="w-full max-h-[65vh] object-contain mx-auto"
+                className="w-full max-h-[55vh] object-contain mx-auto"
               />
             </div>
+
+            {previewItem.location && (
+              <LiveMapEmbed location={previewItem.location} heightClass="h-44 sm:h-52" />
+            )}
           </div>
         </div>
       )}

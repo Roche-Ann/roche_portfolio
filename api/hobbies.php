@@ -170,6 +170,7 @@ if ($method === 'POST') {
         $title = trim((string)($payload['title'] ?? ''));
         $category = trim((string)($payload['category'] ?? 'Cooking'));
         $description = trim((string)($payload['description'] ?? ''));
+        $location = trim((string)($payload['location'] ?? ''));
         $date_str = trim((string)($payload['date'] ?? ''));
         $image_raw = trim((string)($payload['image'] ?? ''));
 
@@ -189,16 +190,14 @@ if ($method === 'POST') {
             $category = 'Cooking';
         }
 
-        if ($description === '' || mb_strlen($description) < 3) {
-            http_response_code(400);
-            echo json_encode(['ok' => false, 'message' => 'Please enter a short description (1–2 sentences).']);
-            exit;
-        }
-
         if (mb_strlen($description) > 360) {
             http_response_code(400);
             echo json_encode(['ok' => false, 'message' => 'Description must be 1–2 short sentences (max 360 characters).']);
             exit;
+        }
+
+        if (mb_strlen($location) > 200) {
+            $location = mb_substr($location, 0, 200);
         }
 
         $item_id = 'hob_' . uniqid() . '_' . mt_rand(100, 999);
@@ -217,7 +216,8 @@ if ($method === 'POST') {
             'id' => $item_id,
             'title' => htmlspecialchars($title, ENT_QUOTES, 'UTF-8'),
             'category' => $category,
-            'description' => htmlspecialchars($description, ENT_QUOTES, 'UTF-8'),
+            'description' => $description !== '' ? htmlspecialchars($description, ENT_QUOTES, 'UTF-8') : '',
+            'location' => $location !== '' ? htmlspecialchars($location, ENT_QUOTES, 'UTF-8') : '',
             'date' => $formatted_date,
             'image' => $saved_image,
             'created_at' => time()

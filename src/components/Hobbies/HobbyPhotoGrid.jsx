@@ -1,5 +1,5 @@
 import React from 'react';
-import { Plus, Trash2, Camera } from 'lucide-react';
+import { Plus, Trash2, Camera, MapPin } from 'lucide-react';
 
 export const CATEGORY_BADGE_STYLES = {
   Cooking: 'bg-[#A96A75]/15 text-[#A96A75] dark:bg-[#FF8C42]/20 dark:text-[#FF8C42]',
@@ -85,9 +85,18 @@ export default function HobbyPhotoGrid({
                   {item.date}
                 </p>
 
-                <p className="text-[11px] sm:text-xs text-[#2E3433]/80 dark:text-[#FDF9F3]/80 leading-relaxed break-words line-clamp-3">
-                  {item.description}
-                </p>
+                {item.location && (
+                  <p className="inline-flex items-center gap-1 text-[10px] sm:text-[11px] font-semibold text-[#A96A75] dark:text-[#FF8C42] max-w-full truncate">
+                    <MapPin className="w-3 h-3 shrink-0" />
+                    <span className="truncate">{item.location}</span>
+                  </p>
+                )}
+
+                {item.description && (
+                  <p className="text-[11px] sm:text-xs text-[#2E3433]/80 dark:text-[#FDF9F3]/80 leading-relaxed break-words line-clamp-3">
+                    {item.description}
+                  </p>
+                )}
               </div>
 
               {/* Clean Photo Area on Bottom (Rounded Corners) */}
