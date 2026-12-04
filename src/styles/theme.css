@@ -530,7 +530,7 @@ input, textarea {
   width: max-content;
   will-change: transform;
   contain: layout style;
-  animation: testimonialMarqueeLeft 42s linear infinite;
+  animation: testimonialMarqueeLeft 115s linear infinite;
 }
 
 .marquee-track-right {
@@ -538,7 +538,7 @@ input, textarea {
   width: max-content;
   will-change: transform;
   contain: layout style;
-  animation: testimonialMarqueeRight 45s linear infinite;
+  animation: testimonialMarqueeRight 125s linear infinite;
 }
 
 .marquee-track-right-slow {
@@ -546,12 +546,18 @@ input, textarea {
   width: max-content;
   will-change: transform;
   contain: layout style;
-  animation: testimonialMarqueeRight 48s linear infinite;
+  animation: testimonialMarqueeRight 140s linear infinite;
 }
 
 .marquee-track-left:hover,
 .marquee-track-right:hover,
-.marquee-track-right-slow:hover {
+.marquee-track-right-slow:hover,
+.marquee-track-left:active,
+.marquee-track-right:active,
+.marquee-track-right-slow:active,
+.marquee-track-left:focus-within,
+.marquee-track-right:focus-within,
+.marquee-track-right-slow:focus-within {
   animation-play-state: paused;
 }
 
