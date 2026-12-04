@@ -191,6 +191,7 @@ export default function HobbiesPage() {
                 <div className="space-y-3">
                   <div className="flex items-center justify-between gap-2">
                     <div
+                      data-theme-tone={h.color === '#A96A75' ? 'accent' : 'secondary'}
                       className="w-12 h-12 rounded-xl flex items-center justify-center text-white shadow-sm"
                       style={{ backgroundColor: h.color }}
                     >
@@ -216,7 +217,7 @@ export default function HobbiesPage() {
                 </div>
 
                 <div className="pt-2 text-xs font-bold text-[#A96A75] dark:text-[#FF8C42]">
-                  Tap to view photos →
+                  My gear collection →
                 </div>
               </button>
             );
@@ -290,6 +291,7 @@ export default function HobbiesPage() {
               <div className="flex items-center justify-between gap-3 px-4 py-3.5 sm:px-7 sm:py-5 border-b border-[#D5BFAE]/50 dark:border-[#3D3550]">
                 <div className="flex items-center gap-3 min-w-0">
                   <div
+                    data-theme-tone={activeHobbyModal.color === '#A96A75' ? 'accent' : 'secondary'}
                     className="w-10 h-10 rounded-xl flex items-center justify-center text-white shadow-sm shrink-0"
                     style={{ backgroundColor: activeHobbyModal.color }}
                   >

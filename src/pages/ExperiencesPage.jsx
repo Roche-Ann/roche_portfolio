@@ -111,6 +111,7 @@ export default function ExperiencesPage() {
                 <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 border-b border-[#D5BFAE]/30 dark:border-[#3D3550] pb-4">
                   <div className="flex items-start gap-4">
                     <div
+                      data-theme-tone={exp.color === '#A96A75' ? 'accent' : 'secondary'}
                       className="w-12 h-12 rounded-2xl flex items-center justify-center text-white shadow-sm shrink-0"
                       style={{ backgroundColor: exp.color }}
                     >

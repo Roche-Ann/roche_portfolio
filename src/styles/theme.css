@@ -1,21 +1,25 @@
 /* ========================================================
-   THEME SYSTEM: Plain White (Default), Earthy Light, Sunset Dark
+   THEME SYSTEM: Butter Cream Glass (Default), Earthy Light, Sunset Dark
    ======================================================== */
 
-/* 1. Plain White Theme (Default Palette) */
+/* 1. Butter Cream Glass Theme (Default 60-30-10 Palette)
+   60% Main: Butter Cream #F4EAD5 (rgb 244, 234, 213)
+   30% Secondary: Forest Green #1E3B2F (rgb 30, 59, 47)
+   10% Accent: Hot Pink #FF3EA5 (rgb 255, 62, 165)
+*/
 :root,
 html.theme-white {
-  --bg-primary: #FFFFFF;
-  --bg-surface: #F7F7F7;
-  --bg-secondary: #F7F7F7;
-  --text-primary: #2E3A3A;
-  --text-secondary: #5A6B6B;
-  --teal-main: #4F7A7A;
-  --teal-deep: #3E8E8E;
-  --peach-orange: #F5A06A;
-  --border: #E2E8E8;
-  --accent: #3E8E8E;
-  --accent-hover: #347676;
+  --bg-primary: #F4EAD5;
+  --bg-surface: rgba(255, 251, 242, 0.64);
+  --bg-secondary: #1E3B2F;
+  --text-primary: #1E3B2F;
+  --text-secondary: rgba(30, 59, 47, 0.8);
+  --teal-main: #1E3B2F;
+  --teal-deep: #FF3EA5;
+  --peach-orange: #FF3EA5;
+  --border: rgba(255, 255, 255, 0.82);
+  --accent: #FF3EA5;
+  --accent-hover: #E62E91;
 }
 
 /* 2. Earthy Light Theme */
@@ -77,105 +81,253 @@ body {
 }
 
 /* ========================================================
-   LIGHT PALETTE (EXACT USER SPEC)
-   Background: White #FFFFFF
-   Cards: Off-White #F7F7F7
-   Main Teal / Slate Green #4F7A7A: Headings, Sidebar, Accents
-   Deep Teal #3E8E8E: Main Buttons, CTA, Active Menu
-   Peach Orange #F5A06A: Small Highlights & Dots
-   Text: Dark Slate #2E3A3A for Headings, #5A6B6B for Body
+   DEFAULT PALETTE: BUTTER CREAM GLASS (60-30-10 + NOVA GLASS)
+   60% Main: Butter Cream #F4EAD5 (rgb 244, 234, 213)
+   30% Secondary: Forest Green #1E3B2F (rgb 30, 59, 47)
+   10% Accent: Hot Pink #FF3EA5 (rgb 255, 62, 165)
    ======================================================== */
 
-/* 1. Canvas & Backgrounds: Pure White #FFFFFF */
+/* 1. Canvas & Atmospheric Glass Backdrop: 60% Butter Cream #F4EAD5 */
 html.theme-white body,
-html.theme-white .min-h-screen,
+html.theme-white .min-h-screen {
+  background-color: #F4EAD5 !important;
+  background-image:
+    radial-gradient(circle at 12% 14%, rgba(255, 253, 248, 0.9) 0%, transparent 42%),
+    radial-gradient(circle at 86% 18%, rgba(255, 62, 165, 0.09) 0%, transparent 36%),
+    radial-gradient(circle at 78% 78%, rgba(30, 59, 47, 0.08) 0%, transparent 44%),
+    radial-gradient(circle at 18% 82%, rgba(255, 251, 240, 0.85) 0%, transparent 48%) !important;
+  background-attachment: fixed !important;
+  color: #1E3B2F !important;
+}
+
 html.theme-white .view-fade,
 html.theme-white main,
 html.theme-white section {
-  background-color: #FFFFFF !important;
-  color: #5A6B6B !important;
+  background-color: transparent !important;
+  color: #1E3B2F !important;
 }
 
-/* 2. Cards: Off-White #F7F7F7 */
+/* Soft Ambient Blobs in Hero matching Butter Cream / Forest Green / Hot Pink */
+html.theme-white .ambient-blobs:nth-child(1) {
+  background-color: rgba(255, 253, 247, 0.75) !important;
+}
+html.theme-white .ambient-blobs:nth-child(2) {
+  background-color: rgba(255, 62, 165, 0.12) !important;
+}
+html.theme-white .ambient-blobs:nth-child(3) {
+  background-color: rgba(30, 59, 47, 0.1) !important;
+}
+
+/* 2. Frosted Glass Cards & Panels (Nova Glass Aesthetic on Butter Cream) */
 html.theme-white .bg-white,
-html.theme-white [class*="bg-[#F7F0EB]/"],
+html.theme-white .bg-white\/70,
+html.theme-white .bg-white\/80,
+html.theme-white .modal-enter,
+html.theme-white .card-surface,
+html.theme-white .skills-card {
+  background: linear-gradient(145deg, rgba(255, 252, 245, 0.72) 0%, rgba(244, 234, 213, 0.56) 100%) !important;
+  backdrop-filter: blur(18px) saturate(155%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(155%) !important;
+  border-color: rgba(255, 255, 255, 0.84) !important;
+  box-shadow:
+    0 12px 32px -6px rgba(30, 59, 47, 0.1),
+    0 2px 8px rgba(30, 59, 47, 0.04),
+    inset 0 1px 1px rgba(255, 255, 255, 0.92) !important;
+}
+
+html.theme-white .book-flip-card:hover:not(.flipping) {
+  border-color: rgba(255, 62, 165, 0.48) !important;
+  box-shadow:
+    0 20px 36px -8px rgba(30, 59, 47, 0.14),
+    0 0 24px rgba(255, 62, 165, 0.14),
+    inset 0 1px 1px rgba(255, 255, 255, 0.95) !important;
+}
+
+/* Nested Butter Cream & Forest Green Frosted Surfaces / Pills */
+html.theme-white .bg-\[\#F7F0EB\],
+html.theme-white [class*="bg-[#F7F0EB]/"] {
+  background-color: rgba(244, 234, 213, 0.72) !important;
+  border-color: rgba(30, 59, 47, 0.15) !important;
+  color: #1E3B2F !important;
+}
+
+html.theme-white [class*="bg-[#5F6650]/15"],
+html.theme-white [class*="bg-[#5F6650]/20"],
+html.theme-white [class*="bg-[#6E8B7A]/15"],
+html.theme-white [class*="bg-[#2E3433]/10"] {
+  background-color: rgba(30, 59, 47, 0.1) !important;
+  border-color: rgba(30, 59, 47, 0.18) !important;
+  color: #1E3B2F !important;
+}
+
+html.theme-white [class*="bg-[#A96A75]/15"],
+html.theme-white [class*="bg-[#A96A75]/20"],
+html.theme-white [class*="bg-[#FF8C42]/15"],
+html.theme-white [class*="bg-[#FF8C42]/20"] {
+  background-color: rgba(255, 62, 165, 0.12) !important;
+  border-color: rgba(255, 62, 165, 0.25) !important;
+  color: #FF3EA5 !important;
+}
+
+/* Inputs & Textareas */
 html.theme-white input:not([type="checkbox"]):not([type="radio"]),
 html.theme-white textarea,
-html.theme-white .modal-enter,
-html.theme-white .card-surface {
-  background-color: #F7F7F7 !important;
-  border-color: #E2E8E8 !important;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04) !important;
+html.theme-white select {
+  background: rgba(255, 252, 246, 0.76) !important;
+  border-color: rgba(30, 59, 47, 0.18) !important;
+  color: #1E3B2F !important;
+  box-shadow: inset 0 1px 2px rgba(30, 59, 47, 0.05) !important;
 }
 
-/* 3. Text: Dark Slate #2E3A3A for Headings */
+html.theme-white input:not([type="checkbox"]):not([type="radio"])::placeholder,
+html.theme-white textarea::placeholder {
+  color: rgba(30, 59, 47, 0.5) !important;
+}
+
+html.theme-white input:not([type="checkbox"]):not([type="radio"]):focus,
+html.theme-white textarea:focus,
+html.theme-white select:focus {
+  border-color: #FF3EA5 !important;
+  box-shadow: 0 0 0 3px rgba(255, 62, 165, 0.16) !important;
+  outline: none !important;
+}
+
+/* 3. 30% Secondary — Forest Green #1E3B2F Typography & Structural Surfaces */
 html.theme-white h1,
 html.theme-white h2,
 html.theme-white h3,
 html.theme-white h4,
 html.theme-white .font-name,
-html.theme-white [class*="text-[#2E3433]"] {
-  color: #2E3A3A !important;
+html.theme-white [class*="text-[#2E3433]"],
+html.theme-white [class*="text-[#2E3A3A]"] {
+  color: #1E3B2F !important;
 }
 
-/* Main Teal / Slate Green #4F7A7A for subheadings and category tags */
 html.theme-white [class*="text-[#6E8B7A]"],
 html.theme-white [class*="text-[#4E6E5D]"],
+html.theme-white [class*="text-[#4F7A7A]"],
 html.theme-white .text-teal-main {
-  color: #4F7A7A !important;
+  color: #1E3B2F !important;
 }
 
-/* Body Text: #5A6B6B */
 html.theme-white p,
 html.theme-white [class*="text-[#5F6650]"],
+html.theme-white [class*="text-[#5A6B6B]"],
 html.theme-white [class*="text-[#D4AFB9]"] {
-  color: #5A6B6B !important;
+  color: rgba(30, 59, 47, 0.82) !important;
 }
 
-/* 4. Deep Teal #3E8E8E: Main Buttons, CTA, and Active Elements */
-html.theme-white [class*="bg-[#A96A75]"],
-html.theme-white [class*="bg-[#FF8C42]"],
+/* Solid Secondary Surfaces -> Forest Green #1E3B2F with Butter Cream text */
+html.theme-white .bg-\[\#2E3433\],
+html.theme-white .bg-\[\#5F6650\],
+html.theme-white .bg-\[\#6E8B7A\] {
+  background-color: #1E3B2F !important;
+  color: #F4EAD5 !important;
+}
+
+html.theme-white [class*="from-[#2E3433]"] {
+  --tw-gradient-from: #1E3B2F var(--tw-gradient-from-position) !important;
+  --tw-gradient-to: rgb(30 59 47 / 0) var(--tw-gradient-to-position) !important;
+  --tw-gradient-stops: var(--tw-gradient-from), #142920 var(--tw-gradient-to-position) !important;
+}
+
+html.theme-white .bg-\[\#2E3433\] *,
+html.theme-white [class*="from-[#2E3433]"] .text-white,
+html.theme-white [class*="from-[#2E3433]"] p,
+html.theme-white [class*="from-[#2E3433]"] [class*="text-[#D5BFAE]"],
+html.theme-white [class*="from-[#2E3433]"] [class*="text-[#F7F0EB]"],
+html.theme-white [class*="from-[#2E3433]"] [class*="text-[#6E8B7A]"] {
+  color: #F4EAD5 !important;
+}
+
+html.theme-white .bg-\[\#2E3433\] .bg-\[\#5F6650\] {
+  background-color: rgba(244, 234, 213, 0.16) !important;
+  border: 1px solid rgba(244, 234, 213, 0.28) !important;
+  color: #F4EAD5 !important;
+}
+
+html.theme-white .bg-\[\#2E3433\] .text-white {
+  color: #F4EAD5 !important;
+}
+
+/* Modal backdrops */
+html.theme-white .bg-\[\#2E3433\]\/80,
+html.theme-white .bg-\[\#2E3433\]\/85 {
+  background-color: rgba(30, 59, 47, 0.78) !important;
+}
+
+/* Data-attribute theme tone hooks for inline-colored icon badges */
+html.theme-white [data-theme-tone="secondary"] {
+  background: #1E3B2F !important;
+  color: #F4EAD5 !important;
+  box-shadow: 0 6px 16px rgba(30, 59, 47, 0.22) !important;
+}
+
+html.theme-white [data-theme-tone="accent"] {
+  background: linear-gradient(135deg, #FF3EA5 0%, #FF66B8 100%) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 8px 20px rgba(255, 62, 165, 0.28), inset 0 1px 1px rgba(255, 255, 255, 0.4) !important;
+}
+
+/* 4. 10% Accent — Hot Pink #FF3EA5: Primary Buttons, CTAs, Highlights & Hover */
+html.theme-white .bg-\[\#A96A75\],
+html.theme-white .bg-\[\#FF8C42\],
+html.theme-white .bg-\[\#3E8E8E\],
 html.theme-white button[type="submit"],
 html.theme-white a.cta-btn {
-  background-color: #3E8E8E !important;
+  background: linear-gradient(135deg, #FF3EA5 0%, #FF62B5 100%) !important;
   color: #FFFFFF !important;
-  border-color: #3E8E8E !important;
+  border-color: rgba(255, 255, 255, 0.45) !important;
+  box-shadow: 0 8px 22px rgba(255, 62, 165, 0.28), inset 0 1px 1px rgba(255, 255, 255, 0.45) !important;
 }
 
+html.theme-white .bg-\[\#A96A75\]:hover,
+html.theme-white .bg-\[\#FF8C42\]:hover,
+html.theme-white .bg-\[\#3E8E8E\]:hover,
 html.theme-white [class*="hover:bg-[#955863]"]:hover,
 html.theme-white [class*="hover:bg-[#E87A30]"]:hover,
 html.theme-white button[type="submit"]:hover {
-  background-color: #347676 !important;
+  background: linear-gradient(135deg, #E62E91 0%, #FF3EA5 100%) !important;
+  box-shadow: 0 10px 26px rgba(255, 62, 165, 0.38), inset 0 1px 1px rgba(255, 255, 255, 0.5) !important;
 }
 
-/* 5. Peach Orange #F5A06A: Small Highlights, Dots & Accents */
-html.theme-white .typing-cursor {
-  color: #F5A06A !important;
-}
-
+/* Hot Pink Text Highlights & Accents */
+html.theme-white .typing-cursor,
+html.theme-white [class*="text-[#A96A75]"],
+html.theme-white [class*="text-[#FF8C42]"],
+html.theme-white [class*="text-[#3E8E8E]"],
 html.theme-white .dot-peach,
-html.theme-white [class*="text-amber-"],
-html.theme-white [class*="bg-amber-"] {
-  color: #F5A06A !important;
+html.theme-white [class*="text-amber-"] {
+  color: #FF3EA5 !important;
 }
 
-/* 6. Borders in Plain White */
+html.theme-white [class*="hover:text-[#A96A75]"]:hover,
+html.theme-white .group:hover [class*="group-hover:text-[#A96A75]"] {
+  color: #FF3EA5 !important;
+}
+
+html.theme-white [class*="hover:border-[#A96A75]"]:hover {
+  border-color: rgba(255, 62, 165, 0.65) !important;
+}
+
+/* 5. Borders in Butter Cream Glass */
 html.theme-white [class*="border-[#D5BFAE]"],
-html.theme-white [class*="border-[#3D3550]"] {
-  border-color: #E2E8E8 !important;
+html.theme-white [class*="border-[#3D3550]"],
+html.theme-white [class*="border-[#E2E8E8]"] {
+  border-color: rgba(30, 59, 47, 0.16) !important;
 }
 
-/* 7. Glassmorphism Sidebar matching exact Image 2 */
+/* 6. Frosted Glass Sidebar */
 aside.sidebar-panel {
-  backdrop-filter: blur(16px) saturate(180%) !important;
-  -webkit-backdrop-filter: blur(16px) saturate(180%) !important;
+  backdrop-filter: blur(18px) saturate(165%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(165%) !important;
 }
 
 html.theme-white aside.sidebar-panel {
-  background-color: rgba(255, 255, 255, 0.08) !important;
-  color: #2E3A3A !important;
-  border-right: 1px solid rgba(255, 255, 255, 0.55) !important;
-  box-shadow: 10px 0 40px rgba(0, 0, 0, 0.25) !important;
+  background: linear-gradient(165deg, rgba(244, 234, 213, 0.84) 0%, rgba(255, 251, 242, 0.72) 100%) !important;
+  color: #1E3B2F !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.78) !important;
+  box-shadow: 12px 0 40px rgba(30, 59, 47, 0.16) !important;
 }
 
 html.theme-earthy aside.sidebar-panel {
@@ -195,17 +347,18 @@ html.dark aside.sidebar-panel {
 html.theme-white aside.sidebar-panel .border-b,
 html.theme-white aside.sidebar-panel .border-t,
 html.theme-white aside.sidebar-panel [class*="border-[#5F6650]"],
-html.theme-white aside.sidebar-panel .border-white\/10 {
-  border-color: rgba(255, 255, 255, 0.55) !important;
+html.theme-white aside.sidebar-panel .border-white\/10,
+html.theme-white aside.sidebar-panel .border-white\/55 {
+  border-color: rgba(30, 59, 47, 0.14) !important;
 }
 
 html.theme-white aside.sidebar-panel button {
-  color: #2E3A3A;
+  color: #1E3B2F;
 }
 
 html.theme-white aside.sidebar-panel button:hover {
-  background-color: rgba(255, 255, 255, 0.2) !important;
-  color: #4F7A7A !important;
+  background-color: rgba(30, 59, 47, 0.08) !important;
+  color: #FF3EA5 !important;
 }
 
 html.theme-white aside.sidebar-panel input.search-input {
@@ -213,33 +366,39 @@ html.theme-white aside.sidebar-panel input.search-input {
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
   border: none !important;
-  color: #2E3A3A !important;
+  color: #1E3B2F !important;
   box-shadow: none !important;
 }
 
 html.theme-white aside.sidebar-panel .switch-appearance-btn {
-  background-color: #FFFFFF !important;
-  border: 1px solid rgba(255, 255, 255, 0.9) !important;
-  color: #2E3A3A !important;
-  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08) !important;
+  background-color: #1E3B2F !important;
+  border: 1px solid rgba(255, 255, 255, 0.35) !important;
+  color: #F4EAD5 !important;
+  box-shadow: 0 6px 18px rgba(30, 59, 47, 0.22) !important;
+}
+
+html.theme-white aside.sidebar-panel .switch-appearance-btn:hover {
+  background-color: #162D24 !important;
+  color: #FFFFFF !important;
 }
 
 html.theme-white aside.sidebar-panel input::placeholder {
-  color: #5A6B6B !important;
+  color: rgba(30, 59, 47, 0.55) !important;
 }
 
-/* Sidebar Inactive Icons: Main Teal / Slate Green #4F7A7A */
+/* Sidebar Inactive Icons: Forest Green #1E3B2F */
 html.theme-white aside.sidebar-panel button:not(.nav-item-active) svg {
-  color: #4F7A7A !important;
+  color: #1E3B2F !important;
 }
 
-/* Active menu item: Deep Teal #3E8E8E with Peach Orange #F5A06A border */
+/* Active menu item: Hot Pink #FF3EA5 glow with Forest Green left bar */
 html.theme-white aside.sidebar-panel .nav-item-active,
 html.theme-white aside.sidebar-panel button.nav-item-active,
 html.theme-white aside.sidebar-panel [class*="bg-[#3E8E8E]"] {
-  background-color: #3E8E8E !important;
+  background: linear-gradient(135deg, #FF3EA5 0%, #FF62B5 100%) !important;
   color: #FFFFFF !important;
-  border-left: 4px solid #F5A06A !important;
+  border-left: 4px solid #1E3B2F !important;
+  box-shadow: 0 8px 20px rgba(255, 62, 165, 0.28) !important;
 }
 html.theme-white aside.sidebar-panel .nav-item-active span,
 html.theme-white aside.sidebar-panel button.nav-item-active span,
@@ -254,30 +413,32 @@ html.theme-white aside.sidebar-panel [class*="bg-[#3E8E8E]"] svg {
   fill: #FFFFFF !important;
 }
 
-/* Floating Appearance Menu in Plain White */
+/* Floating Appearance Menu in Butter Cream Glass */
 html.theme-white .appearance-popup {
-  background-color: #FFFFFF !important;
-  color: #2E3A3A !important;
-  border: 1px solid #E2E8E8 !important;
-  box-shadow: 0 12px 36px rgba(79, 122, 122, 0.12) !important;
+  background: rgba(255, 251, 242, 0.88) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  color: #1E3B2F !important;
+  border: 1px solid rgba(255, 255, 255, 0.85) !important;
+  box-shadow: 0 12px 36px rgba(30, 59, 47, 0.18) !important;
 }
 
 html.theme-white .appearance-popup .text-white {
-  color: #2E3A3A !important;
+  color: #1E3B2F !important;
 }
 
 html.theme-white .appearance-popup [class*="bg-white/"] {
-  background-color: #F7F7F7 !important;
-  border-color: #E2E8E8 !important;
-  color: #2E3A3A !important;
+  background-color: rgba(244, 234, 213, 0.75) !important;
+  border-color: rgba(30, 59, 47, 0.16) !important;
+  color: #1E3B2F !important;
 }
 
 html.theme-white .appearance-popup .border-white\/10 {
-  border-color: #EAEFEF !important;
+  border-color: rgba(30, 59, 47, 0.12) !important;
 }
 
 html.theme-white footer {
-  border-top-color: #E2E8E8 !important;
+  border-top-color: rgba(30, 59, 47, 0.14) !important;
 }
 
 /* Sidebar Search Bar - Card Removed (Clean & Seamless) */
@@ -287,12 +448,12 @@ html.theme-white aside.sidebar-panel .search-input {
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
   border: none !important;
-  color: #2E3A3A !important;
+  color: #1E3B2F !important;
   box-shadow: none !important;
 }
 
 html.theme-white aside.sidebar-panel .search-input::placeholder {
-  color: #5A6B6B !important;
+  color: rgba(30, 59, 47, 0.55) !important;
 }
 
 aside.sidebar-panel .search-input:focus,
@@ -334,7 +495,7 @@ html.dark .social-icon {
 }
 
 html.theme-white .social-icon {
-  filter: brightness(0);
+  filter: brightness(0) saturate(100%) invert(18%) sepia(24%) saturate(750%) hue-rotate(104deg) brightness(91%) contrast(94%);
 }
 
 /* Code & Content Protection */
@@ -410,13 +571,14 @@ input, textarea {
 }
 
 html.theme-white .testimonial-glass-card {
-  background: rgba(255, 255, 255, 0.65) !important;
-  border: 1px solid rgba(255, 255, 255, 0.95) !important;
-  box-shadow: 0 8px 30px rgba(79, 122, 122, 0.07), inset 0 1px 2px rgba(255, 255, 255, 0.95) !important;
+  background: linear-gradient(145deg, rgba(255, 252, 245, 0.72) 0%, rgba(244, 234, 213, 0.56) 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.88) !important;
+  box-shadow: 0 10px 30px rgba(30, 59, 47, 0.09), inset 0 1px 2px rgba(255, 255, 255, 0.92) !important;
 }
 
 html.theme-white .testimonial-glass-card:hover {
-  border-color: #3E8E8E !important;
+  border-color: #FF3EA5 !important;
+  box-shadow: 0 14px 34px rgba(30, 59, 47, 0.12), 0 0 20px rgba(255, 62, 165, 0.14), inset 0 1px 2px rgba(255, 255, 255, 0.95) !important;
 }
 
 html.theme-earthy .testimonial-glass-card {

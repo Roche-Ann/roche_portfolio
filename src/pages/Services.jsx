@@ -89,6 +89,7 @@ export default function Services({ onNavigateContact }) {
                 <div className="space-y-4">
                   {/* Icon */}
                   <div
+                    data-theme-tone={service.color === '#A96A75' ? 'accent' : 'secondary'}
                     className="w-12 h-12 rounded-2xl flex items-center justify-center text-white shadow-sm group-hover:scale-105 transition-transform duration-200 shrink-0"
                     style={{ backgroundColor: service.color }}
                   >

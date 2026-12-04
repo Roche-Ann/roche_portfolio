@@ -131,7 +131,7 @@
     >
   </noscript>
 
-  <!-- Immediate Theme Initializer (Default: Plain White) -->
+  <!-- Immediate Theme Initializer (Default: Butter Cream Glass) -->
   <script>
     (function () {
       try {
@@ -159,7 +159,7 @@
     };
   </script>
 </head>
-<body class="bg-white text-[#5A6B6B] transition-colors">
+<body class="bg-[#F4EAD5] text-[#1E3B2F] transition-colors">
   <div id="root"></div>
   <script type="module" src="./src/main.jsx"></script>
 </body>

@@ -16,6 +16,7 @@ export default function SkillsPopup({ skill, onClose }) {
         <div className="flex items-center justify-between border-b border-[#D5BFAE]/60 dark:border-[#3D3550] pb-4 mb-4">
           <div className="flex items-center gap-3">
             <div
+              data-theme-tone={skill.color === '#A96A75' ? 'accent' : 'secondary'}
               className="w-10 h-10 rounded-xl flex items-center justify-center text-white"
               style={{ backgroundColor: skill.color }}
             >

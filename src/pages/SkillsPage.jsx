@@ -257,6 +257,7 @@ export default function SkillsPage() {
                 <div className="flex items-center justify-between gap-3 pb-4 mb-5 border-b border-[#D5BFAE]/30 dark:border-[#3D3550]">
                   <div className="flex items-center gap-3">
                     <div
+                      data-theme-tone={domain.color === '#A96A75' ? 'accent' : 'secondary'}
                       className="w-10 h-10 rounded-xl flex items-center justify-center text-white shadow-sm shrink-0"
                       style={{ backgroundColor: domain.color }}
                     >

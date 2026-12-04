@@ -436,7 +436,7 @@ export default function Navbar({
               <button
                 type="button"
                 onClick={() => setShowAppearancePill((prev) => !prev)}
-                className="w-full py-3 sm:py-2.5 px-3 rounded-lg text-xs font-semibold text-[#2E3A3A] dark:text-white transition-all cursor-pointer shadow-xs font-lato text-center tracking-normal active:scale-[0.98] touch-manipulation"
+                className="switch-appearance-btn w-full py-3 sm:py-2.5 px-3 rounded-lg text-xs font-semibold text-[#2E3A3A] dark:text-white transition-all cursor-pointer shadow-xs font-lato text-center tracking-normal active:scale-[0.98] touch-manipulation"
                 style={{
                   backgroundColor: isDark
                     ? '#3D3550'
@@ -455,7 +455,7 @@ export default function Navbar({
           {/* 5. FLOATING VERTICAL THEME PILL (Exact match to uploaded picture) */}
           {showAppearancePill && (
             <div
-              className="fixed z-50 left-[calc(min(18rem,calc(100vw-64px))+10px)] sm:left-[calc(20rem+12px)] bottom-3.5 flex flex-col items-center p-1.5 bg-white dark:bg-[#1E1A29] rounded-full border border-gray-100 dark:border-white/10 select-none animate-in fade-in zoom-in-95 duration-200"
+              className="appearance-popup fixed z-50 left-[calc(min(18rem,calc(100vw-64px))+10px)] sm:left-[calc(20rem+12px)] bottom-3.5 flex flex-col items-center p-1.5 bg-white dark:bg-[#1E1A29] rounded-full border border-gray-100 dark:border-white/10 select-none animate-in fade-in zoom-in-95 duration-200"
               style={{
                 boxShadow: '0 8px 30px rgba(0, 0, 0, 0.18), 0 2px 6px rgba(0, 0, 0, 0.08)',
               }}
@@ -495,7 +495,7 @@ export default function Navbar({
                 type="button"
                 onClick={() => setTheme('white')}
                 className={`w-9 h-9 sm:w-8 sm:h-8 rounded-full flex items-center justify-center transition-all cursor-pointer touch-manipulation ${theme === 'white'
-                  ? 'bg-[#3E8E8E]/20 text-[#3E8E8E] scale-110 shadow-xs'
+                  ? 'bg-[#FF3EA5]/20 text-[#FF3EA5] scale-110 shadow-xs'
                   : 'text-[#5A6B6B] dark:text-white/70 hover:text-[#2E3A3A] dark:hover:text-white hover:bg-gray-100 dark:hover:bg-white/10'
                   }`}
                 title="Plain White Mode"

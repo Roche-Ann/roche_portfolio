@@ -247,7 +247,7 @@ export default function App() {
 
       <div className={`min-h-screen flex flex-col transition-colors ${
         theme === 'white'
-          ? 'bg-[#FFFFFF] text-[#5A6B6B]'
+          ? 'bg-[#F4EAD5] text-[#1E3B2F]'
           : theme === 'dark'
           ? 'bg-[#121018] text-[#FDF9F3]'
           : 'bg-[#F7F0EB] text-[#2E3433]'
