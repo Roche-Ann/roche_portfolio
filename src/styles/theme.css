@@ -314,6 +314,21 @@ html.theme-white [class*="border-[#E2E8E8]"] {
   border-color: rgba(30, 59, 47, 0.16) !important;
 }
 
+/* Floating Top-Left Brand & Top-Right Menu Glass Pills */
+html.theme-white .navbar-top-pill {
+  background: rgba(255, 252, 245, 0.58) !important;
+  backdrop-filter: blur(16px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(160%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.85) !important;
+  color: #1E3B2F !important;
+  box-shadow: 0 8px 24px rgba(30, 59, 47, 0.1), inset 0 1px 1px rgba(255, 255, 255, 0.9) !important;
+}
+
+html.theme-white .navbar-top-pill:hover {
+  border-color: rgba(255, 62, 165, 0.55) !important;
+  color: #FF3EA5 !important;
+}
+
 /* 7. Glassmorphism Sidebar (Original Clear Glass + Forest Green #1E3B2F & Hot Pink #FF3EA5) */
 aside.sidebar-panel {
   backdrop-filter: blur(16px) saturate(180%) !important;

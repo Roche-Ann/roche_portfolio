@@ -7,6 +7,7 @@ import {
   Heart,
   Sun,
   Moon,
+  Menu,
 } from 'lucide-react';
 import logoImg from '../assets/logo-navbar.webp';
 
@@ -162,20 +163,6 @@ export default function Navbar({
     { id: 'more-systems', name: 'More system', dotColor: 'bg-[#EC4899]' },
   ];
 
-  // Logo button click handler:
-  // - When clicked: opens left sidebar menu
-  // - When clicked again: closes menu / goes to Home
-  const handleLogoClick = () => {
-    if (mobileMenuOpen) {
-      closeSidebar();
-      setActivePage('home');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    } else {
-      setShowAppearancePill(false);
-      setMobileMenuOpen(true);
-    }
-  };
-
   // Filter items based on subtle search query
   const query = searchQuery.trim().toLowerCase();
   const filteredMenuItems = sidebarMenuItems.filter((item) =>
@@ -203,43 +190,43 @@ export default function Navbar({
         }
       `}</style>
 
-      {/* FLOATING LOGO PICTURE (Top-Left Corner) - acts as Home button & sidebar opener */}
-      {/* NO floating switch appearance in top-right! Kept strictly in navbar/sidebar */}
+      {/* TOP-LEFT BRAND: Roche-Ann Mapait (replaces floating pop-up picture) */}
       <div className="fixed top-3 left-3 sm:top-5 sm:left-5 z-40">
         <button
           type="button"
-          onClick={handleLogoClick}
-          className="relative h-14 sm:h-16 md:h-18 min-w-[44px] min-h-[44px] w-auto flex items-center justify-center cursor-pointer select-none transition-transform hover:scale-110 active:scale-95 focus:outline-none bg-transparent touch-manipulation"
-          style={{ background: 'transparent', touchAction: 'manipulation' }}
-          title={mobileMenuOpen ? "Close Menu / Go to Home" : "Open Menu / Go to Home"}
-          aria-label="Logo Picture Menu Toggle"
+          onClick={() => {
+            closeSidebar();
+            setActivePage('home');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }}
+          className="navbar-top-pill font-name px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-full bg-white/50 dark:bg-[#1E1A29]/75 backdrop-blur-md border border-white/75 dark:border-white/15 shadow-sm hover:shadow-md text-sm sm:text-base font-black text-[#1E3B2F] dark:text-white hover:text-[#FF3EA5] dark:hover:text-[#FF8C42] transition-all cursor-pointer select-none active:scale-95 touch-manipulation"
+          style={{ touchAction: 'manipulation' }}
+          title="Go to Home"
+          aria-label="Roche-Ann Mapait Home"
         >
-          <img
-            src={logoImg}
-            alt="Roche-Ann P. Mapait"
-            width={137}
-            height={300}
-            decoding="async"
-            className="h-14 sm:h-16 md:h-18 w-auto object-contain select-none"
-            style={{
-              background: 'transparent',
-              filter: 'drop-shadow(0 4px 12px rgba(0, 0, 0, 0.18))',
-            }}
-            onError={(e) => {
-              const target = e.currentTarget;
-              const attempts = parseInt(target.dataset.attempts || '0', 10);
-              target.dataset.attempts = String(attempts + 1);
-              if (attempts === 0) {
-                target.src = target.src.endsWith('.png')
-                  ? target.src.replace(/\.png$/i, '.PNG')
-                  : target.src.replace(/\.PNG$/i, '.png');
-              } else if (attempts === 1) {
-                target.src = './assets/logo-navbar.png';
-              } else if (attempts === 2) {
-                target.src = './assets/logo-navbar.PNG';
-              }
-            }}
-          />
+          Roche-Ann Mapait
+        </button>
+      </div>
+
+      {/* TOP-RIGHT MENU BUTTON: Three-line Hamburger Icon (Opens Sidebar) */}
+      <div className="fixed top-3 right-3 sm:top-5 sm:right-5 z-40">
+        <button
+          type="button"
+          onClick={() => {
+            if (mobileMenuOpen) {
+              closeSidebar();
+            } else {
+              setShowAppearancePill(false);
+              setMobileMenuOpen(true);
+            }
+          }}
+          className="navbar-top-pill w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white/50 dark:bg-[#1E1A29]/75 backdrop-blur-md border border-white/75 dark:border-white/15 shadow-sm hover:shadow-md flex items-center justify-center text-[#1E3B2F] dark:text-white hover:text-[#FF3EA5] dark:hover:text-[#FF8C42] transition-all cursor-pointer select-none active:scale-95 touch-manipulation"
+          style={{ touchAction: 'manipulation' }}
+          title={mobileMenuOpen ? "Close Menu" : "Open Menu"}
+          aria-label={mobileMenuOpen ? "Close Navigation Menu" : "Open Navigation Menu"}
+          aria-expanded={mobileMenuOpen}
+        >
+          <Menu className="w-5 h-5 sm:w-6 sm:h-6" />
         </button>
       </div>
 
