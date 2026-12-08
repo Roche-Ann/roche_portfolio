@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { X, MapPin } from 'lucide-react';
-import { playClickSound, playPopSound } from '../utils/soundFx';
+import { playClickSound, playPopSound, playTypeSound } from '../utils/soundFx';
 import { safeFetch, sanitizeInput } from '../utils/apiClient';
 import HobbyAddForm from '../components/Hobbies/HobbyAddForm';
 import HobbyPhotoGrid, { CATEGORY_BADGE_STYLES } from '../components/Hobbies/HobbyPhotoGrid';
@@ -915,6 +915,7 @@ export function EditorialContact() {
               autoFocus
               value={messageText}
               onChange={(e) => {
+                playTypeSound();
                 setMessageText(e.target.value);
                 if (feedback) setFeedback(null);
               }}

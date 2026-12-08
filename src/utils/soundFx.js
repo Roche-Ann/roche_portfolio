@@ -70,3 +70,8 @@ export function playClickSound() {
 export function playSwitchSound(isDark) {
   playTone(isDark ? 300 : 500, isDark ? 500 : 300, 0.2, 0.08, 'triangle');
 }
+
+export function playTypeSound() {
+  const pitchOffset = (Math.random() - 0.5) * 80;
+  playTone(520 + pitchOffset, 220 + pitchOffset * 0.5, 0.035, 0.04, 'triangle');
+}
