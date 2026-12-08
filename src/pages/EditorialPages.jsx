@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
-import { X, MapPin, Send } from 'lucide-react';
+import { X, MapPin } from 'lucide-react';
 import { playClickSound, playPopSound } from '../utils/soundFx';
 import { safeFetch, sanitizeInput } from '../utils/apiClient';
 import HobbyAddForm from '../components/Hobbies/HobbyAddForm';
@@ -891,11 +891,7 @@ export function EditorialContact() {
       {isComposerOpen && createPortal(
         <div
           onClick={handleCloseComposer}
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 backdrop-blur-2xl"
-          style={{
-            background:
-              'radial-gradient(circle at 75% 25%, rgba(88, 42, 145, 0.36), transparent 55%), radial-gradient(circle at 25% 80%, rgba(45, 58, 128, 0.28), transparent 55%), rgba(10, 10, 18, 0.72)',
-          }}
+          className="quick-msg-overlay"
           role="dialog"
           aria-modal="true"
           aria-label="Send Quick Message"
@@ -903,7 +899,7 @@ export function EditorialContact() {
           <button
             type="button"
             onClick={handleCloseComposer}
-            className="fixed top-5 right-5 w-9 h-9 rounded-full border border-white/25 bg-white/5 hover:bg-white/15 text-white/80 hover:text-white flex items-center justify-center transition-all cursor-pointer"
+            className="quick-msg-close"
             aria-label="Close message popup"
           >
             <X className="w-4 h-4" />
@@ -912,7 +908,7 @@ export function EditorialContact() {
           <form
             onSubmit={handleQuickSubmit}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-md flex flex-col items-center gap-5"
+            className="w-full max-w-md flex flex-col items-center gap-6"
           >
             <textarea
               rows={4}
@@ -923,26 +919,25 @@ export function EditorialContact() {
                 if (feedback) setFeedback(null);
               }}
               placeholder="Type here..."
-              className="w-full min-h-[120px] rounded-xl border border-white/20 bg-[#14141f]/80 px-4 py-3.5 text-sm text-white placeholder:text-white/45 focus:outline-none focus:border-white/45 shadow-2xl resize-y transition-colors"
+              className="quick-msg-input"
             />
 
             <button
               type="submit"
               disabled={isSending}
-              className="w-full max-w-[260px] py-2.5 px-6 rounded-xl text-white text-sm font-semibold flex items-center justify-center gap-2 shadow-lg transition-all cursor-pointer active:scale-[0.98] disabled:opacity-60"
-              style={{
-                background: 'linear-gradient(90deg, #5B5BFF 0%, #B84DFF 50%, #FF7882 100%)',
-              }}
+              className="quick-msg-submit"
             >
-              <Send className="w-4 h-4" />
-              <span>{isSending ? 'Sending...' : 'Submit'}</span>
+              {isSending ? 'Sending...' : 'Submit'}
             </button>
 
             {feedback && (
               <p
-                className={`text-xs font-medium ${
-                  feedback.type === 'success' ? 'text-emerald-300' : 'text-rose-300'
-                }`}
+                style={{
+                  margin: 0,
+                  fontSize: '13px',
+                  fontWeight: 500,
+                  color: feedback.type === 'success' ? 'var(--accent)' : '#dc2626',
+                }}
               >
                 {feedback.text}
               </p>
