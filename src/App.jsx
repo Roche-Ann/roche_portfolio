@@ -29,14 +29,14 @@ const VALID_PAGES = [
 ];
 
 const PAGE_TITLES = {
-  home: 'Roche-Ann Mapait — Home',
-  experience: 'Roche-Ann Mapait — Experience',
-  skills: 'Roche-Ann Mapait — Skills',
-  projects: 'Roche-Ann Mapait — Projects',
-  certifications: 'Roche-Ann Mapait — Certifications',
-  hobbies: 'Roche-Ann Mapait — Hobbies',
-  contact: 'Roche-Ann Mapait — Contact',
-  'not-found': 'Roche-Ann Mapait — Not Found',
+  home: 'Roche-Ann Mapait | Full-Stack Web Developer — rocheannmapait.com',
+  experience: 'Experience — Roche-Ann Mapait (rocheannmapait)',
+  skills: 'Skills — Roche-Ann Mapait (rocheannmapait)',
+  projects: 'Projects — Roche-Ann Mapait (rocheannmapait)',
+  certifications: 'Certifications — Roche-Ann Mapait (rocheannmapait)',
+  hobbies: 'Hobbies — Roche-Ann Mapait (rocheannmapait)',
+  contact: 'Contact — Roche-Ann Mapait (rocheannmapait)',
+  'not-found': 'Page Not Found — Roche-Ann Mapait',
 };
 
 function normalizeSegment(seg) {
@@ -219,9 +219,27 @@ export default function App() {
     }
   }, [isDark]);
 
-  // 4. Sync Document Title
+  // 4. Sync Document Title, Canonical URL & Robots Meta per Route
   useEffect(() => {
     document.title = PAGE_TITLES[activePage] || 'Roche-Ann Mapait';
+
+    const canonicalUrl =
+      activePage === 'home' || activePage === 'not-found'
+        ? 'https://rocheannmapait.com/'
+        : `https://rocheannmapait.com/${activePage}`;
+
+    const canonicalEl = document.querySelector('link[rel="canonical"]');
+    if (canonicalEl) {
+      canonicalEl.setAttribute('href', canonicalUrl);
+    }
+
+    const robotsEl = document.querySelector('meta[name="robots"]');
+    if (robotsEl) {
+      robotsEl.setAttribute(
+        'content',
+        activePage === 'not-found' ? 'noindex, nofollow' : 'index, follow, max-image-preview:large'
+      );
+    }
   }, [activePage]);
 
   const handlePageChange = (page) => {

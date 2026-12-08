@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /data/
+Disallow: /vendor/
+Disallow: /send_message.php
+
+Sitemap: https://rocheannmapait.com/sitemap.xml
