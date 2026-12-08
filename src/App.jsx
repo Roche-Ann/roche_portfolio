@@ -141,7 +141,12 @@ export default function App() {
     };
     window.addEventListener('keydown', handleAdminShortcut);
 
+    const isBot = /bot|crawl|spider|slurp|googlebot|bingbot|lighthouse|headless/i.test(
+      navigator.userAgent || ''
+    );
+
     const logAudit = () => {
+      if (isBot) return;
       try {
         safeFetch('./api/audit.php', {
           method: 'POST',
@@ -159,10 +164,12 @@ export default function App() {
 
     let idleId = null;
     let auditTimer = null;
-    if ('requestIdleCallback' in window) {
-      idleId = window.requestIdleCallback(logAudit, { timeout: 2500 });
-    } else {
-      auditTimer = setTimeout(logAudit, 1200);
+    if (!isBot) {
+      if ('requestIdleCallback' in window) {
+        idleId = window.requestIdleCallback(logAudit, { timeout: 2500 });
+      } else {
+        auditTimer = setTimeout(logAudit, 1200);
+      }
     }
 
     return () => {
