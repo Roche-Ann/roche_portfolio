@@ -131,22 +131,26 @@
     >
   </noscript>
 
-  <!-- Immediate Theme Initializer (Default: Butter Cream Glass) -->
+  <!-- Immediate Theme Initializer (Default: Girly Bow Mode - Black Olive / Pearl / Lilac) -->
   <script>
     (function () {
       try {
+        if (localStorage.getItem("portfolio-theme-default") !== "earthy-v1") {
+          localStorage.setItem("portfolio-theme", "earthy");
+          localStorage.setItem("portfolio-theme-default", "earthy-v1");
+        }
         var saved = localStorage.getItem("portfolio-theme");
         var html = document.documentElement;
         html.classList.remove("dark", "theme-sunset", "theme-earthy", "theme-white");
         if (saved === "dark") {
           html.classList.add("dark", "theme-sunset");
-        } else if (saved === "earthy") {
-          html.classList.add("theme-earthy");
-        } else {
+        } else if (saved === "white") {
           html.classList.add("theme-white");
+        } else {
+          html.classList.add("theme-earthy");
         }
       } catch (e) {
-        document.documentElement.classList.add("theme-white");
+        document.documentElement.classList.add("theme-earthy");
       }
     })();
   </script>
@@ -158,11 +162,11 @@
       darkMode: 'class',
     };
   </script>
-  <script type="module" crossorigin src="./assets/index-VDmJ5F5F.js"></script>
+  <script type="module" crossorigin src="./assets/index-bN0IMWWA.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/jsx-runtime-Bki-Lnrc.js">
-  <link rel="stylesheet" crossorigin href="./assets/index-iN9bo42N.css">
+  <link rel="stylesheet" crossorigin href="./assets/index-Bt7pyzxt.css">
 </head>
-<body class="bg-[#F4EAD5] text-[#1E3B2F] transition-colors">
+<body class="bg-[#3D402F] text-[#FCF9D8] transition-colors">
   <div id="root"></div>
 </body>
 </html>

@@ -110,13 +110,17 @@ export default function App() {
 
   const [theme, setTheme] = useState(() => {
     try {
+      if (localStorage.getItem('portfolio-theme-default') !== 'earthy-v1') {
+        localStorage.setItem('portfolio-theme', 'earthy');
+        localStorage.setItem('portfolio-theme-default', 'earthy-v1');
+      }
       const saved = localStorage.getItem('portfolio-theme');
       if (saved === 'dark') return 'dark';
-      if (saved === 'earthy') return 'earthy';
       if (saved === 'white') return 'white';
-      return 'white';
+      if (saved === 'earthy') return 'earthy';
+      return 'earthy';
     } catch {
-      return 'white';
+      return 'earthy';
     }
   });
 
@@ -250,7 +254,7 @@ export default function App() {
           ? 'bg-[#F4EAD5] text-[#1E3B2F]'
           : theme === 'dark'
           ? 'bg-[#121018] text-[#FDF9F3]'
-          : 'bg-[#F7F0EB] text-[#2E3433]'
+          : 'bg-[#3D402F] text-[#FCF9D8]'
       }`}>
         {/* Navigation Bar */}
         <Navbar

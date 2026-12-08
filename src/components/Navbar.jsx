@@ -468,7 +468,7 @@ export default function Navbar({
                 type="button"
                 onClick={() => setTheme('earthy')}
                 className={`w-9 h-9 sm:w-8 sm:h-8 rounded-full flex items-center justify-center transition-all cursor-pointer my-1 touch-manipulation ${theme === 'earthy'
-                  ? 'bg-[#A96A75]/20 text-[#A96A75] scale-110 shadow-xs'
+                  ? 'bg-[#C99FCD]/30 text-[#8E5B94] scale-110 shadow-xs'
                   : 'text-[#5A6B6B] dark:text-white/70 hover:text-[#2E3A3A] dark:hover:text-white hover:bg-gray-100 dark:hover:bg-white/10'
                   }`}
                 title="Earthy Light Mode"

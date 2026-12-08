@@ -1,13 +1,12 @@
 /* ========================================================
-   THEME SYSTEM: Butter Cream Glass (Default), Earthy Light, Sunset Dark
+   THEME SYSTEM: Girly Bow / Black Olive Pearl Lilac (Default), Butter Cream Glass, Sunset Dark
    ======================================================== */
 
-/* 1. Butter Cream Glass Theme (Default 60-30-10 Palette)
+/* 1. Butter Cream Glass Theme (Sun Icon)
    60% Main: Butter Cream #F4EAD5 (rgb 244, 234, 213)
    30% Secondary: Forest Green #1E3B2F (rgb 30, 59, 47)
    10% Accent: Hot Pink #FF3EA5 (rgb 255, 62, 165)
 */
-:root,
 html.theme-white {
   --bg-primary: #F4EAD5;
   --bg-surface: rgba(255, 251, 242, 0.64);
@@ -22,17 +21,22 @@ html.theme-white {
   --accent-hover: #E62E91;
 }
 
-/* 2. Earthy Light Theme */
+/* 2. Girly Bow Theme (Default 60-30-10 Palette)
+   60% Main: Black Olive #3D402F
+   30% Secondary: Pearl #FCF9D8
+   10% Accent: Lilac #C99FCD
+*/
+:root,
 html.theme-earthy {
-  --bg-primary: #F7F0EB;
-  --bg-surface: #FFFFFF;
-  --bg-secondary: #EFE7E0;
-  --text-primary: #2E3433;
-  --text-secondary: #5F6650;
-  --accent: #A96A75;
-  --accent-hover: #955863;
-  --sage: #6E8B7A;
-  --border: #D5BFAE;
+  --bg-primary: #3D402F;
+  --bg-surface: rgba(252, 249, 216, 0.92);
+  --bg-secondary: #323526;
+  --text-primary: #FCF9D8;
+  --text-secondary: rgba(252, 249, 216, 0.84);
+  --accent: #C99FCD;
+  --accent-hover: #B785BC;
+  --sage: #FCF9D8;
+  --border: rgba(252, 249, 216, 0.35);
 }
 
 /* 3. Sunset Dark Theme */
@@ -329,7 +333,21 @@ html.theme-white .navbar-top-pill:hover {
   color: #FF3EA5 !important;
 }
 
-/* 7. Glassmorphism Sidebar (Original Clear Glass + Forest Green #1E3B2F & Hot Pink #FF3EA5) */
+html.theme-earthy .navbar-top-pill {
+  background: rgba(252, 249, 216, 0.14) !important;
+  backdrop-filter: blur(16px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(160%) !important;
+  border: 1px solid rgba(252, 249, 216, 0.38) !important;
+  color: #FCF9D8 !important;
+  box-shadow: 0 8px 24px rgba(15, 17, 10, 0.28), inset 0 1px 1px rgba(252, 249, 216, 0.25) !important;
+}
+
+html.theme-earthy .navbar-top-pill:hover {
+  border-color: #C99FCD !important;
+  color: #C99FCD !important;
+}
+
+/* 7. Glassmorphism Sidebar (Original Clear Glass + Theme Colors) */
 aside.sidebar-panel {
   backdrop-filter: blur(16px) saturate(180%) !important;
   -webkit-backdrop-filter: blur(16px) saturate(180%) !important;
@@ -344,9 +362,370 @@ html.theme-white aside.sidebar-panel {
 
 html.theme-earthy aside.sidebar-panel {
   background-color: rgba(253, 249, 243, 0.12) !important;
-  color: #2E3433 !important;
-  border-right: 1px solid rgba(255, 255, 255, 0.5) !important;
-  box-shadow: 10px 0 40px rgba(0, 0, 0, 0.25) !important;
+  color: #FCF9D8 !important;
+  border-right: 1px solid rgba(252, 249, 216, 0.45) !important;
+  box-shadow: 10px 0 40px rgba(0, 0, 0, 0.3) !important;
+}
+
+html.theme-earthy aside.sidebar-panel .border-b,
+html.theme-earthy aside.sidebar-panel .border-t,
+html.theme-earthy aside.sidebar-panel [class*="border-[#5F6650]"],
+html.theme-earthy aside.sidebar-panel .border-white\/10,
+html.theme-earthy aside.sidebar-panel .border-white\/55 {
+  border-color: rgba(252, 249, 216, 0.25) !important;
+}
+
+html.theme-earthy aside.sidebar-panel button {
+  color: #FCF9D8 !important;
+}
+
+html.theme-earthy aside.sidebar-panel button:hover {
+  background-color: rgba(252, 249, 216, 0.16) !important;
+  color: #C99FCD !important;
+}
+
+html.theme-earthy aside.sidebar-panel button:not(.nav-item-active):hover svg {
+  color: #C99FCD !important;
+}
+
+html.theme-earthy aside.sidebar-panel button:not(.nav-item-active) svg,
+html.theme-earthy aside.sidebar-panel > div:first-child svg,
+html.theme-earthy aside.sidebar-panel [class*="text-[#4F7A7A]"] {
+  color: #FCF9D8 !important;
+}
+
+html.theme-earthy aside.sidebar-panel input.search-input {
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: none !important;
+  color: #FCF9D8 !important;
+  box-shadow: none !important;
+}
+
+html.theme-earthy aside.sidebar-panel input.search-input::placeholder {
+  color: rgba(252, 249, 216, 0.6) !important;
+}
+
+html.theme-earthy aside.sidebar-panel span.bg-\[\#3E8E8E\] {
+  background: #FCF9D8 !important;
+}
+
+html.theme-earthy aside.sidebar-panel span.bg-\[\#F5A06A\] {
+  background: #C99FCD !important;
+}
+
+html.theme-earthy aside.sidebar-panel .nav-item-active,
+html.theme-earthy aside.sidebar-panel button.nav-item-active,
+html.theme-earthy aside.sidebar-panel button[class*="bg-[#3E8E8E]"] {
+  background: linear-gradient(135deg, #C99FCD 0%, #D9B7DC 100%) !important;
+  color: #3D402F !important;
+  border-left: 4px solid #FCF9D8 !important;
+  box-shadow: 0 6px 18px rgba(201, 159, 205, 0.3) !important;
+}
+
+html.theme-earthy aside.sidebar-panel .nav-item-active span,
+html.theme-earthy aside.sidebar-panel button.nav-item-active span,
+html.theme-earthy aside.sidebar-panel button[class*="bg-[#3E8E8E]"] span {
+  color: #3D402F !important;
+}
+
+html.theme-earthy aside.sidebar-panel .nav-item-active svg,
+html.theme-earthy aside.sidebar-panel button.nav-item-active svg,
+html.theme-earthy aside.sidebar-panel button[class*="bg-[#3E8E8E]"] svg {
+  color: #3D402F !important;
+  stroke: #3D402F !important;
+  fill: #3D402F !important;
+}
+
+html.theme-earthy aside.sidebar-panel > div:last-child button {
+  background-color: #FCF9D8 !important;
+  border: 1px solid rgba(252, 249, 216, 0.85) !important;
+  color: #3D402F !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25) !important;
+}
+
+html.theme-earthy aside.sidebar-panel > div:last-child button:hover {
+  background-color: #C99FCD !important;
+  color: #3D402F !important;
+}
+
+/* ========================================================
+   GIRLY BOW THEME PALETTE (60-30-10)
+   60% Main: Black Olive #3D402F
+   30% Secondary: Pearl #FCF9D8
+   10% Accent: Lilac #C99FCD
+   ======================================================== */
+
+/* 1. Main Canvas: 60% Black Olive #3D402F */
+html.theme-earthy body,
+html.theme-earthy .min-h-screen {
+  background-color: #3D402F !important;
+  background-image:
+    radial-gradient(circle at 14% 16%, rgba(252, 249, 216, 0.08) 0%, transparent 42%),
+    radial-gradient(circle at 86% 20%, rgba(201, 159, 205, 0.14) 0%, transparent 38%),
+    radial-gradient(circle at 76% 80%, rgba(252, 249, 216, 0.06) 0%, transparent 44%),
+    radial-gradient(circle at 20% 84%, rgba(201, 159, 205, 0.1) 0%, transparent 46%) !important;
+  background-attachment: fixed !important;
+  color: #FCF9D8 !important;
+}
+
+html.theme-earthy .view-fade,
+html.theme-earthy main,
+html.theme-earthy section {
+  background-color: transparent !important;
+  color: #FCF9D8 !important;
+}
+
+html.theme-earthy .ambient-blobs:nth-child(1) {
+  background-color: rgba(252, 249, 216, 0.12) !important;
+}
+html.theme-earthy .ambient-blobs:nth-child(2) {
+  background-color: rgba(201, 159, 205, 0.18) !important;
+}
+html.theme-earthy .ambient-blobs:nth-child(3) {
+  background-color: rgba(252, 249, 216, 0.09) !important;
+}
+
+/* Canvas Headings & Text directly on #3D402F -> Pearl #FCF9D8 */
+html.theme-earthy h1,
+html.theme-earthy h2,
+html.theme-earthy h3,
+html.theme-earthy h4,
+html.theme-earthy .font-name,
+html.theme-earthy [class*="text-[#2E3433]"] {
+  color: #FCF9D8 !important;
+}
+
+html.theme-earthy p,
+html.theme-earthy [class*="text-[#5F6650]"],
+html.theme-earthy [class*="text-[#6E8B7A]"],
+html.theme-earthy [class*="text-[#4E6E5D]"] {
+  color: rgba(252, 249, 216, 0.85) !important;
+}
+
+html.theme-earthy .typing-cursor,
+html.theme-earthy [class*="text-[#A96A75]"],
+html.theme-earthy [class*="text-[#FF8C42]"],
+html.theme-earthy main [class*="text-[#3E8E8E]"],
+html.theme-earthy .dot-peach {
+  color: #C99FCD !important;
+}
+
+html.theme-earthy [class*="bg-[#5F6650]/15"],
+html.theme-earthy [class*="bg-[#5F6650]/20"],
+html.theme-earthy [class*="bg-[#6E8B7A]/15"],
+html.theme-earthy [class*="bg-[#2E3433]/10"] {
+  background-color: rgba(252, 249, 216, 0.14) !important;
+  border-color: rgba(252, 249, 216, 0.25) !important;
+  color: #FCF9D8 !important;
+}
+
+html.theme-earthy [class*="bg-[#A96A75]/15"],
+html.theme-earthy [class*="bg-[#A96A75]/20"],
+html.theme-earthy [class*="bg-[#FF8C42]/15"],
+html.theme-earthy [class*="bg-[#FF8C42]/20"] {
+  background-color: rgba(201, 159, 205, 0.2) !important;
+  border-color: rgba(201, 159, 205, 0.38) !important;
+  color: #C99FCD !important;
+}
+
+/* 2. 30% Secondary — Pearl #FCF9D8 Frosted Cards & Surfaces */
+html.theme-earthy .bg-white:not([aria-label="Appearance Mode Options"]),
+html.theme-earthy .bg-white\/70,
+html.theme-earthy .bg-white\/80,
+html.theme-earthy .modal-enter,
+html.theme-earthy .card-surface,
+html.theme-earthy .skills-card,
+html.theme-earthy .bg-\[\#F7F0EB\] {
+  background: linear-gradient(145deg, rgba(252, 249, 216, 0.95) 0%, rgba(244, 239, 198, 0.89) 100%) !important;
+  backdrop-filter: blur(16px) saturate(140%) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(140%) !important;
+  border-color: rgba(252, 249, 216, 0.95) !important;
+  box-shadow:
+    0 14px 36px -6px rgba(18, 20, 12, 0.34),
+    inset 0 1px 1px rgba(255, 255, 255, 0.85) !important;
+  color: #3D402F !important;
+}
+
+/* Text inside Pearl #FCF9D8 Cards -> Black Olive #3D402F */
+html.theme-earthy .bg-white:not([aria-label="Appearance Mode Options"]) h1,
+html.theme-earthy .bg-white:not([aria-label="Appearance Mode Options"]) h2,
+html.theme-earthy .bg-white:not([aria-label="Appearance Mode Options"]) h3,
+html.theme-earthy .bg-white:not([aria-label="Appearance Mode Options"]) h4,
+html.theme-earthy .bg-white:not([aria-label="Appearance Mode Options"]) .font-name,
+html.theme-earthy .bg-white:not([aria-label="Appearance Mode Options"]) [class*="text-[#2E3433]"],
+html.theme-earthy .bg-white:not([aria-label="Appearance Mode Options"]) strong,
+html.theme-earthy .modal-enter h1,
+html.theme-earthy .modal-enter h2,
+html.theme-earthy .modal-enter h3,
+html.theme-earthy .modal-enter h4,
+html.theme-earthy .modal-enter [class*="text-[#2E3433]"],
+html.theme-earthy .bg-\[\#F7F0EB\] h1,
+html.theme-earthy .bg-\[\#F7F0EB\] h2,
+html.theme-earthy .bg-\[\#F7F0EB\] h3,
+html.theme-earthy .bg-\[\#F7F0EB\] [class*="text-[#2E3433]"],
+html.theme-earthy .testimonial-glass-card h4,
+html.theme-earthy .testimonial-glass-card [class*="text-[#2E3433]"] {
+  color: #3D402F !important;
+}
+
+html.theme-earthy .bg-white:not([aria-label="Appearance Mode Options"]) p,
+html.theme-earthy .bg-white:not([aria-label="Appearance Mode Options"]) [class*="text-[#5F6650]"],
+html.theme-earthy .bg-white:not([aria-label="Appearance Mode Options"]) [class*="text-[#6E8B7A]"],
+html.theme-earthy .bg-white:not([aria-label="Appearance Mode Options"]) [class*="text-[#4E6E5D]"],
+html.theme-earthy .bg-white:not([aria-label="Appearance Mode Options"]) [class*="text-[#D4AFB9]"],
+html.theme-earthy .modal-enter p,
+html.theme-earthy .modal-enter [class*="text-[#5F6650]"],
+html.theme-earthy .bg-\[\#F7F0EB\] p,
+html.theme-earthy .bg-\[\#F7F0EB\] [class*="text-[#5F6650]"],
+html.theme-earthy .testimonial-glass-card p,
+html.theme-earthy .testimonial-glass-card [class*="text-[#5F6650]"] {
+  color: rgba(61, 64, 47, 0.85) !important;
+}
+
+html.theme-earthy .bg-white:not([aria-label="Appearance Mode Options"]) [class*="text-[#A96A75]"],
+html.theme-earthy .bg-white:not([aria-label="Appearance Mode Options"]) [class*="text-[#FF8C42]"],
+html.theme-earthy .modal-enter [class*="text-[#A96A75]"],
+html.theme-earthy .bg-\[\#F7F0EB\] [class*="text-[#A96A75]"],
+html.theme-earthy .testimonial-glass-card [class*="text-[#A96A75]"],
+html.theme-earthy .testimonial-glass-card [class*="text-[#3E8E8E]"] {
+  color: #8E5B94 !important;
+}
+
+/* Nested Chips & Surfaces inside Pearl Cards */
+html.theme-earthy .bg-white [class*="bg-[#F7F0EB]"],
+html.theme-earthy .bg-white [class*="bg-[#5F6650]/15"],
+html.theme-earthy .bg-white [class*="bg-[#5F6650]/20"],
+html.theme-earthy .bg-white [class*="bg-[#6E8B7A]/15"],
+html.theme-earthy .bg-white [class*="bg-[#2E3433]/10"],
+html.theme-earthy .modal-enter [class*="bg-[#F7F0EB]"] {
+  background: rgba(61, 64, 47, 0.09) !important;
+  border-color: rgba(61, 64, 47, 0.2) !important;
+  color: #3D402F !important;
+  box-shadow: none !important;
+}
+
+html.theme-earthy .bg-white [class*="bg-[#A96A75]/15"],
+html.theme-earthy .bg-white [class*="bg-[#A96A75]/20"] {
+  background-color: rgba(201, 159, 205, 0.3) !important;
+  border-color: rgba(142, 91, 148, 0.35) !important;
+  color: #3D402F !important;
+}
+
+/* Inputs inside Pearl Cards */
+html.theme-earthy input:not([type="checkbox"]):not([type="radio"]):not(.search-input),
+html.theme-earthy textarea,
+html.theme-earthy select {
+  background: rgba(255, 253, 242, 0.92) !important;
+  border-color: rgba(61, 64, 47, 0.24) !important;
+  color: #3D402F !important;
+}
+
+html.theme-earthy input:not([type="checkbox"]):not([type="radio"]):not(.search-input)::placeholder,
+html.theme-earthy textarea::placeholder {
+  color: rgba(61, 64, 47, 0.55) !important;
+}
+
+html.theme-earthy input:not([type="checkbox"]):not([type="radio"]):not(.search-input):focus,
+html.theme-earthy textarea:focus,
+html.theme-earthy select:focus {
+  border-color: #C99FCD !important;
+  box-shadow: 0 0 0 3px rgba(201, 159, 205, 0.35) !important;
+  outline: none !important;
+}
+
+/* Dark Secondary Structural Boxes & Badges -> Black Olive #3D402F */
+html.theme-earthy .bg-\[\#2E3433\],
+html.theme-earthy .bg-\[\#5F6650\],
+html.theme-earthy .bg-\[\#6E8B7A\],
+html.theme-earthy [data-theme-tone="secondary"] {
+  background: #3D402F !important;
+  background-color: #3D402F !important;
+  color: #FCF9D8 !important;
+}
+
+html.theme-earthy [class*="from-[#2E3433]"] {
+  --tw-gradient-from: #3D402F var(--tw-gradient-from-position) !important;
+  --tw-gradient-to: rgb(61 64 47 / 0) var(--tw-gradient-to-position) !important;
+  --tw-gradient-stops: var(--tw-gradient-from), #2B2D20 var(--tw-gradient-to-position) !important;
+}
+
+html.theme-earthy .bg-\[\#2E3433\] *,
+html.theme-earthy [class*="from-[#2E3433]"] .text-white,
+html.theme-earthy [class*="from-[#2E3433]"] p,
+html.theme-earthy [class*="from-[#2E3433]"] [class*="text-[#D5BFAE]"],
+html.theme-earthy [class*="from-[#2E3433]"] [class*="text-[#F7F0EB]"],
+html.theme-earthy [class*="from-[#2E3433]"] [class*="text-[#6E8B7A]"],
+html.theme-earthy [data-theme-tone="secondary"] * {
+  color: #FCF9D8 !important;
+}
+
+html.theme-earthy .bg-\[\#2E3433\] .bg-\[\#5F6650\] {
+  background-color: rgba(252, 249, 216, 0.16) !important;
+  border: 1px solid rgba(252, 249, 216, 0.3) !important;
+  color: #FCF9D8 !important;
+}
+
+html.theme-earthy .bg-\[\#2E3433\]\/80,
+html.theme-earthy .bg-\[\#2E3433\]\/85 {
+  background-color: rgba(43, 45, 32, 0.84) !important;
+}
+
+/* 3. 10% Accent — Lilac #C99FCD: Buttons, Active Pills & Accent Icon Badges */
+html.theme-earthy .bg-\[\#A96A75\],
+html.theme-earthy .bg-\[\#FF8C42\],
+html.theme-earthy main .bg-\[\#3E8E8E\],
+html.theme-earthy button[type="submit"],
+html.theme-earthy a.cta-btn,
+html.theme-earthy [data-theme-tone="accent"] {
+  background: linear-gradient(135deg, #C99FCD 0%, #D9B7DC 100%) !important;
+  color: #3D402F !important;
+  border-color: rgba(252, 249, 216, 0.6) !important;
+  box-shadow: 0 8px 22px rgba(201, 159, 205, 0.28), inset 0 1px 1px rgba(255, 255, 255, 0.5) !important;
+}
+
+html.theme-earthy .bg-\[\#A96A75\] *,
+html.theme-earthy .bg-\[\#FF8C42\] *,
+html.theme-earthy main .bg-\[\#3E8E8E\] *,
+html.theme-earthy button[type="submit"] *,
+html.theme-earthy a.cta-btn *,
+html.theme-earthy [data-theme-tone="accent"] * {
+  color: #3D402F !important;
+}
+
+html.theme-earthy .bg-\[\#A96A75\]:hover,
+html.theme-earthy .bg-\[\#FF8C42\]:hover,
+html.theme-earthy main .bg-\[\#3E8E8E\]:hover,
+html.theme-earthy [class*="hover:bg-[#955863]"]:hover,
+html.theme-earthy [class*="hover:bg-[#E87A30]"]:hover,
+html.theme-earthy button[type="submit"]:hover {
+  background: linear-gradient(135deg, #B887BD 0%, #C99FCD 100%) !important;
+  color: #2B2E20 !important;
+}
+
+html.theme-earthy [class*="border-[#D5BFAE]"],
+html.theme-earthy [class*="border-[#3D3550]"] {
+  border-color: rgba(61, 64, 47, 0.2) !important;
+}
+
+html.theme-earthy [class*="hover:border-[#A96A75]"]:hover,
+html.theme-earthy .book-flip-card:hover:not(.flipping) {
+  border-color: #C99FCD !important;
+  box-shadow: 0 20px 36px -8px rgba(15, 17, 10, 0.4), 0 0 24px rgba(201, 159, 205, 0.25) !important;
+}
+
+html.theme-earthy [class*="hover:text-[#A96A75]"]:hover,
+html.theme-earthy .group:hover [class*="group-hover:text-[#A96A75]"] {
+  color: #8E5B94 !important;
+}
+
+html.theme-earthy footer {
+  border-top-color: rgba(252, 249, 216, 0.2) !important;
+}
+
+html.theme-earthy footer p {
+  color: rgba(252, 249, 216, 0.8) !important;
 }
 
 html.dark aside.sidebar-panel {
@@ -526,6 +905,10 @@ html.theme-white .social-icon {
   filter: brightness(0) saturate(100%) invert(18%) sepia(24%) saturate(750%) hue-rotate(104deg) brightness(91%) contrast(94%);
 }
 
+html.theme-earthy .social-icon {
+  filter: brightness(0) saturate(100%) invert(21%) sepia(14%) saturate(650%) hue-rotate(34deg) brightness(94%) contrast(90%);
+}
+
 /* Code & Content Protection */
 body {
   -webkit-user-select: none;
@@ -616,13 +999,15 @@ html.theme-white .testimonial-glass-card:hover {
 }
 
 html.theme-earthy .testimonial-glass-card {
-  background: rgba(253, 249, 243, 0.6) !important;
-  border: 1px solid rgba(213, 191, 174, 0.55) !important;
-  box-shadow: 0 8px 30px rgba(169, 106, 117, 0.08), inset 0 1px 2px rgba(255, 255, 255, 0.8) !important;
+  background: linear-gradient(145deg, rgba(252, 249, 216, 0.94) 0%, rgba(244, 239, 198, 0.88) 100%) !important;
+  border: 1px solid rgba(252, 249, 216, 0.95) !important;
+  box-shadow: 0 12px 32px rgba(15, 17, 10, 0.3), inset 0 1px 2px rgba(255, 255, 255, 0.85) !important;
+  color: #3D402F !important;
 }
 
 html.theme-earthy .testimonial-glass-card:hover {
-  border-color: #A96A75 !important;
+  border-color: #C99FCD !important;
+  box-shadow: 0 16px 36px rgba(15, 17, 10, 0.36), 0 0 22px rgba(201, 159, 205, 0.26) !important;
 }
 
 html.dark .testimonial-glass-card,
