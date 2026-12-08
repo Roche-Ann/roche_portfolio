@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { X, MapPin } from 'lucide-react';
 import { playClickSound, playPopSound, playTypeSound } from '../utils/soundFx';
-import { safeFetch, sanitizeInput } from '../utils/apiClient';
+import { safeFetch, sanitizeInput, isValidEmail } from '../utils/apiClient';
 import HobbyAddForm from '../components/Hobbies/HobbyAddForm';
 import HobbyPhotoGrid, { CATEGORY_BADGE_STYLES } from '../components/Hobbies/HobbyPhotoGrid';
 import LiveMapEmbed from '../components/Hobbies/LiveMapEmbed';
@@ -782,6 +782,7 @@ export function EditorialHobbies() {
 
 export function EditorialContact() {
   const [isComposerOpen, setIsComposerOpen] = useState(false);
+  const [senderEmail, setSenderEmail] = useState('');
   const [messageText, setMessageText] = useState('');
   const [isSending, setIsSending] = useState(false);
   const [feedback, setFeedback] = useState(null);
@@ -816,7 +817,14 @@ export function EditorialContact() {
 
   const handleQuickSubmit = async (e) => {
     e.preventDefault();
+    const cleanEmail = senderEmail.trim().toLowerCase();
     const cleanMsg = sanitizeInput(messageText).trim();
+
+    if (!isValidEmail(cleanEmail)) {
+      setFeedback({ type: 'error', text: 'Please enter a valid email address.' });
+      return;
+    }
+
     if (cleanMsg.length < 2) {
       setFeedback({ type: 'error', text: 'Please type a message first.' });
       return;
@@ -828,7 +836,7 @@ export function EditorialContact() {
 
     const payload = {
       name: 'Portfolio Visitor',
-      email: 'visitor@rocheannmapait.portfolio',
+      email: cleanEmail,
       subject: 'Quick Message from Portfolio',
       message: cleanMsg,
     };
@@ -846,6 +854,7 @@ export function EditorialContact() {
       }, 7000);
 
       if (localRes.ok) {
+        setSenderEmail('');
         setMessageText('');
         setFeedback({ type: 'success', text: 'Message sent! Thank you.' });
       } else {
@@ -904,9 +913,22 @@ export function EditorialContact() {
             onClick={(e) => e.stopPropagation()}
             className="w-full max-w-md flex flex-col items-center gap-6"
           >
+            <input
+              type="email"
+              autoFocus
+              value={senderEmail}
+              onChange={(e) => {
+                playTypeSound();
+                setSenderEmail(e.target.value);
+                if (feedback) setFeedback(null);
+              }}
+              placeholder="Your email..."
+              className="quick-msg-email"
+              aria-label="Your email address"
+            />
+
             <textarea
               rows={4}
-              autoFocus
               value={messageText}
               onChange={(e) => {
                 playTypeSound();
@@ -915,6 +937,7 @@ export function EditorialContact() {
               }}
               placeholder="Type here..."
               className="quick-msg-input"
+              aria-label="Your message"
             />
 
             <button
