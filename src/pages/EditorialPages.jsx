@@ -12,6 +12,140 @@ import {
   deleteHobbyPost,
 } from '../utils/hobbyService';
 
+const BIO_TOKENS = {
+  fullstack: {
+    label: 'full-stack web developer',
+    target: 'projects',
+    badgeClass: 'is-dark',
+    icon: (
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+        <rect x="2" y="3" width="12" height="10" rx="2" />
+        <path d="M5.5 7l-1.5 1.5L5.5 10M10.5 7L12 8.5 10.5 10M8.5 6.5l-1 4" />
+      </svg>
+    ),
+    cards: [
+      { type: 'photo', src: './profile.jpg', alt: 'Roche-Ann Mapait' },
+      { type: 'graphic', badge: 'FULL STACK', title: 'End-to-End', sub: 'UI · API · DB' },
+    ],
+  },
+  php: {
+    label: 'PHP',
+    target: 'skills',
+    badgeClass: 'is-indigo',
+    icon: (
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M4.5 11V5h2.2a1.8 1.8 0 0 1 0 3.6H4.5M10 11V5h2.2a1.8 1.8 0 0 1 0 3.6H10" />
+      </svg>
+    ),
+    cards: [
+      { type: 'graphic', badge: '<?php', title: 'Core PHP', sub: 'Sessions · Auth', dark: true },
+      { type: 'graphic', badge: 'MAILER', title: 'Symfony', sub: 'SMTP · REST API' },
+    ],
+  },
+  mysql: {
+    label: 'MySQL',
+    target: 'skills',
+    badgeClass: 'is-teal',
+    icon: (
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+        <ellipse cx="8" cy="4.2" rx="4.8" ry="1.8" />
+        <path d="M3.2 4.2v3.6c0 1 2.15 1.8 4.8 1.8s4.8-.8 4.8-1.8V4.2" />
+        <path d="M3.2 7.8v3.6c0 1 2.15 1.8 4.8 1.8s4.8-.8 4.8-1.8V7.8" />
+      </svg>
+    ),
+    cards: [
+      { type: 'graphic', badge: 'SCHEMA', title: 'MySQL', sub: '3NF · Foreign Keys', dark: true },
+      { type: 'graphic', badge: 'QUERY', title: 'CRUD + Joins', sub: 'Normalized DB' },
+    ],
+  },
+  javascript: {
+    label: 'JavaScript',
+    target: 'skills',
+    badgeClass: 'is-amber',
+    icon: (
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M5.5 5v4.5a1.5 1.5 0 0 1-3 0" />
+        <path d="M12.5 6.2a1.6 1.6 0 0 0-1.6-1.2c-.9 0-1.6.5-1.6 1.3 0 1.9 3.4 1 3.4 3 0 .9-.8 1.7-1.8 1.7a1.8 1.8 0 0 1-1.8-1.3" />
+      </svg>
+    ),
+    cards: [
+      { type: 'graphic', badge: 'ES6+', title: 'React 19', sub: 'SPA · Hooks', dark: true },
+      { type: 'graphic', badge: 'UI FX', title: 'Web Audio', sub: 'View Transitions' },
+    ],
+  },
+  bsit: {
+    label: 'BS in Information Technology',
+    target: 'certifications',
+    badgeClass: 'is-accent',
+    icon: (
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M1.5 6.5L8 3.5l6.5 3L8 9.5 1.5 6.5z" />
+        <path d="M4 8v3.2c0 1.1 1.8 2 4 2s4-.9 4-2V8" />
+      </svg>
+    ),
+    cards: [
+      { type: 'photo', src: './cert1.jpg', alt: 'BS Information Technology & Certification' },
+      { type: 'photo', src: './cert2.jpg', alt: 'Bestlink College IT Achievement' },
+    ],
+  },
+  automated: {
+    label: 'clean, automated tools',
+    target: 'experience',
+    badgeClass: 'is-emerald',
+    icon: (
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M8 2v2M8 12v2M2 8h2M12 8h2M3.8 3.8l1.4 1.4M10.8 10.8l1.4 1.4M12.2 3.8l-1.4 1.4M5.2 10.8l-1.4 1.4" />
+      </svg>
+    ),
+    cards: [
+      { type: 'graphic', badge: 'RESULT', title: '-70%', sub: 'Stock Errors', dark: true },
+      { type: 'photo', src: './cert3.jpg', alt: 'UMAN System & Digital Transformation' },
+    ],
+  },
+};
+
+function BioHoverCard({ card, sideClass }) {
+  if (card.type === 'photo') {
+    return (
+      <span className={`bio-polaroid ${sideClass}`}>
+        <img src={card.src} alt={card.alt} loading="lazy" />
+      </span>
+    );
+  }
+  return (
+    <span className={`bio-polaroid bio-polaroid-graphic ${sideClass} ${card.dark ? 'is-dark' : ''}`}>
+      <span className="bio-card-badge">{card.badge}</span>
+      <span className="bio-card-title">{card.title}</span>
+      <span className="bio-card-sub">{card.sub}</span>
+    </span>
+  );
+}
+
+function InteractiveBioToken({ tokenKey, onNavigate }) {
+  const token = BIO_TOKENS[tokenKey];
+  if (!token) return null;
+
+  return (
+    <button
+      type="button"
+      className="bio-token"
+      onClick={() => {
+        playPopSound();
+        onNavigate(token.target);
+      }}
+    >
+      <span className="bio-polaroid-stack" aria-hidden="true">
+        <BioHoverCard card={token.cards[0]} sideClass="is-left" />
+        <BioHoverCard card={token.cards[1]} sideClass="is-right" />
+      </span>
+      <span className={`bio-token-icon ${token.badgeClass}`} aria-hidden="true">
+        {token.icon}
+      </span>
+      <span className="bio-token-text">{token.label}</span>
+    </button>
+  );
+}
+
 export function EditorialHome({ onNavigate }) {
   return (
     <div className="home-container">
@@ -22,9 +156,18 @@ export function EditorialHome({ onNavigate }) {
         <h1>
           Hi, I&apos;m<br />Roche-Ann.
         </h1>
-        <p>
-          I&apos;m a full-stack web developer who builds practical web systems with PHP, MySQL, and JavaScript. I recently graduated with a BS in Information Technology, and I&apos;ve spent the last year learning how to turn messy, manual workflows into clean, automated tools that actually help people work faster.
-        </p>
+        <div className="bio-editorial">
+          <p>
+            I&apos;m a <InteractiveBioToken tokenKey="fullstack" onNavigate={onNavigate} /> who builds practical web systems with{' '}
+            <InteractiveBioToken tokenKey="php" onNavigate={onNavigate} />,{' '}
+            <InteractiveBioToken tokenKey="mysql" onNavigate={onNavigate} />, and{' '}
+            <InteractiveBioToken tokenKey="javascript" onNavigate={onNavigate} />.
+          </p>
+          <p>
+            I recently graduated with a <InteractiveBioToken tokenKey="bsit" onNavigate={onNavigate} />, and I&apos;ve spent the last year learning how to turn messy, manual workflows into{' '}
+            <InteractiveBioToken tokenKey="automated" onNavigate={onNavigate} /> that actually help people work faster.
+          </p>
+        </div>
 
         <div className="hero-links">
           <a href="./Roche-Ann_Mapait_Full_Stack_Developer.pdf" download className="link-capsule primary">
