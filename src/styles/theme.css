@@ -2,23 +2,33 @@
    THEME SYSTEM: Girly Bow / Black Olive Pearl Lilac (Default), Butter Cream Glass, Sunset Dark
    ======================================================== */
 
-/* 1. Butter Cream Glass Theme (Sun Icon)
-   60% Main: Butter Cream #F4EAD5 (rgb 244, 234, 213)
-   30% Secondary: Forest Green #1E3B2F (rgb 30, 59, 47)
-   10% Accent: Hot Pink #FF3EA5 (rgb 255, 62, 165)
-*/
+/* 1. Light Appearance Theme (Sun Icon) */
 html.theme-white {
-  --bg-primary: #F4EAD5;
-  --bg-surface: rgba(255, 251, 242, 0.64);
-  --bg-secondary: #1E3B2F;
-  --text-primary: #1E3B2F;
-  --text-secondary: rgba(30, 59, 47, 0.8);
-  --teal-main: #1E3B2F;
-  --teal-deep: #FF3EA5;
-  --peach-orange: #FF3EA5;
-  --border: rgba(255, 255, 255, 0.82);
-  --accent: #FF3EA5;
-  --accent-hover: #E62E91;
+  /* Text Colors */
+  --ink: #14161a;
+  --body: #454b57;
+  --muted: #767d8b;
+
+  /* Accent Colors */
+  --accent: #5C2A26;
+  --accent-soft: #F5EDEB;
+
+  /* Backgrounds & Borders */
+  --bg: #ffffff;
+  --soft: #f7f8fa;
+  --line: #e5e7eb;
+
+  /* Theme System Mapping */
+  --bg-primary: var(--bg);
+  --bg-surface: var(--soft);
+  --bg-secondary: var(--soft);
+  --text-primary: var(--ink);
+  --text-secondary: var(--body);
+  --teal-main: var(--ink);
+  --teal-deep: var(--accent);
+  --peach-orange: var(--accent);
+  --border: var(--line);
+  --accent-hover: #471F1C;
 }
 
 /* 2. Girly Bow Theme (Default 60-30-10 Palette)
@@ -85,151 +95,145 @@ body {
 }
 
 /* ========================================================
-   DEFAULT PALETTE: BUTTER CREAM GLASS (60-30-10 + NOVA GLASS)
-   60% Main: Butter Cream #F4EAD5 (rgb 244, 234, 213)
-   30% Secondary: Forest Green #1E3B2F (rgb 30, 59, 47)
-   10% Accent: Hot Pink #FF3EA5 (rgb 255, 62, 165)
+   LIGHT APPEARANCE PALETTE (Sun Icon)
+   --ink: #14161a | --body: #454b57 | --muted: #767d8b
+   --accent: #5C2A26 | --accent-soft: #F5EDEB
+   --bg: #ffffff | --soft: #f7f8fa | --line: #e5e7eb
    ======================================================== */
 
-/* 1. Canvas & Atmospheric Glass Backdrop: 60% Butter Cream #F4EAD5 */
+/* 1. Canvas & Backgrounds: #ffffff (--bg) */
 html.theme-white body,
 html.theme-white .min-h-screen {
-  background-color: #F4EAD5 !important;
-  background-image:
-    radial-gradient(circle at 12% 14%, rgba(255, 253, 248, 0.9) 0%, transparent 42%),
-    radial-gradient(circle at 86% 18%, rgba(255, 62, 165, 0.09) 0%, transparent 36%),
-    radial-gradient(circle at 78% 78%, rgba(30, 59, 47, 0.08) 0%, transparent 44%),
-    radial-gradient(circle at 18% 82%, rgba(255, 251, 240, 0.85) 0%, transparent 48%) !important;
-  background-attachment: fixed !important;
-  color: #1E3B2F !important;
+  background-color: var(--bg) !important;
+  background-image: none !important;
+  color: var(--body) !important;
 }
 
 html.theme-white .view-fade,
 html.theme-white main,
 html.theme-white section {
   background-color: transparent !important;
-  color: #1E3B2F !important;
+  color: var(--body) !important;
 }
 
-/* Soft Ambient Blobs in Hero matching Butter Cream / Forest Green / Hot Pink */
+/* Soft Ambient Blobs in Hero */
 html.theme-white .ambient-blobs:nth-child(1) {
-  background-color: rgba(255, 253, 247, 0.75) !important;
+  background-color: rgba(247, 248, 250, 0.9) !important;
 }
 html.theme-white .ambient-blobs:nth-child(2) {
-  background-color: rgba(255, 62, 165, 0.12) !important;
+  background-color: rgba(245, 237, 235, 0.85) !important;
 }
 html.theme-white .ambient-blobs:nth-child(3) {
-  background-color: rgba(30, 59, 47, 0.1) !important;
+  background-color: rgba(229, 231, 235, 0.5) !important;
 }
 
-/* 2. Frosted Glass Cards & Panels (Nova Glass Aesthetic on Butter Cream) */
+/* 2. Cards & Surfaces: #f7f8fa (--soft) with #e5e7eb (--line) */
 html.theme-white .bg-white:not([aria-label="Appearance Mode Options"]),
 html.theme-white .bg-white\/70,
 html.theme-white .bg-white\/80,
 html.theme-white .modal-enter,
 html.theme-white .card-surface,
 html.theme-white .skills-card {
-  background: linear-gradient(145deg, rgba(255, 252, 245, 0.72) 0%, rgba(244, 234, 213, 0.56) 100%) !important;
-  backdrop-filter: blur(18px) saturate(155%) !important;
-  -webkit-backdrop-filter: blur(18px) saturate(155%) !important;
-  border-color: rgba(255, 255, 255, 0.84) !important;
-  box-shadow:
-    0 12px 32px -6px rgba(30, 59, 47, 0.1),
-    0 2px 8px rgba(30, 59, 47, 0.04),
-    inset 0 1px 1px rgba(255, 255, 255, 0.92) !important;
+  background: var(--soft) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-color: var(--line) !important;
+  box-shadow: 0 1px 3px rgba(20, 22, 26, 0.05) !important;
 }
 
 html.theme-white .book-flip-card:hover:not(.flipping) {
-  border-color: rgba(255, 62, 165, 0.48) !important;
-  box-shadow:
-    0 20px 36px -8px rgba(30, 59, 47, 0.14),
-    0 0 24px rgba(255, 62, 165, 0.14),
-    inset 0 1px 1px rgba(255, 255, 255, 0.95) !important;
+  border-color: rgba(92, 42, 38, 0.45) !important;
+  box-shadow: 0 12px 28px -6px rgba(20, 22, 26, 0.1) !important;
 }
 
-/* Nested Butter Cream & Forest Green Frosted Surfaces / Pills */
+/* Nested Surfaces & Pills */
 html.theme-white .bg-\[\#F7F0EB\],
 html.theme-white [class*="bg-[#F7F0EB]/"] {
-  background-color: rgba(244, 234, 213, 0.72) !important;
-  border-color: rgba(30, 59, 47, 0.15) !important;
-  color: #1E3B2F !important;
+  background-color: var(--bg) !important;
+  border-color: var(--line) !important;
+  color: var(--body) !important;
 }
 
 html.theme-white [class*="bg-[#5F6650]/15"],
 html.theme-white [class*="bg-[#5F6650]/20"],
 html.theme-white [class*="bg-[#6E8B7A]/15"],
 html.theme-white [class*="bg-[#2E3433]/10"] {
-  background-color: rgba(30, 59, 47, 0.1) !important;
-  border-color: rgba(30, 59, 47, 0.18) !important;
-  color: #1E3B2F !important;
+  background-color: var(--soft) !important;
+  border-color: var(--line) !important;
+  color: var(--body) !important;
 }
 
 html.theme-white [class*="bg-[#A96A75]/15"],
 html.theme-white [class*="bg-[#A96A75]/20"],
 html.theme-white [class*="bg-[#FF8C42]/15"],
 html.theme-white [class*="bg-[#FF8C42]/20"] {
-  background-color: rgba(255, 62, 165, 0.12) !important;
-  border-color: rgba(255, 62, 165, 0.25) !important;
-  color: #FF3EA5 !important;
+  background-color: var(--accent-soft) !important;
+  border-color: rgba(92, 42, 38, 0.2) !important;
+  color: var(--accent) !important;
 }
 
 /* Inputs & Textareas */
-html.theme-white input:not([type="checkbox"]):not([type="radio"]),
+html.theme-white input:not([type="checkbox"]):not([type="radio"]):not(.search-input),
 html.theme-white textarea,
 html.theme-white select {
-  background: rgba(255, 252, 246, 0.76) !important;
-  border-color: rgba(30, 59, 47, 0.18) !important;
-  color: #1E3B2F !important;
-  box-shadow: inset 0 1px 2px rgba(30, 59, 47, 0.05) !important;
+  background: var(--bg) !important;
+  border-color: var(--line) !important;
+  color: var(--ink) !important;
+  box-shadow: none !important;
 }
 
-html.theme-white input:not([type="checkbox"]):not([type="radio"])::placeholder,
+html.theme-white input:not([type="checkbox"]):not([type="radio"]):not(.search-input)::placeholder,
 html.theme-white textarea::placeholder {
-  color: rgba(30, 59, 47, 0.5) !important;
+  color: var(--muted) !important;
 }
 
-html.theme-white input:not([type="checkbox"]):not([type="radio"]):focus,
+html.theme-white input:not([type="checkbox"]):not([type="radio"]):not(.search-input):focus,
 html.theme-white textarea:focus,
 html.theme-white select:focus {
-  border-color: #FF3EA5 !important;
-  box-shadow: 0 0 0 3px rgba(255, 62, 165, 0.16) !important;
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 3px var(--accent-soft) !important;
   outline: none !important;
 }
 
-/* 3. 30% Secondary — Forest Green #1E3B2F Typography & Structural Surfaces */
+/* 3. Text Colors: --ink (#14161a), --body (#454b57), --muted (#767d8b) */
 html.theme-white h1,
 html.theme-white h2,
 html.theme-white h3,
 html.theme-white h4,
 html.theme-white .font-name,
 html.theme-white [class*="text-[#2E3433]"] {
-  color: #1E3B2F !important;
+  color: var(--ink) !important;
 }
 
 html.theme-white [class*="text-[#6E8B7A]"],
 html.theme-white [class*="text-[#4E6E5D]"],
 html.theme-white .text-teal-main {
-  color: #1E3B2F !important;
+  color: var(--accent) !important;
 }
 
 html.theme-white p,
 html.theme-white [class*="text-[#5F6650]"],
 html.theme-white [class*="text-[#D4AFB9]"] {
-  color: rgba(30, 59, 47, 0.82) !important;
+  color: var(--body) !important;
 }
 
-/* Solid Secondary Surfaces -> Forest Green #1E3B2F with Butter Cream text */
+html.theme-white .font-space-mono,
+html.theme-white [class*="text-[#5F6650]/"] {
+  color: var(--muted) !important;
+}
+
+/* Solid Secondary Surfaces -> --ink (#14161a) */
 html.theme-white .bg-\[\#2E3433\],
 html.theme-white .bg-\[\#5F6650\],
 html.theme-white .bg-\[\#6E8B7A\] {
-  background-color: #1E3B2F !important;
-  color: #F4EAD5 !important;
+  background-color: var(--ink) !important;
+  color: var(--bg) !important;
 }
 
 html.theme-white [class*="from-[#2E3433]"] {
-  --tw-gradient-from: #1E3B2F var(--tw-gradient-from-position) !important;
-  --tw-gradient-to: rgb(30 59 47 / 0) var(--tw-gradient-to-position) !important;
-  --tw-gradient-stops: var(--tw-gradient-from), #142920 var(--tw-gradient-to-position) !important;
+  --tw-gradient-from: #14161a var(--tw-gradient-from-position) !important;
+  --tw-gradient-to: rgb(20 22 26 / 0) var(--tw-gradient-to-position) !important;
+  --tw-gradient-stops: var(--tw-gradient-from), #252932 var(--tw-gradient-to-position) !important;
 }
 
 html.theme-white .bg-\[\#2E3433\] *,
@@ -238,99 +242,99 @@ html.theme-white [class*="from-[#2E3433]"] p,
 html.theme-white [class*="from-[#2E3433]"] [class*="text-[#D5BFAE]"],
 html.theme-white [class*="from-[#2E3433]"] [class*="text-[#F7F0EB]"],
 html.theme-white [class*="from-[#2E3433]"] [class*="text-[#6E8B7A]"] {
-  color: #F4EAD5 !important;
+  color: var(--bg) !important;
 }
 
 html.theme-white .bg-\[\#2E3433\] .bg-\[\#5F6650\] {
-  background-color: rgba(244, 234, 213, 0.16) !important;
-  border: 1px solid rgba(244, 234, 213, 0.28) !important;
-  color: #F4EAD5 !important;
+  background-color: rgba(255, 255, 255, 0.14) !important;
+  border: 1px solid rgba(255, 255, 255, 0.25) !important;
+  color: var(--bg) !important;
 }
 
 html.theme-white .bg-\[\#2E3433\] .text-white {
-  color: #F4EAD5 !important;
+  color: var(--bg) !important;
 }
 
 /* Modal backdrops */
 html.theme-white .bg-\[\#2E3433\]\/80,
 html.theme-white .bg-\[\#2E3433\]\/85 {
-  background-color: rgba(30, 59, 47, 0.78) !important;
+  background-color: rgba(20, 22, 26, 0.72) !important;
 }
 
 /* Data-attribute theme tone hooks for inline-colored icon badges */
 html.theme-white [data-theme-tone="secondary"] {
-  background: #1E3B2F !important;
-  color: #F4EAD5 !important;
-  box-shadow: 0 6px 16px rgba(30, 59, 47, 0.22) !important;
+  background: var(--ink) !important;
+  color: var(--bg) !important;
+  box-shadow: 0 4px 12px rgba(20, 22, 26, 0.12) !important;
 }
 
 html.theme-white [data-theme-tone="accent"] {
-  background: linear-gradient(135deg, #FF3EA5 0%, #FF66B8 100%) !important;
-  color: #FFFFFF !important;
-  box-shadow: 0 8px 20px rgba(255, 62, 165, 0.28), inset 0 1px 1px rgba(255, 255, 255, 0.4) !important;
+  background: var(--accent) !important;
+  color: var(--bg) !important;
+  box-shadow: 0 6px 16px rgba(92, 42, 38, 0.22) !important;
 }
 
-/* 4. 10% Accent — Hot Pink #FF3EA5: Primary Buttons, CTAs, Highlights & Hover */
+/* 4. Accent Color: --accent (#5C2A26) & --accent-soft (#F5EDEB) */
 html.theme-white .bg-\[\#A96A75\],
 html.theme-white .bg-\[\#FF8C42\],
-html.theme-white .bg-\[\#3E8E8E\],
+html.theme-white main .bg-\[\#3E8E8E\],
 html.theme-white button[type="submit"],
 html.theme-white a.cta-btn {
-  background: linear-gradient(135deg, #FF3EA5 0%, #FF62B5 100%) !important;
-  color: #FFFFFF !important;
-  border-color: rgba(255, 255, 255, 0.45) !important;
-  box-shadow: 0 8px 22px rgba(255, 62, 165, 0.28), inset 0 1px 1px rgba(255, 255, 255, 0.45) !important;
+  background: var(--accent) !important;
+  color: var(--bg) !important;
+  border-color: var(--accent) !important;
+  box-shadow: 0 4px 14px rgba(92, 42, 38, 0.22) !important;
 }
 
 html.theme-white .bg-\[\#A96A75\]:hover,
 html.theme-white .bg-\[\#FF8C42\]:hover,
-html.theme-white .bg-\[\#3E8E8E\]:hover,
+html.theme-white main .bg-\[\#3E8E8E\]:hover,
 html.theme-white [class*="hover:bg-[#955863]"]:hover,
 html.theme-white [class*="hover:bg-[#E87A30]"]:hover,
 html.theme-white button[type="submit"]:hover {
-  background: linear-gradient(135deg, #E62E91 0%, #FF3EA5 100%) !important;
-  box-shadow: 0 10px 26px rgba(255, 62, 165, 0.38), inset 0 1px 1px rgba(255, 255, 255, 0.5) !important;
+  background: var(--accent-hover) !important;
+  box-shadow: 0 6px 18px rgba(92, 42, 38, 0.3) !important;
 }
 
-/* Hot Pink Text Highlights & Accents (excludes Navbar Appearance Pill) */
+/* Accent Text Highlights */
 html.theme-white .typing-cursor,
 html.theme-white [class*="text-[#A96A75]"],
 html.theme-white [class*="text-[#FF8C42]"],
 html.theme-white main [class*="text-[#3E8E8E]"],
 html.theme-white .dot-peach,
 html.theme-white [class*="text-amber-"] {
-  color: #FF3EA5 !important;
+  color: var(--accent) !important;
 }
 
 html.theme-white [class*="hover:text-[#A96A75]"]:hover,
 html.theme-white .group:hover [class*="group-hover:text-[#A96A75]"] {
-  color: #FF3EA5 !important;
+  color: var(--accent) !important;
 }
 
 html.theme-white [class*="hover:border-[#A96A75]"]:hover {
-  border-color: rgba(255, 62, 165, 0.65) !important;
+  border-color: var(--accent) !important;
 }
 
-/* 5. Borders in Butter Cream Glass */
+/* 5. Borders: --line (#e5e7eb) */
 html.theme-white [class*="border-[#D5BFAE]"],
 html.theme-white [class*="border-[#3D3550]"],
 html.theme-white [class*="border-[#E2E8E8]"] {
-  border-color: rgba(30, 59, 47, 0.16) !important;
+  border-color: var(--line) !important;
 }
 
 /* Floating Top-Left Brand & Top-Right Menu Glass Pills */
 html.theme-white .navbar-top-pill {
-  background: rgba(255, 252, 245, 0.58) !important;
+  background: rgba(255, 255, 255, 0.78) !important;
   backdrop-filter: blur(16px) saturate(160%) !important;
   -webkit-backdrop-filter: blur(16px) saturate(160%) !important;
-  border: 1px solid rgba(255, 255, 255, 0.85) !important;
-  color: #1E3B2F !important;
-  box-shadow: 0 8px 24px rgba(30, 59, 47, 0.1), inset 0 1px 1px rgba(255, 255, 255, 0.9) !important;
+  border: 1px solid var(--line) !important;
+  color: var(--ink) !important;
+  box-shadow: 0 6px 20px rgba(20, 22, 26, 0.08) !important;
 }
 
 html.theme-white .navbar-top-pill:hover {
-  border-color: rgba(255, 62, 165, 0.55) !important;
-  color: #FF3EA5 !important;
+  border-color: var(--accent) !important;
+  color: var(--accent) !important;
 }
 
 html.theme-earthy .navbar-top-pill {
@@ -355,7 +359,7 @@ aside.sidebar-panel {
 
 html.theme-white aside.sidebar-panel {
   background-color: rgba(255, 255, 255, 0.08) !important;
-  color: #1E3B2F !important;
+  color: var(--ink) !important;
   border-right: 1px solid rgba(255, 255, 255, 0.55) !important;
   box-shadow: 10px 0 40px rgba(0, 0, 0, 0.25) !important;
 }
@@ -739,20 +743,20 @@ html.theme-white aside.sidebar-panel .border-b,
 html.theme-white aside.sidebar-panel .border-t,
 html.theme-white aside.sidebar-panel [class*="border-[#5F6650]"],
 html.theme-white aside.sidebar-panel .border-white\/10 {
-  border-color: rgba(255, 255, 255, 0.55) !important;
+  border-color: var(--line) !important;
 }
 
 html.theme-white aside.sidebar-panel button {
-  color: #1E3B2F;
+  color: var(--ink);
 }
 
 html.theme-white aside.sidebar-panel button:hover {
-  background-color: rgba(255, 255, 255, 0.22) !important;
-  color: #FF3EA5 !important;
+  background-color: var(--accent-soft) !important;
+  color: var(--accent) !important;
 }
 
 html.theme-white aside.sidebar-panel button:not(.nav-item-active):hover svg {
-  color: #FF3EA5 !important;
+  color: var(--accent) !important;
 }
 
 html.theme-white aside.sidebar-panel input.search-input {
@@ -760,92 +764,92 @@ html.theme-white aside.sidebar-panel input.search-input {
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
   border: none !important;
-  color: #1E3B2F !important;
+  color: var(--ink) !important;
   box-shadow: none !important;
 }
 
 html.theme-white aside.sidebar-panel > div:last-child button {
-  background-color: #1E3B2F !important;
-  border: 1px solid rgba(255, 255, 255, 0.35) !important;
-  color: #F4EAD5 !important;
-  box-shadow: 0 4px 14px rgba(30, 59, 47, 0.25) !important;
+  background-color: var(--ink) !important;
+  border: 1px solid var(--line) !important;
+  color: var(--bg) !important;
+  box-shadow: 0 4px 14px rgba(20, 22, 26, 0.18) !important;
 }
 
 html.theme-white aside.sidebar-panel > div:last-child button:hover {
-  background-color: #162D24 !important;
-  color: #FF3EA5 !important;
+  background-color: var(--accent) !important;
+  color: var(--bg) !important;
 }
 
 html.theme-white aside.sidebar-panel input::placeholder {
-  color: rgba(30, 59, 47, 0.65) !important;
+  color: var(--muted) !important;
 }
 
-/* Sidebar Inactive Icons & Search Icon: Forest Green #1E3B2F */
+/* Sidebar Inactive Icons & Search Icon: --ink (#14161a) */
 html.theme-white aside.sidebar-panel button:not(.nav-item-active) svg,
 html.theme-white aside.sidebar-panel > div:first-child svg {
-  color: #1E3B2F !important;
+  color: var(--ink) !important;
 }
 
-/* Sidebar Projects header: Forest Green #1E3B2F */
+/* Sidebar Projects header: --muted (#767d8b) */
 html.theme-white aside.sidebar-panel [class*="text-[#4F7A7A]"] {
-  color: #1E3B2F !important;
+  color: var(--muted) !important;
 }
 
 html.theme-white aside.sidebar-panel span.bg-\[\#3E8E8E\] {
-  background: #1E3B2F !important;
+  background: var(--ink) !important;
   box-shadow: none !important;
 }
 
 html.theme-white aside.sidebar-panel span.bg-\[\#F5A06A\] {
-  background: #FF3EA5 !important;
+  background: var(--accent) !important;
 }
 
-/* Active menu item: Hot Pink #FF3EA5 with Forest Green #1E3B2F left border */
+/* Active menu item: --accent (#5C2A26) with --accent-soft (#F5EDEB) left border */
 html.theme-white aside.sidebar-panel .nav-item-active,
 html.theme-white aside.sidebar-panel button.nav-item-active,
 html.theme-white aside.sidebar-panel button[class*="bg-[#3E8E8E]"] {
-  background: linear-gradient(135deg, #FF3EA5 0%, #FF62B5 100%) !important;
-  color: #FFFFFF !important;
-  border-left: 4px solid #1E3B2F !important;
-  box-shadow: 0 6px 18px rgba(255, 62, 165, 0.28) !important;
+  background: var(--accent) !important;
+  color: var(--bg) !important;
+  border-left: 4px solid var(--accent-soft) !important;
+  box-shadow: 0 6px 16px rgba(92, 42, 38, 0.22) !important;
 }
 html.theme-white aside.sidebar-panel .nav-item-active span,
 html.theme-white aside.sidebar-panel button.nav-item-active span,
 html.theme-white aside.sidebar-panel button[class*="bg-[#3E8E8E]"] span {
-  color: #FFFFFF !important;
+  color: var(--bg) !important;
 }
 html.theme-white aside.sidebar-panel .nav-item-active svg,
 html.theme-white aside.sidebar-panel button.nav-item-active svg,
 html.theme-white aside.sidebar-panel button[class*="bg-[#3E8E8E]"] svg {
-  color: #FFFFFF !important;
-  stroke: #FFFFFF !important;
-  fill: #FFFFFF !important;
+  color: var(--bg) !important;
+  stroke: var(--bg) !important;
+  fill: var(--bg) !important;
 }
 
 /* Floating Appearance Menu */
 html.theme-white .appearance-popup {
-  background-color: #FFFFFF !important;
-  color: #1E3B2F !important;
-  border: 1px solid rgba(30, 59, 47, 0.16) !important;
-  box-shadow: 0 12px 36px rgba(30, 59, 47, 0.14) !important;
+  background-color: var(--bg) !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--line) !important;
+  box-shadow: 0 12px 36px rgba(20, 22, 26, 0.12) !important;
 }
 
 html.theme-white .appearance-popup .text-white {
-  color: #1E3B2F !important;
+  color: var(--ink) !important;
 }
 
 html.theme-white .appearance-popup [class*="bg-white/"] {
-  background-color: #F4EAD5 !important;
-  border-color: rgba(30, 59, 47, 0.16) !important;
-  color: #1E3B2F !important;
+  background-color: var(--soft) !important;
+  border-color: var(--line) !important;
+  color: var(--ink) !important;
 }
 
 html.theme-white .appearance-popup .border-white\/10 {
-  border-color: rgba(30, 59, 47, 0.12) !important;
+  border-color: var(--line) !important;
 }
 
 html.theme-white footer {
-  border-top-color: rgba(30, 59, 47, 0.14) !important;
+  border-top-color: var(--line) !important;
 }
 
 /* Sidebar Search Bar - Card Removed (Clean & Seamless) */
@@ -855,12 +859,12 @@ html.theme-white aside.sidebar-panel .search-input {
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
   border: none !important;
-  color: #1E3B2F !important;
+  color: var(--ink) !important;
   box-shadow: none !important;
 }
 
 html.theme-white aside.sidebar-panel .search-input::placeholder {
-  color: rgba(30, 59, 47, 0.65) !important;
+  color: var(--muted) !important;
 }
 
 aside.sidebar-panel .search-input:focus,
@@ -902,7 +906,7 @@ html.dark .social-icon {
 }
 
 html.theme-white .social-icon {
-  filter: brightness(0) saturate(100%) invert(18%) sepia(24%) saturate(750%) hue-rotate(104deg) brightness(91%) contrast(94%);
+  filter: brightness(0);
 }
 
 html.theme-earthy .social-icon {
@@ -988,14 +992,14 @@ input, textarea {
 }
 
 html.theme-white .testimonial-glass-card {
-  background: linear-gradient(145deg, rgba(255, 252, 245, 0.72) 0%, rgba(244, 234, 213, 0.56) 100%) !important;
-  border: 1px solid rgba(255, 255, 255, 0.88) !important;
-  box-shadow: 0 10px 30px rgba(30, 59, 47, 0.09), inset 0 1px 2px rgba(255, 255, 255, 0.92) !important;
+  background: var(--soft) !important;
+  border: 1px solid var(--line) !important;
+  box-shadow: 0 2px 10px rgba(20, 22, 26, 0.05) !important;
 }
 
 html.theme-white .testimonial-glass-card:hover {
-  border-color: #FF3EA5 !important;
-  box-shadow: 0 14px 34px rgba(30, 59, 47, 0.12), 0 0 20px rgba(255, 62, 165, 0.14), inset 0 1px 2px rgba(255, 255, 255, 0.95) !important;
+  border-color: var(--accent) !important;
+  box-shadow: 0 8px 24px rgba(92, 42, 38, 0.12) !important;
 }
 
 html.theme-earthy .testimonial-glass-card {

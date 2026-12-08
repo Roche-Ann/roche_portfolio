@@ -482,7 +482,7 @@ export default function Navbar({
                 type="button"
                 onClick={() => setTheme('white')}
                 className={`w-9 h-9 sm:w-8 sm:h-8 rounded-full flex items-center justify-center transition-all cursor-pointer touch-manipulation ${theme === 'white'
-                  ? 'bg-[#FF3EA5]/20 text-[#FF3EA5] scale-110 shadow-xs'
+                  ? 'bg-[#F5EDEB] text-[#5C2A26] scale-110 shadow-xs'
                   : 'text-[#5A6B6B] dark:text-white/70 hover:text-[#2E3A3A] dark:hover:text-white hover:bg-gray-100 dark:hover:bg-white/10'
                   }`}
                 title="Plain White Mode"
