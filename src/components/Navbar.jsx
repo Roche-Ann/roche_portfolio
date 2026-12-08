@@ -133,18 +133,19 @@ export default function Navbar({
       page: 'hobbies',
       icon: <Heart className="w-4 h-4 text-[#4F7A7A] dark:text-[#FF8C42]" />,
     },
-    {
-      id: 'services',
-      label: 'Services',
-      page: 'services',
-      icon: <IconComputer className="w-4 h-4 text-[#4F7A7A] dark:text-[#4E6E5D]" />,
-    },
-    {
-      id: 'testimonials',
-      label: 'Testimonials',
-      page: 'testimonials',
-      icon: <IconTestimonials className="w-4 h-4 text-[#4F7A7A] dark:text-[#FF8C42]" />,
-    },
+    // Temporarily hidden: Services & Testimonials
+    // {
+    //   id: 'services',
+    //   label: 'Services',
+    //   page: 'services',
+    //   icon: <IconComputer className="w-4 h-4 text-[#4F7A7A] dark:text-[#4E6E5D]" />,
+    // },
+    // {
+    //   id: 'testimonials',
+    //   label: 'Testimonials',
+    //   page: 'testimonials',
+    //   icon: <IconTestimonials className="w-4 h-4 text-[#4F7A7A] dark:text-[#FF8C42]" />,
+    // },
     {
       id: 'contact',
       label: 'Contact',

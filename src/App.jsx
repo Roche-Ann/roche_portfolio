@@ -13,10 +13,10 @@ const About = lazy(() => import('./pages/About'));
 const SkillsPage = lazy(() => import('./pages/SkillsPage'));
 const ExperiencesPage = lazy(() => import('./pages/ExperiencesPage'));
 const HobbiesPage = lazy(() => import('./pages/HobbiesPage'));
-const Services = lazy(() => import('./pages/Services'));
+// const Services = lazy(() => import('./pages/Services'));
 const Projects = lazy(() => import('./pages/Projects'));
 const Certifications = lazy(() => import('./pages/Certifications'));
-const Testimonials = lazy(() => import('./pages/Testimonials'));
+// const Testimonials = lazy(() => import('./pages/Testimonials'));
 const Contact = lazy(() => import('./pages/Contact'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 const ResumeModal = lazy(() => import('./components/ResumeModal'));
@@ -28,10 +28,10 @@ const VALID_PAGES = [
   'skills',
   'experiences',
   'hobbies',
-  'services',
+  // 'services',
   'projects',
   'certifications',
-  'testimonials',
+  // 'testimonials',
   'contact'
 ];
 
@@ -291,9 +291,10 @@ export default function App() {
             {activePage === 'skills' && <SkillsPage />}
             {activePage === 'experiences' && <ExperiencesPage />}
             {activePage === 'hobbies' && <HobbiesPage />}
-            {activePage === 'services' && (
+            {/* Temporarily hidden: Services & Testimonials */}
+            {/* {activePage === 'services' && (
               <Services onNavigateContact={() => handlePageChange('contact')} />
-            )}
+            )} */}
             {activePage === 'projects' && (
               <Projects
                 initialFilter={projectFilter}
@@ -301,7 +302,7 @@ export default function App() {
               />
             )}
             {activePage === 'certifications' && <Certifications />}
-            {activePage === 'testimonials' && <Testimonials />}
+            {/* {activePage === 'testimonials' && <Testimonials />} */}
             {activePage === 'contact' && <Contact />}
             {activePage === 'not-found' && (
               <NotFound onNavigateHome={() => handlePageChange('home')} />
