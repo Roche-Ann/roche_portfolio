@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
-import { X, MapPin } from 'lucide-react';
+import { X, MapPin, ExternalLink } from 'lucide-react';
 import { playClickSound, playPopSound, playTypeSound } from '../utils/soundFx';
 import { safeFetch, sanitizeInput, isValidEmail } from '../utils/apiClient';
 import HobbyAddForm from '../components/Hobbies/HobbyAddForm';
@@ -220,6 +220,23 @@ export function EditorialSkills() {
   );
 }
 
+function ProjectLiveLink({ href, label }) {
+  return (
+    <div style={{ marginTop: '18px' }}>
+      <a
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        onClick={playClickSound}
+        className="link-capsule"
+      >
+        <ExternalLink />
+        {label}
+      </a>
+    </div>
+  );
+}
+
 export function EditorialProjects() {
   return (
     <>
@@ -247,6 +264,10 @@ export function EditorialProjects() {
           <span className="tech-item">Bootstrap</span>
           <span className="tech-item">cPanel</span>
         </div>
+        <ProjectLiveLink
+          href="https://uman.infragovservices.com/home.php"
+          label="uman.infragovservices.com"
+        />
       </div>
 
       <div className="project">
@@ -284,6 +305,10 @@ export function EditorialProjects() {
           <span className="tech-item">View Transitions API</span>
           <span className="tech-item">Web Audio API</span>
         </div>
+        <ProjectLiveLink
+          href="https://rocheannmapait.com/"
+          label="rocheannmapait.com"
+        />
       </div>
     </>
   );
