@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
-import { X, MapPin } from 'lucide-react';
+import { X, MapPin, Send } from 'lucide-react';
 import { playClickSound, playPopSound } from '../utils/soundFx';
+import { safeFetch, sanitizeInput } from '../utils/apiClient';
 import HobbyAddForm from '../components/Hobbies/HobbyAddForm';
 import HobbyPhotoGrid, { CATEGORY_BADGE_STYLES } from '../components/Hobbies/HobbyPhotoGrid';
 import LiveMapEmbed from '../components/Hobbies/LiveMapEmbed';
@@ -780,6 +781,92 @@ export function EditorialHobbies() {
 }
 
 export function EditorialContact() {
+  const [isComposerOpen, setIsComposerOpen] = useState(false);
+  const [messageText, setMessageText] = useState('');
+  const [isSending, setIsSending] = useState(false);
+  const [feedback, setFeedback] = useState(null);
+
+  useEffect(() => {
+    if (!isComposerOpen) return undefined;
+    const handleEsc = (e) => {
+      if (e.key === 'Escape') {
+        setIsComposerOpen(false);
+      }
+    };
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', handleEsc);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', handleEsc);
+    };
+  }, [isComposerOpen]);
+
+  const handleOpenComposer = (e) => {
+    e.preventDefault();
+    playPopSound();
+    setFeedback(null);
+    setIsComposerOpen(true);
+  };
+
+  const handleCloseComposer = () => {
+    playPopSound();
+    setIsComposerOpen(false);
+  };
+
+  const handleQuickSubmit = async (e) => {
+    e.preventDefault();
+    const cleanMsg = sanitizeInput(messageText).trim();
+    if (cleanMsg.length < 2) {
+      setFeedback({ type: 'error', text: 'Please type a message first.' });
+      return;
+    }
+
+    setIsSending(true);
+    setFeedback(null);
+    playPopSound();
+
+    const payload = {
+      name: 'Portfolio Visitor',
+      email: 'visitor@rocheannmapait.portfolio',
+      subject: 'Quick Message from Portfolio',
+      message: cleanMsg,
+    };
+
+    try {
+      const localForm = new FormData();
+      localForm.append('name', payload.name);
+      localForm.append('email', payload.email);
+      localForm.append('subject', payload.subject);
+      localForm.append('message', payload.message);
+
+      const localRes = await safeFetch('./send_message.php', {
+        method: 'POST',
+        body: localForm,
+      }, 7000);
+
+      const formspreeRes = await safeFetch('https://formspree.io/f/xqpqgvag', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      }, 8000);
+
+      if (localRes.ok || formspreeRes.ok) {
+        setMessageText('');
+        setFeedback({ type: 'success', text: 'Message sent! Thank you.' });
+      } else {
+        setFeedback({
+          type: 'error',
+          text: localRes.message || formspreeRes.message || 'Unable to send right now.',
+        });
+      }
+    } catch {
+      setFeedback({ type: 'error', text: 'Connection issue. Please try again.' });
+    } finally {
+      setIsSending(false);
+    }
+  };
+
   return (
     <>
       <span className="section-label">Get in touch</span>
@@ -789,12 +876,81 @@ export function EditorialContact() {
       </p>
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', marginTop: '24px' }}>
-        <a href="mailto:roche.mapait@gmail.com" className="btn" style={{ width: 'max-content' }}>
+        <a
+          href="mailto:roche.mapait@gmail.com"
+          onClick={handleOpenComposer}
+          className="btn"
+          style={{ width: 'max-content' }}
+        >
           roche.mapait@gmail.com
         </a>
         <p style={{ margin: 0, fontWeight: 500, color: 'var(--ink)' }}>📞 0934-626-4296</p>
         <p style={{ margin: 0, fontSize: '14px', color: 'var(--muted)' }}>Quezon City, Philippines</p>
       </div>
+
+      {isComposerOpen && createPortal(
+        <div
+          onClick={handleCloseComposer}
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 backdrop-blur-2xl"
+          style={{
+            background:
+              'radial-gradient(circle at 75% 25%, rgba(88, 42, 145, 0.36), transparent 55%), radial-gradient(circle at 25% 80%, rgba(45, 58, 128, 0.28), transparent 55%), rgba(10, 10, 18, 0.72)',
+          }}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Send Quick Message"
+        >
+          <button
+            type="button"
+            onClick={handleCloseComposer}
+            className="fixed top-5 right-5 w-9 h-9 rounded-full border border-white/25 bg-white/5 hover:bg-white/15 text-white/80 hover:text-white flex items-center justify-center transition-all cursor-pointer"
+            aria-label="Close message popup"
+          >
+            <X className="w-4 h-4" />
+          </button>
+
+          <form
+            onSubmit={handleQuickSubmit}
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-md flex flex-col items-center gap-5"
+          >
+            <textarea
+              rows={4}
+              autoFocus
+              value={messageText}
+              onChange={(e) => {
+                setMessageText(e.target.value);
+                if (feedback) setFeedback(null);
+              }}
+              placeholder="Type here..."
+              className="w-full min-h-[120px] rounded-xl border border-white/20 bg-[#14141f]/80 px-4 py-3.5 text-sm text-white placeholder:text-white/45 focus:outline-none focus:border-white/45 shadow-2xl resize-y transition-colors"
+            />
+
+            <button
+              type="submit"
+              disabled={isSending}
+              className="w-full max-w-[260px] py-2.5 px-6 rounded-xl text-white text-sm font-semibold flex items-center justify-center gap-2 shadow-lg transition-all cursor-pointer active:scale-[0.98] disabled:opacity-60"
+              style={{
+                background: 'linear-gradient(90deg, #5B5BFF 0%, #B84DFF 50%, #FF7882 100%)',
+              }}
+            >
+              <Send className="w-4 h-4" />
+              <span>{isSending ? 'Sending...' : 'Submit'}</span>
+            </button>
+
+            {feedback && (
+              <p
+                className={`text-xs font-medium ${
+                  feedback.type === 'success' ? 'text-emerald-300' : 'text-rose-300'
+                }`}
+              >
+                {feedback.text}
+              </p>
+            )}
+          </form>
+        </div>,
+        document.body
+      )}
     </>
   );
 }

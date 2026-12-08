@@ -68,8 +68,8 @@ if (empty($email) || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
 if (empty($subject) || mb_strlen($subject) < 3) {
     $errors[] = 'Subject must be at least 3 characters.';
 }
-if (empty($message) || mb_strlen($message) < 10) {
-    $errors[] = 'Message content must be at least 10 characters.';
+if (empty($message) || mb_strlen($message) < 2) {
+    $errors[] = 'Message content must be at least 2 characters.';
 }
 
 if (!empty($errors)) {
