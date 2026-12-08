@@ -12,3 +12,7 @@ yarn-error.log*
 data/*.json
 !data/comments.json
 data/audit_log.json
+
+# Local mail secrets (never commit SMTP passwords)
+.env
+api/mail_config.php

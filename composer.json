@@ -1,0 +1,15 @@
+{
+  "name": "roche-ann/roche-portfolio",
+  "description": "Personal portfolio backend with Symfony Mailer",
+  "type": "project",
+  "require": {
+    "php": ">=8.2",
+    "symfony/mailer": "^7.4"
+  },
+  "config": {
+    "platform": {
+      "php": "8.2.4"
+    },
+    "sort-packages": true
+  }
+}

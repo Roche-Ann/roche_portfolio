@@ -1,9 +1,19 @@
 <?php
 /**
- * Contact Form Handler for Roche-Ann P. Mapait Portfolio
+ * Contact Form Handler for Roche-Ann P. Mapait Portfolio (with Symfony Mailer)
  */
 
 require_once __DIR__ . '/api/audit.php';
+
+$autoloadPath = __DIR__ . '/vendor/autoload.php';
+if (file_exists($autoloadPath)) {
+    require_once $autoloadPath;
+}
+
+use Symfony\Component\Mailer\Mailer;
+use Symfony\Component\Mailer\Transport;
+use Symfony\Component\Mime\Address;
+use Symfony\Component\Mime\Email;
 
 header('Content-Type: application/json; charset=utf-8');
 header('X-Content-Type-Options: nosniff');
@@ -86,7 +96,7 @@ if (!empty($errors)) {
 $ip_attempts[$client_ip][] = $current_time;
 @file_put_contents($rate_limit_file, json_encode($ip_attempts));
 
-// Persist message with file lock
+// Persist message with file lock (keeps Admin Portal Messages tab in sync)
 $data_dir = __DIR__ . '/data';
 if (!is_dir($data_dir)) {
     mkdir($data_dir, 0755, true);
@@ -131,14 +141,98 @@ try {
     error_log('Message storage error: ' . $e->getMessage());
 }
 
-AuditTrail::log('CONTACT_SUBMIT', $name, "Subject: {$subject} ({$email})", 'SUCCESS');
+/**
+ * Load Symfony Mailer config from api/mail_config.php, .env, or environment variables.
+ */
+function loadMailConfig(): array {
+    $config = [
+        'dsn' => getenv('MAILER_DSN') ?: '',
+        'from' => getenv('MAIL_FROM') ?: 'roche.mapait@gmail.com',
+        'to' => getenv('MAIL_TO') ?: 'roche.mapait@gmail.com',
+    ];
+
+    $phpConfigPath = __DIR__ . '/api/mail_config.php';
+    if (file_exists($phpConfigPath)) {
+        $loaded = require $phpConfigPath;
+        if (is_array($loaded)) {
+            $config['dsn'] = trim((string)($loaded['dsn'] ?? $config['dsn']));
+            $config['from'] = trim((string)($loaded['from'] ?? $config['from']));
+            $config['to'] = trim((string)($loaded['to'] ?? $config['to']));
+        }
+    }
+
+    $envPath = __DIR__ . '/.env';
+    if (empty($config['dsn']) && file_exists($envPath)) {
+        $lines = @file($envPath, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
+        if (is_array($lines)) {
+            foreach ($lines as $line) {
+                $trimmed = trim($line);
+                if ($trimmed === '' || str_starts_with($trimmed, '#') || !str_contains($trimmed, '=')) {
+                    continue;
+                }
+                [$k, $v] = explode('=', $trimmed, 2);
+                $k = trim($k);
+                $v = trim($v, " \t\n\r\0\x0B\"'");
+                if ($k === 'MAILER_DSN' && $v !== '') $config['dsn'] = $v;
+                if ($k === 'MAIL_FROM' && $v !== '') $config['from'] = $v;
+                if ($k === 'MAIL_TO' && $v !== '') $config['to'] = $v;
+            }
+        }
+    }
+
+    return $config;
+}
+
+// Attempt direct email delivery via Symfony Mailer
+$mailSent = false;
+$mailConfig = loadMailConfig();
+
+if (!empty($mailConfig['dsn']) && class_exists(Mailer::class)) {
+    try {
+        $transport = Transport::fromDsn($mailConfig['dsn']);
+        $mailer = new Mailer($transport);
+
+        $mail = (new Email())
+            ->from(new Address($mailConfig['from'], 'Portfolio Contact'))
+            ->to($mailConfig['to'])
+            ->subject('[Portfolio] ' . $subject)
+            ->text(
+                "New message from your portfolio:\n\n"
+                . "From: {$name} ({$email})\n"
+                . "Time: {$new_entry['timestamp']}\n\n"
+                . "Message:\n{$message}\n"
+            )
+            ->html(
+                '<div style="font-family:Inter,Arial,sans-serif;max-width:560px;padding:20px;border:1px solid #e5e7eb;border-radius:12px;">'
+                . '<h2 style="margin:0 0 12px;color:#22201D;">New Portfolio Message</h2>'
+                . '<p style="margin:0 0 6px;color:#55504B;"><strong>From:</strong> ' . htmlspecialchars($name, ENT_QUOTES, 'UTF-8') . ' (' . htmlspecialchars($email, ENT_QUOTES, 'UTF-8') . ')</p>'
+                . '<p style="margin:0 0 16px;color:#857D74;font-size:13px;"><strong>Time:</strong> ' . $new_entry['timestamp'] . '</p>'
+                . '<div style="padding:14px;background:#F2EFE9;border-radius:8px;color:#22201D;white-space:pre-wrap;">' . nl2br(htmlspecialchars($message, ENT_QUOTES, 'UTF-8')) . '</div>'
+                . '</div>'
+            );
+
+        if ($email !== 'visitor@rocheannmapait.portfolio') {
+            $mail->replyTo($email);
+        }
+
+        $mailer->send($mail);
+        $mailSent = true;
+    } catch (Throwable $e) {
+        error_log('Symfony Mailer error: ' . $e->getMessage());
+        AuditTrail::log('CONTACT_MAIL_ERROR', $name, 'Symfony Mailer delivery failed', 'WARNING');
+    }
+}
+
+AuditTrail::log('CONTACT_SUBMIT', $name, "Subject: {$subject} ({$email}) | Mailer: " . ($mailSent ? 'SENT' : 'STORED_ONLY'), 'SUCCESS');
 
 echo json_encode([
     'status' => 'success',
+    'mail_sent' => $mailSent,
     'message' => 'Mabuhay! Thank you for reaching out, ' . htmlspecialchars($name, ENT_QUOTES, 'UTF-8') . '. Roche-Ann has received your message safely.',
     'data' => [
         'received_at' => $new_entry['timestamp'],
         'name' => $name,
-        'email' => $email
+        'email' => $email,
+        'mail_sent' => $mailSent
     ]
 ]);
