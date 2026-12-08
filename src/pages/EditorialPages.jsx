@@ -845,26 +845,13 @@ export function EditorialContact() {
         body: localForm,
       }, 7000);
 
-      // If Symfony Mailer delivered directly on the server, skip Formspree to avoid duplicates
-      let delivered = Boolean(localRes.ok);
-      let formspreeRes = { ok: false, message: '' };
-
-      if (!localRes.ok || !localRes.data?.mail_sent) {
-        formspreeRes = await safeFetch('https://formspree.io/f/xqpqgvag', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload),
-        }, 8000);
-        delivered = delivered || formspreeRes.ok;
-      }
-
-      if (delivered) {
+      if (localRes.ok) {
         setMessageText('');
         setFeedback({ type: 'success', text: 'Message sent! Thank you.' });
       } else {
         setFeedback({
           type: 'error',
-          text: localRes.message || formspreeRes.message || 'Unable to send right now.',
+          text: localRes.message || 'Unable to send right now.',
         });
       }
     } catch {

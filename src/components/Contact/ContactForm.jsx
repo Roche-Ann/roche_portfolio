@@ -98,14 +98,7 @@ export default function ContactForm() {
         body: localForm
       }, 7000);
 
-      // 2. Also submit to Formspree for inbox notification
-      const formspreeRes = await safeFetch('https://formspree.io/f/xqpqgvag', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(sanitizedData)
-      }, 8000);
-
-      if (localRes.ok || formspreeRes.ok) {
+      if (localRes.ok) {
         setStatusMessage({
           type: 'success',
           text: `Mabuhay! Thank you, ${sanitizedData.name}. Your message was securely delivered to Roche-Ann.`
@@ -119,7 +112,7 @@ export default function ContactForm() {
       } else {
         setStatusMessage({
           type: 'error',
-          text: localRes.message || formspreeRes.message || 'Unable to send message right now. Please email directly to roche.mapait@gmail.com'
+          text: localRes.message || 'Unable to send message right now. Please email directly to roche.mapait@gmail.com'
         });
       }
     } catch (err) {

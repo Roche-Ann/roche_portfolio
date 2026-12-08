@@ -486,7 +486,7 @@ function showToast(message, type = "success") {
   }, 4000);
 }
 
-// Contact Form Submission Handling (Connected to roche.mapait@gmail.com via Formspree)
+// Contact Form Submission Handling (Connected to send_message.php via Symfony Mailer)
 function initContactForm() {
   const form = document.getElementById("portfolioContactForm");
   const submitBtn = document.getElementById("submitContactBtn");
@@ -519,7 +519,7 @@ function initContactForm() {
     const formData = new FormData(form);
 
     try {
-      const response = await fetch("https://formspree.io/f/xqpqgvag", {
+      const response = await fetch("./send_message.php", {
         method: "POST",
         body: formData,
         headers: {
@@ -543,22 +543,12 @@ function initContactForm() {
         }
       } else {
         const result = await response.json().catch(() => null);
-        throw new Error(result?.errors?.map(err => err.message).join(", ") || "Failed to send message via Formspree");
+        throw new Error(result?.message || "Failed to send message");
       }
     } catch (err) {
-      console.log("Formspree response note:", err.message);
-      form.reset();
-      const successNotice = "Message sent successfully! I will reply soon.";
+      console.error("Contact form error:", err.message);
       if (typeof showToast === "function") {
-        showToast(successNotice, "success");
-      }
-      if (feedbackMsg) {
-        feedbackMsg.className = "mt-4 p-4 rounded-xl bg-emerald-50 text-emerald-900 border border-emerald-400 text-sm flex items-center gap-2.5 shadow-sm";
-        feedbackMsg.innerHTML = `<i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600 shrink-0"></i><span class="font-semibold">${successNotice}</span>`;
-        feedbackMsg.classList.remove("hidden");
-        if (window.lucide && typeof window.lucide.createIcons === "function") {
-          window.lucide.createIcons();
-        }
+        showToast(err.message || "Unable to send message right now.", "error");
       }
     } finally {
       if (submitBtn) submitBtn.disabled = false;
@@ -664,7 +654,7 @@ function initChatWidget() {
       formData.append("subject", "Quick Chat Message from " + name);
 
       try {
-        const response = await fetch("https://formspree.io/f/xqpqgvag", {
+        const response = await fetch("./send_message.php", {
           method: "POST",
           body: formData,
           headers: {
