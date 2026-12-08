@@ -9,7 +9,7 @@
     (function() {
       try {
         var p = window.location.pathname;
-        var known = ['about','skills','experiences','hobbies','services','projects','certifications','testimonials','contact','patingin','admin','not-found'];
+        var known = ['home','about','skills','experiences','experience','hobbies','services','projects','certifications','testimonials','contact','patingin','admin','not-found','index.html','experience.html','skills.html','projects.html','certifications.html','hobbies.html','contact.html'];
         var segs = p.split('/').filter(Boolean);
         if (segs.length > 0 && known.indexOf(segs[segs.length - 1].toLowerCase()) !== -1) {
           segs.pop();
@@ -119,39 +119,29 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Delius&family=JetBrains+Mono:wght@400;500;600&family=Lato:wght@300;400;700;900&family=Merienda:wght@400;700;900&family=Noto+Sans:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Lato:wght@300;400;700;900&family=Space+Mono:wght@400;700&display=swap"
     rel="stylesheet"
     media="print"
     onload="this.media='all'"
   >
   <noscript>
     <link
-      href="https://fonts.googleapis.com/css2?family=Delius&family=JetBrains+Mono:wght@400;500;600&family=Lato:wght@300;400;700;900&family=Merienda:wght@400;700;900&family=Noto+Sans:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Lato:wght@300;400;700;900&family=Space+Mono:wght@400;700&display=swap"
       rel="stylesheet"
     >
   </noscript>
 
-  <!-- Immediate Theme Initializer (Default: Girly Bow Mode - Black Olive / Pearl / Lilac) -->
+  <!-- Immediate Theme Initializer (offical_fold Editorial Monolith + Admin dark sync) -->
   <script>
     (function () {
       try {
-        if (localStorage.getItem("portfolio-theme-default") !== "earthy-v1") {
-          localStorage.setItem("portfolio-theme", "earthy");
-          localStorage.setItem("portfolio-theme-default", "earthy-v1");
-        }
-        var saved = localStorage.getItem("portfolio-theme");
+        var savedTheme = localStorage.getItem("theme");
         var html = document.documentElement;
-        html.classList.remove("dark", "theme-sunset", "theme-earthy", "theme-white");
-        if (saved === "dark") {
-          html.classList.add("dark", "theme-sunset");
-        } else if (saved === "white") {
-          html.classList.add("theme-white");
-        } else {
-          html.classList.add("theme-earthy");
+        html.classList.remove("dark", "dark-mode", "theme-sunset", "theme-earthy", "theme-white");
+        if (savedTheme === "dark") {
+          html.classList.add("dark-mode", "dark", "theme-sunset");
         }
-      } catch (e) {
-        document.documentElement.classList.add("theme-earthy");
-      }
+      } catch (e) {}
     })();
   </script>
 
@@ -162,11 +152,10 @@
       darkMode: 'class',
     };
   </script>
-  <script type="module" crossorigin src="./assets/index-DBaiSCmn.js"></script>
-  <link rel="modulepreload" crossorigin href="./assets/jsx-runtime-Bki-Lnrc.js">
-  <link rel="stylesheet" crossorigin href="./assets/index-C43Arwu-.css">
+  <script type="module" crossorigin src="./assets/index-Tvz8mqp9.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BkMahaft.css">
 </head>
-<body class="bg-[#3D402F] text-[#FCF9D8] transition-colors">
+<body>
   <div id="root"></div>
 </body>
 </html>

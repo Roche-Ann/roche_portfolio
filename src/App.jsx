@@ -1,46 +1,65 @@
 import React, { useState, useEffect, Suspense, lazy } from 'react';
-import Navbar from './components/Navbar';
-import Home from './pages/Home';
+import EditorialSidebar from './components/EditorialSidebar';
+import {
+  EditorialHome,
+  EditorialExperience,
+  EditorialSkills,
+  EditorialProjects,
+  EditorialCertifications,
+  EditorialHobbies,
+  EditorialContact,
+} from './pages/EditorialPages';
 import ErrorBoundary from './components/Common/ErrorBoundary';
 import NetworkStatus from './components/Common/NetworkStatus';
 import { initCodeProtection } from './utils/codeProtection';
 import { safeFetch } from './utils/apiClient';
-import './styles/theme.css';
-import './styles/animations.css';
+import './styles/editorial.css';
 
-// Lazy-load secondary pages and modals so initial page open is lightweight and instant
-const About = lazy(() => import('./pages/About'));
-const SkillsPage = lazy(() => import('./pages/SkillsPage'));
-const ExperiencesPage = lazy(() => import('./pages/ExperiencesPage'));
-const HobbiesPage = lazy(() => import('./pages/HobbiesPage'));
-// const Services = lazy(() => import('./pages/Services'));
-const Projects = lazy(() => import('./pages/Projects'));
-const Certifications = lazy(() => import('./pages/Certifications'));
-// const Testimonials = lazy(() => import('./pages/Testimonials'));
-const Contact = lazy(() => import('./pages/Contact'));
 const NotFound = lazy(() => import('./pages/NotFound'));
-const ResumeModal = lazy(() => import('./components/ResumeModal'));
 const AdminModal = lazy(() => import('./components/Admin/AdminModal'));
 
 const VALID_PAGES = [
   'home',
-  'about',
+  'experience',
   'skills',
-  'experiences',
-  'hobbies',
-  // 'services',
   'projects',
   'certifications',
-  // 'testimonials',
-  'contact'
+  'hobbies',
+  'contact',
 ];
+
+const PAGE_TITLES = {
+  home: 'Roche-Ann Mapait — Home',
+  experience: 'Roche-Ann Mapait — Experience',
+  skills: 'Roche-Ann Mapait — Skills',
+  projects: 'Roche-Ann Mapait — Projects',
+  certifications: 'Roche-Ann Mapait — Certifications',
+  hobbies: 'Roche-Ann Mapait — Hobbies',
+  contact: 'Roche-Ann Mapait — Contact',
+  'not-found': 'Roche-Ann Mapait — Not Found',
+};
+
+function normalizeSegment(seg) {
+  if (!seg) return '';
+  const cleaned = seg.toLowerCase().replace(/\.html?$/i, '');
+  if (cleaned === 'experiences') return 'experience';
+  if (cleaned === 'about' || cleaned === 'index' || cleaned === 'index.php') return 'home';
+  return cleaned;
+}
 
 function getBasePath() {
   const path = window.location.pathname;
   const segments = path.split('/').filter(Boolean);
   if (segments.length > 0) {
-    const last = segments[segments.length - 1].toLowerCase();
-    if (VALID_PAGES.includes(last) || last === 'patingin' || last === 'admin' || last === 'index.html' || last === 'index.php') {
+    const rawLast = segments[segments.length - 1].toLowerCase();
+    const last = normalizeSegment(rawLast);
+    if (
+      VALID_PAGES.includes(last) ||
+      last === 'patingin' ||
+      last === 'admin' ||
+      rawLast === 'index.html' ||
+      rawLast === 'index.php'
+    ) {
       const baseSegments = segments.slice(0, -1);
       return baseSegments.length > 0 ? '/' + baseSegments.join('/') : '';
     }
@@ -53,22 +72,16 @@ function getBasePath() {
 
 function getPageFromUrl() {
   try {
-    // 1. Check URL hash first (e.g. #about, #/about, #patingin)
-    const hash = window.location.hash.replace(/^#\/?/, '').trim().toLowerCase();
+    const hash = normalizeSegment(window.location.hash.replace(/^#\/?/, '').trim());
     if (hash === 'patingin' || hash === 'admin') return 'patingin';
     if (VALID_PAGES.includes(hash)) return hash;
 
-    // 2. Check path segments
     const path = window.location.pathname;
-    const segments = path.split('/').filter(Boolean).map(s => s.toLowerCase());
+    const segments = path.split('/').filter(Boolean).map(normalizeSegment);
 
     if (segments.length === 0) return 'home';
 
-    // Find the last segment
     const lastSegment = segments[segments.length - 1];
-    if (lastSegment === 'index.html' || lastSegment === 'index.php' || lastSegment === 'home') {
-      return 'home';
-    }
     if (lastSegment === 'patingin' || lastSegment === 'admin') {
       return 'patingin';
     }
@@ -76,7 +89,6 @@ function getPageFromUrl() {
       return lastSegment;
     }
 
-    // Check if any segment matches valid pages
     for (let i = segments.length - 1; i >= 0; i--) {
       if (VALID_PAGES.includes(segments[i])) {
         return segments[i];
@@ -100,37 +112,23 @@ function getCleanUrl(page) {
 export default function App() {
   const [activePage, setActivePage] = useState(() => {
     const initialPage = getPageFromUrl();
-    return (initialPage === 'admin' || initialPage === 'patingin') ? 'home' : initialPage;
+    return initialPage === 'admin' || initialPage === 'patingin' ? 'home' : initialPage;
   });
 
-  const [projectFilter, setProjectFilter] = useState('all');
-  const [isResumeOpen, setIsResumeOpen] = useState(false);
   const [isAdminOpen, setIsAdminOpen] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  const [theme, setTheme] = useState(() => {
+  const [isDark, setIsDark] = useState(() => {
     try {
-      if (localStorage.getItem('portfolio-theme-default') !== 'earthy-v1') {
-        localStorage.setItem('portfolio-theme', 'earthy');
-        localStorage.setItem('portfolio-theme-default', 'earthy-v1');
-      }
-      const saved = localStorage.getItem('portfolio-theme');
-      if (saved === 'dark') return 'dark';
-      if (saved === 'white') return 'white';
-      if (saved === 'earthy') return 'earthy';
-      return 'earthy';
+      return localStorage.getItem('theme') === 'dark';
     } catch {
-      return 'earthy';
+      return false;
     }
   });
 
-  const isDark = theme === 'dark';
-
-  // 1. Initialize Code Protection (disable right-click, inspect, copy)
+  // 1. Initialize Code Protection & Admin Shortcut (Ctrl+Alt+A / Cmd+Opt+A) & Audit Logging
   useEffect(() => {
     const cleanupProtection = initCodeProtection();
 
-    // Keyboard shortcut to open Admin Modal: Ctrl+Alt+A or Cmd+Opt+A
     const handleAdminShortcut = (e) => {
       const isMac = navigator.platform.toUpperCase().indexOf('MAC') >= 0;
       if (
@@ -143,7 +141,6 @@ export default function App() {
     };
     window.addEventListener('keydown', handleAdminShortcut);
 
-    // Defer initial audit log until browser is idle so it never slows first paint
     const logAudit = () => {
       try {
         safeFetch('./api/audit.php', {
@@ -152,10 +149,12 @@ export default function App() {
           body: JSON.stringify({
             action: 'PAGE_VIEW',
             user: 'Visitor',
-            details: `Loaded clean route: ${window.location.pathname}`
-          })
-        }, 4000).catch(() => { });
-      } catch (ignore) { }
+            details: `Loaded clean route: ${window.location.pathname}`,
+          }),
+        }, 4000).catch(() => {});
+      } catch {
+        // ignore audit errors
+      }
     };
 
     let idleId = null;
@@ -178,9 +177,8 @@ export default function App() {
     };
   }, []);
 
-  // 2. Clean URLs & HTML5 History Routing (PopState & Legacy Hash Migration)
+  // 2. Clean URLs & HTML5 History Routing (supports /patingin, /admin, #patingin)
   useEffect(() => {
-    // If user arrived with secret #patingin or legacy hash URL, handle accordingly
     const page = getPageFromUrl();
     if (page === 'patingin' || page === 'admin') {
       setIsAdminOpen(true);
@@ -191,7 +189,6 @@ export default function App() {
       setActivePage(targetPage);
     }
 
-    // Handle browser Back / Forward navigation
     const handlePopState = () => {
       const currentPage = getPageFromUrl();
       if (currentPage === 'patingin' || currentPage === 'admin') {
@@ -205,32 +202,28 @@ export default function App() {
     return () => window.removeEventListener('popstate', handlePopState);
   }, []);
 
-  // 3. Theme synchronization (Plain White, Earthy Light, Sunset Dark)
+  // 3. Sync Dark Mode (.dark-mode for editorial viewer + .dark/.theme-sunset for AdminModal)
   useEffect(() => {
     try {
       const root = document.documentElement;
-      root.classList.remove('dark', 'theme-earthy', 'theme-sunset', 'theme-white');
-
-      if (theme === 'dark') {
-        root.classList.add('dark', 'theme-sunset');
-        localStorage.setItem('portfolio-theme', 'dark');
-      } else if (theme === 'earthy') {
-        root.classList.add('theme-earthy');
-        localStorage.setItem('portfolio-theme', 'earthy');
+      root.classList.remove('theme-earthy', 'theme-white');
+      if (isDark) {
+        root.classList.add('dark-mode', 'dark', 'theme-sunset');
+        localStorage.setItem('theme', 'dark');
       } else {
-        root.classList.add('theme-white');
-        localStorage.setItem('portfolio-theme', 'white');
+        root.classList.remove('dark-mode', 'dark', 'theme-sunset');
+        localStorage.setItem('theme', 'light');
       }
     } catch (e) {
       console.error('Theme sync error:', e);
     }
-  }, [theme]);
+  }, [isDark]);
 
-  const toggleTheme = () => {
-    setTheme((prev) => (prev === 'dark' ? 'white' : 'dark'));
-  };
+  // 4. Sync Document Title
+  useEffect(() => {
+    document.title = PAGE_TITLES[activePage] || 'Roche-Ann Mapait';
+  }, [activePage]);
 
-  // Scroll to top and push clean URL to history
   const handlePageChange = (page) => {
     if (page === 'not-found') {
       setActivePage('not-found');
@@ -246,101 +239,41 @@ export default function App() {
 
   return (
     <ErrorBoundary onNavigateHome={() => handlePageChange('home')}>
-      {/* Network & Offline Status Banner */}
       <NetworkStatus />
 
-      <div className={`min-h-screen flex flex-col transition-colors ${
-        theme === 'white'
-          ? 'bg-[#ffffff] text-[#454b57]'
-          : theme === 'dark'
-          ? 'bg-[#121018] text-[#FDF9F3]'
-          : 'bg-[#3D402F] text-[#FCF9D8]'
-      }`}>
-        {/* Navigation Bar */}
-        <Navbar
-          activePage={activePage === 'not-found' ? '' : activePage}
-          setActivePage={handlePageChange}
-          theme={theme}
-          setTheme={setTheme}
+      <div className="editorial-shell">
+        <EditorialSidebar
+          activePage={activePage}
+          onNavigate={handlePageChange}
           isDark={isDark}
-          toggleTheme={toggleTheme}
-          mobileMenuOpen={mobileMenuOpen}
-          setMobileMenuOpen={setMobileMenuOpen}
-          onSelectProject={(projectId) => {
-            setProjectFilter(projectId);
-            handlePageChange('projects');
-          }}
+          onToggleTheme={(nextDark) => setIsDark(Boolean(nextDark))}
         />
 
-        {/* Main Page View */}
-        <main className="flex-1">
-          <Suspense fallback={<div className="min-h-[60vh]" />}>
-            {activePage === 'home' && (
-              <Home
-                onOpenResume={() => setIsResumeOpen(true)}
-                onNavigateContact={() => handlePageChange('contact')}
-                onNavigatePage={(page) => handlePageChange(page)}
-              />
-            )}
-            {activePage === 'about' && (
-              <About
-                onOpenResume={() => setIsResumeOpen(true)}
-                onNavigateContact={() => handlePageChange('contact')}
-              />
-            )}
-            {activePage === 'skills' && <SkillsPage />}
-            {activePage === 'experiences' && <ExperiencesPage />}
-            {activePage === 'hobbies' && <HobbiesPage />}
-            {/* Temporarily hidden: Services & Testimonials */}
-            {/* {activePage === 'services' && (
-              <Services onNavigateContact={() => handlePageChange('contact')} />
-            )} */}
-            {activePage === 'projects' && (
-              <Projects
-                initialFilter={projectFilter}
-                onSelectFilter={(f) => setProjectFilter(f)}
-              />
-            )}
-            {activePage === 'certifications' && <Certifications />}
-            {/* {activePage === 'testimonials' && <Testimonials />} */}
-            {activePage === 'contact' && <Contact />}
-            {activePage === 'not-found' && (
+        <main key={activePage} className="main-content">
+          {activePage === 'home' && <EditorialHome onNavigate={handlePageChange} />}
+          {activePage === 'experience' && <EditorialExperience />}
+          {activePage === 'skills' && <EditorialSkills />}
+          {activePage === 'projects' && <EditorialProjects />}
+          {activePage === 'certifications' && <EditorialCertifications />}
+          {activePage === 'hobbies' && <EditorialHobbies />}
+          {activePage === 'contact' && <EditorialContact />}
+          {activePage === 'not-found' && (
+            <Suspense fallback={<div className="min-h-[60vh]" />}>
               <NotFound onNavigateHome={() => handlePageChange('home')} />
-            )}
-          </Suspense>
+            </Suspense>
+          )}
         </main>
-
-        {/* Resume Pop-up Modal */}
-        {isResumeOpen && (
-          <Suspense fallback={null}>
-            <ResumeModal
-              isOpen={isResumeOpen}
-              onClose={() => setIsResumeOpen(false)}
-            />
-          </Suspense>
-        )}
-
-        {/* Admin Security & Audit Modal */}
-        {isAdminOpen && (
-          <Suspense fallback={null}>
-            <AdminModal
-              isOpen={isAdminOpen}
-              onClose={() => setIsAdminOpen(false)}
-            />
-          </Suspense>
-        )}
-
-        {/* Footer: Centered copyright, no public admin button */}
-        {activePage !== 'home' && (
-          <footer className="py-8 bg-transparent text-center border-t border-[#D5BFAE]/30 dark:border-[#3D3550]/40 transition-colors">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-              <p className="text-xs sm:text-sm text-[#5F6650] dark:text-[#D4AFB9] font-medium font-lato" style={{ fontFamily: "'Lato', sans-serif" }}>
-                © 2026 Roche-Ann P. Mapait. All rights reserved.
-              </p>
-            </div>
-          </footer>
-        )}
       </div>
+
+      {/* Admin Security & Audit Modal (Hidden Portal — untouched for Admin) */}
+      {isAdminOpen && (
+        <Suspense fallback={null}>
+          <AdminModal
+            isOpen={isAdminOpen}
+            onClose={() => setIsAdminOpen(false)}
+          />
+        </Suspense>
+      )}
     </ErrorBoundary>
   );
 }
